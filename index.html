@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>تقرير 2026 — برزينتيشن تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary { min-height: 2.75rem; }
+  :root{
+    color-scheme: light dark;
+    --bg:#f2f5f8; --surface:#ffffff; --surface2:#e9eff5; --ink:#12222f; --ink2:#3d556b;
+    --line:#cfdce8; --navy:#16324f; --navy2:#1f4a73; --accent:#0e7a5f; --accent-soft:#dff2ec;
+    --amber:#b97a0e; --amber-soft:#fdf0d5; --red:#c22f1d; --red-soft:#fde7e2;
+    --blue:#1d6fb8; --blue-soft:#e0eefa; --orange:#d96f1e; --gray-soft:#e8edf1;
+    --shadow:0 10px 28px rgba(18,40,60,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1620; --surface:#16242f; --surface2:#1c2f3e; --ink:#eef4f8; --ink2:#b7c9d6;
+      --line:#2c4356; --navy:#0f2438; --navy2:#2a5b8a; --accent:#2fbf9b; --accent-soft:#12382f;
+      --amber:#e5a83b; --amber-soft:#3d2f10; --red:#ff7a66; --red-soft:#40201a;
+      --blue:#5aa9e6; --blue-soft:#16334d; --orange:#f08c3e; --gray-soft:#243746;
+      --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:19px;line-height:1.75}
+  h1,h2,h3,.num{font-family:"Cairo","Tajawal",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ===== top nav ===== */
+  .topbar{position:sticky;top:0;z-index:60;background:var(--navy);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+  .topbar .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .brand{font-family:"Cairo";font-weight:900;font-size:1.15rem;white-space:nowrap}
+  .brand small{display:block;font-family:"Tajawal";font-weight:500;font-size:.82rem;color:#bcd2e6;line-height:1.4}
+  nav.mainnav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+  nav.mainnav a{color:#dcebf7;text-decoration:none;font-weight:700;font-size:.95rem;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+  nav.mainnav a:hover,nav.mainnav a.on{background:rgba(255,255,255,.16);color:#fff}
+  .slideno{background:#fff;color:var(--navy);border-radius:999px;font-weight:900;font-family:"Cairo";padding:2px 14px;font-size:.95rem;white-space:nowrap}
+
+  /* ===== hero ===== */
+  .hero{background:linear-gradient(160deg,var(--navy) 55%,var(--navy2));color:#fff;padding:44px 0 38px}
+  .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:900;line-height:1.35;margin:0 0 8px}
+  .hero .sub{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#cfe2f2;max-width:56ch;margin:0}
+  .hero .scope{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .hero .scope span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.95rem}
+  .hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  .hero-strip .hs{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px}
+  .hero-strip .hs b{display:block;font-family:"Cairo";font-size:2.1rem;font-weight:900;line-height:1.2}
+  .hero-strip .hs span{color:#cfe2f2;font-weight:700;font-size:.98rem}
+
+  section.slide{padding:46px 0 10px;scroll-margin-top:86px}
+  .slide-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .slide-head .tag{background:var(--navy);color:#fff;font-family:"Cairo";font-weight:800;border-radius:10px;padding:2px 14px;font-size:1rem}
+  .slide-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:900;margin:0;line-height:1.4}
+  .lead{color:var(--ink2);font-size:1.12rem;max-width:72ch;margin:4px 0 20px}
+
+  /* ===== slicers (D3 spirit) ===== */
+  .slicers{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:20px;position:sticky;top:78px;z-index:40}
+  .slicers h3{margin:0 0 4px;font-size:1.25rem;font-weight:900}
+  .slicers .hint{color:var(--ink2);font-size:1rem;margin:0 0 14px}
+  .srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px dashed var(--line)}
+  .srow:first-of-type{border-top:none}
+  .srow .lab{font-weight:800;font-family:"Cairo";min-width:118px;font-size:1.05rem}
+  .chip{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 20px;font-family:"Tajawal";font-weight:800;font-size:1.02rem;cursor:pointer;min-height:46px;transition:background .15s,border-color .15s,color .15s}
+  .chip:hover{border-color:var(--navy2)}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip.on.teal{background:var(--accent);border-color:var(--accent)}
+  .chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .result-line{background:var(--accent-soft);border-radius:12px;padding:10px 16px;font-weight:800;margin-top:14px;font-size:1.05rem}
+  .result-line b{font-family:"Cairo"}
+
+  /* ===== KPI cards ===== */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 20px 14px;position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:7px;background:var(--navy2)}
+  .kpi.green::before{background:var(--accent)} .kpi.amber::before{background:var(--amber)} .kpi.red::before{background:var(--red)} .kpi.blue::before{background:var(--blue)}
+  .kpi .v{font-family:"Cairo";font-size:2.6rem;font-weight:900;line-height:1.15}
+  .kpi .v small{font-size:1.4rem}
+  .kpi .t{font-weight:800;font-size:1.12rem}
+  .kpi .d{color:var(--ink2);font-size:.95rem;line-height:1.6}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+  .panel h3{margin:0 0 4px;font-size:1.3rem;font-weight:900}
+  .panel .ph{color:var(--ink2);font-size:.98rem;margin:0 0 14px}
+
+  /* bars */
+  .bar-row{display:grid;grid-template-columns:118px 1fr 74px;align-items:center;gap:10px;margin:10px 0;cursor:default}
+  .bar-row .bl{font-weight:800;font-size:1rem}
+  .bar-track{background:var(--gray-soft);border-radius:8px;height:30px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:8px;background:var(--navy2);transition:width .6s ease;min-width:3px}
+  .bar-fill.g{background:var(--accent)} .bar-fill.o{background:var(--orange)} .bar-fill.r{background:var(--red)} .bar-fill.b{background:var(--blue)} .bar-fill.y{background:#d9a514} .bar-fill.gr{background:#7d8fa0}
+  .bar-row .bv{font-family:"Cairo";font-weight:900;font-size:1.15rem;text-align:end}
+  .bar-row .bv small{display:block;font-family:"Tajawal";font-weight:700;font-size:.8rem;color:var(--ink2)}
+  @media (prefers-reduced-motion: reduce){ .bar-fill{transition:none} html{scroll-behavior:auto} }
+
+  /* donut */
+  .donut-flex{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .donut-legend{display:grid;gap:8px;flex:1;min-width:210px}
+  .donut-legend .li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;padding:8px 12px;border-radius:10px;border:2px solid transparent;cursor:pointer;background:none;color:var(--ink);font-family:"Tajawal";text-align:start;width:100%}
+  .donut-legend .li:hover{border-color:var(--line)}
+  .donut-legend .li.on{border-color:var(--navy);background:var(--surface2)}
+  .dot{width:18px;height:18px;border-radius:5px;flex:none}
+  .donut-legend .li b{margin-inline-start:auto;font-family:"Cairo";font-size:1.15rem}
+  .donut-legend .li .pc{color:var(--ink2);font-size:.9rem;font-weight:700}
+  svg text{font-family:"Cairo";font-weight:900}
+  .status-focus{background:var(--surface2);border-radius:12px;padding:12px 16px;font-weight:700;margin-top:14px;font-size:1.02rem}
+  .status-focus b{font-family:"Cairo";font-size:1.3rem}
+
+  /* months */
+  .months{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:190px;margin-top:8px}
+  .mcol{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .mcol .mv{font-family:"Cairo";font-weight:900;font-size:1rem}
+  .mcol .mb{width:100%;max-width:52px;background:var(--navy2);border-radius:8px 8px 0 0;min-height:4px;transition:height .6s ease}
+  .mcol .mb.peak{background:var(--accent)}
+  .mcol .ml{font-weight:700;font-size:.88rem;color:var(--ink2)}
+
+  /* tables */
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);margin-bottom:20px}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:1.02rem}
+  th,td{padding:13px 16px;text-align:start;border-bottom:1px solid var(--line)}
+  thead th{background:var(--navy);color:#fff;font-family:"Cairo";font-weight:800;font-size:1.05rem;white-space:nowrap}
+  tbody th{font-weight:800}
+  td.n,th.n{text-align:end;font-family:"Cairo";font-weight:800;white-space:nowrap}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:none}
+  tr.total td,tr.total th{background:var(--surface2);font-weight:900}
+  .pill{display:inline-block;border-radius:999px;padding:2px 14px;font-weight:800;font-size:.92rem;white-space:nowrap}
+  .pill.g{background:var(--accent-soft);color:var(--accent)} .pill.r{background:var(--red-soft);color:var(--red)}
+  .pill.a{background:var(--amber-soft);color:var(--amber)} .pill.b{background:var(--blue-soft);color:var(--blue)}
+  .pill.gr{background:var(--gray-soft);color:var(--ink2)}
+
+  /* compare */
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:20px}
+  .vs .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+  .vs .card h3{margin:0;font-size:1.5rem;font-weight:900}
+  .vs .card .big{font-family:"Cairo";font-size:3rem;font-weight:900;line-height:1.2}
+  .vs .mid{display:flex;align-items:center;justify-content:center;font-family:"Cairo";font-weight:900;font-size:1.6rem;color:var(--ink2)}
+  .vs ul{margin:10px 0 0;padding:0;list-style:none}
+  .vs li{padding:7px 0;border-top:1px dashed var(--line);font-weight:700;display:flex;justify-content:space-between;gap:10px}
+  .vs li b{font-family:"Cairo"}
+  .gap-note{background:var(--amber-soft);border:1px solid var(--amber);border-radius:16px;padding:16px 20px;font-weight:700;margin-bottom:20px;font-size:1.05rem}
+  .gap-note b{font-family:"Cairo"}
+
+  /* open items */
+  .alert-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+  .alert-card{border-radius:18px;padding:20px;border:1.5px solid}
+  .alert-card.open{background:var(--amber-soft);border-color:var(--amber)}
+  .alert-card.over{background:var(--red-soft);border-color:var(--red)}
+  .alert-card .v{font-family:"Cairo";font-size:3rem;font-weight:900;line-height:1.1}
+  .alert-card .t{font-weight:900;font-family:"Cairo";font-size:1.25rem}
+  .alert-card p{margin:4px 0 0;font-size:1rem}
+
+  .notes{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+  .notes h3{margin:0 0 10px;font-size:1.3rem;font-weight:900}
+  .notes li{margin-bottom:8px}
+  footer{padding:34px 0 60px;color:var(--ink2);font-size:1rem}
+  .src{background:var(--surface2);border-radius:14px;padding:14px 18px;font-weight:700}
+
+  /* slide nav arrows */
+  .slidenav{position:fixed;bottom:18px;inset-inline-start:18px;z-index:70;display:flex;gap:8px}
+  .slidenav button{width:52px;height:52px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+  .slidenav button:hover{background:var(--navy2)}
+  .tooltip{position:fixed;z-index:99;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 14px;font-weight:800;font-size:.95rem;opacity:0;transition:opacity .12s;max-width:260px}
+
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3,.alert-cards{grid-template-columns:1fr}
+    .hero-strip{grid-template-columns:repeat(2,1fr)}
+    .vs{grid-template-columns:1fr}
+    .vs .mid{padding:2px}
+    .slicers{position:static}
+    .months{grid-template-columns:repeat(6,1fr);height:auto;row-gap:16px}
+    .mcol{height:120px}
+    .srow .lab{min-width:100%;}
+    body{font-size:18px}
+  }
+  @media (max-width:520px){ .kpis{grid-template-columns:1fr} .hero-strip{grid-template-columns:1fr 1fr} }
+  /* الجداول على الموبايل: كروت مكدّسة بعناوين الأعمدة — بلا تمرير جانبي */
+  @media (max-width:700px){
+    .tblwrap{overflow-x:visible}
+    table{min-width:0;font-size:1rem}
+    table thead{display:none}
+    table, table tbody, table tr, table td, table tbody th{display:block;width:100%}
+    table tr{padding:10px 0;border-bottom:3px solid var(--line)}
+    table tbody tr:last-child{border-bottom:none}
+    table td, table tbody th{border-bottom:none;padding:7px 16px}
+    table td{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+    table td::before{content:attr(data-l);font-weight:700;color:var(--ink2);font-family:"Tajawal";text-align:start}
+    table tbody th{font-family:"Cairo";font-size:1.12rem;background:var(--surface2);border-radius:8px}
+    tr.total td, tr.total th{background:transparent}
+    tr.total tbody th, tr.total th{background:var(--surface2)}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">التقرير السنوي 2026<small>RFI · RFP · Shop Drawing — مدني ومعماري</small></div>
+    <nav class="mainnav" id="mainnav">
+      <a href="#s-dash">الداشبورد</a>
+      <a href="#s-logs">تفصيل اللوجات</a>
+      <a href="#s-compare">المقارنة</a>
+      <a href="#s-open">المفتوح والمتأخر</a>
+      <a href="#s-time">الخط الزمني</a>
+      <a href="#s-notes">التعريفات</a>
+    </nav>
+    <span class="slideno" id="slideno">شريحة ١ / ٦</span>
+  </div>
+</header>
+
+<!-- ============ الغلاف ============ -->
+<div class="hero" id="s-cover">
+  <div class="wrap">
+    <h1>أرقام 2026 في صورة واحدة واضحة</h1>
+    <p class="sub">عرض تفاعلي بآخر تقرير سنوي: كل مستندات وتقديمات RFI وRFP وShop Drawing لقسمي المدني والمعماري في مشروعي سيرانو وإليفن — بالفلاتر، غيّر المشروع أو نوع اللوج أو القسم وشاهد الأرقام والرسوم تتحدث فورًا.</p>
+    <div class="scope">
+      <span>المشروعان: SERRANO + ELEVEN</span>
+      <span>تاريخ الاستخراج: ٢٨ نوفمبر ٢٠٢٦</span>
+      <span>المصدر: تاب Data 2026 — ‏1,242 صفًا</span>
+    </div>
+    <div class="hero-strip">
+      <div class="hs"><b>1,242</b><span>إجمالي المستندات</span></div>
+      <div class="hs"><b>1,159</b><span>لوحة فعلية (SD فقط)</span></div>
+      <div class="hs"><b>265</b><span>تقديمًا فريدًا</span></div>
+      <div class="hs"><b>71.4%</b><span>نسبة الاعتماد المجمعة</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ ١ الداشبورد التفاعلي ============ -->
+  <section class="slide" id="s-dash" data-slide="١">
+    <div class="slide-head"><span class="tag">شريحة ١</span><h2>الداشبورد الشامل — بالسلايسرز</h2></div>
+    <p class="lead">نفس روح داشبورد الإكسل المعتمد (D3): فلاتر في الأعلى، وكروت ورسوم تحتها تتحدث مع كل اختيار. جرّب: اختر «إليفن» ثم «RFP» وقارن النتيجة بالمجمع.</p>
+
+    <div class="slicers" role="group" aria-label="فلاتر التقرير">
+      <h3>الفلاتر (سلايسرز)</h3>
+      <p class="hint">كل الأرقام والرسوم في هذه الشريحة مرتبطة بالفلاتر الأربعة التالية.</p>
+      <div class="srow"><span class="lab">المشروع</span>
+        <button class="chip on" data-f="proj" data-v="ALL">الكل — المشروعان</button>
+        <button class="chip" data-f="proj" data-v="SER">SERRANO سيرانو</button>
+        <button class="chip" data-f="proj" data-v="ELV">ELEVEN إليفن</button>
+      </div>
+      <div class="srow"><span class="lab">نوع اللوج</span>
+        <button class="chip on" data-f="log" data-v="ALL">الكل</button>
+        <button class="chip" data-f="log" data-v="SD">Shop Drawing ‏(SD)</button>
+        <button class="chip" data-f="log" data-v="RFP">RFP</button>
+        <button class="chip" data-f="log" data-v="RFI">RFI</button>
+      </div>
+      <div class="srow"><span class="lab">القسم</span>
+        <button class="chip on" data-f="disc" data-v="ALL">الكل</button>
+        <button class="chip" data-f="disc" data-v="ARCH">معماري ARCH</button>
+        <button class="chip" data-f="disc" data-v="CIVIL">مدني CIVIL</button>
+      </div>
+      <div class="srow"><span class="lab">الحالة</span>
+        <button class="chip on teal" data-f="status" data-v="ALL">كل الحالات</button>
+        <button class="chip" data-f="status" data-v="B">B — معتمد بملاحظات</button>
+        <button class="chip" data-f="status" data-v="C">C — غير معتمد</button>
+        <button class="chip" data-f="status" data-v="UR">UR — تحت المراجعة</button>
+        <button class="chip" data-f="status" data-v="RESP">RESP — تم الرد</button>
+        <button class="chip" data-f="status" data-v="OTH">أخرى (E + ملغاة)</button>
+      </div>
+      <div class="result-line" id="resultLine"></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v" data-kpi="docs">1,242</div><div class="t">مستندًا</div><div class="d">كل صف في النطاق = مستند / لوحة مرسومة</div></div>
+      <div class="kpi blue"><div class="v" data-kpi="subs">265</div><div class="t">تقديمًا فريدًا</div><div class="d">قاعدة العدّ: رقم مرجع + مراجعة = تقديم واحد</div></div>
+      <div class="kpi"><div class="v" data-kpi="latest">169</div><div class="t">عند آخر مراجعة</div><div class="d">الموقف الرسمي الحالي لكل مرجع</div></div>
+      <div class="kpi blue"><div class="v" data-kpi="drawings">1,159</div><div class="t">لوحة فعلية</div><div class="d">أرقام لوحات مميزة داخل كل تقديم — SD فقط</div></div>
+      <div class="kpi green"><div class="v" data-kpi="appr">71.4<small>%</small></div><div class="t">نسبة الاعتماد ‏(A+B)</div><div class="d" data-kpi="apprNote">SD + RFP عند آخر مراجعة — ‏105 من 147</div></div>
+      <div class="kpi amber"><div class="v" data-kpi="ur">3</div><div class="t">تحت المراجعة ‏(UR)</div><div class="d">عند آخر مراجعة — لم تُعتمد ولم تُرفض بعد</div></div>
+      <div class="kpi amber"><div class="v" data-kpi="open">3</div><div class="t">بندًا مفتوحًا</div><div class="d">آخر مراجعة بلا تاريخ رد — بعد استبعاد الملغاة</div></div>
+      <div class="kpi red"><div class="v" data-kpi="overdue">1</div><div class="t">بندًا متأخرًا</div><div class="d">مفتوح منذ أكثر من ٢١ يومًا حتى ٢٨ نوفمبر ٢٠٢٦</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h3>الحالات عند آخر مراجعة</h3>
+        <p class="ph">مرّر أو انقر على أي حالة لتركيز العرض عليها — الأعداد من التقديمات عند آخر مراجعة داخل اختيارك الحالي.</p>
+        <div class="donut-flex">
+          <svg id="donut" width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="رسم دائري لتوزيع الحالات"></svg>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+        <div class="status-focus" id="statusFocus"></div>
+      </div>
+      <div class="panel">
+        <h3>التوزيع داخل الاختيار</h3>
+        <p class="ph">أعمدة حية تتغير مع الفلاتر — مرّر فوق أي عمود لعرض قيمته.</p>
+        <div id="breakBars"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <h3>التقديمات شهرًا بشهر — 2026</h3>
+      <p class="ph" id="monthsNote">حسب المشروع المختار في الفلاتر (بيانات الأشهر مسجلة على مستوى المشروع). ذروة العام: يونيو بـ 33 تقديمًا.</p>
+      <div class="months" id="months"></div>
+    </div>
+  </section>
+
+  <!-- ============ ٢ تفصيل اللوجات ============ -->
+  <section class="slide" id="s-logs" data-slide="٢">
+    <div class="slide-head"><span class="tag">شريحة ٢</span><h2>اللوجات الثلاثة بالتفصيل</h2></div>
+    <p class="lead">Shop Drawing هو حجم الشغل الحقيقي (٩٣.٩٪ من المستندات وكل اللوحات الفعلية)، بينما RFI وRFP تقديمات فردية بلا أرقام لوحات. الحالات هنا عند آخر مراجعة فقط.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>اللوج</th><th class="n">مستندات</th><th class="n">تقديمات</th><th class="n">آخر مراجعة</th><th class="n">B معتمد بملاحظات</th><th class="n">C غير معتمد</th><th class="n">UR مراجعة</th><th class="n">RESP تم الرد</th><th class="n">مفتوح</th><th class="n">متأخر</th></tr></thead>
+        <tbody>
+          <tr><th>Shop Drawing ‏(SD)</th><td class="n">1,166</td><td class="n">189</td><td class="n">115</td><td class="n">102</td><td class="n">8</td><td class="n">2</td><td class="n">—</td><td class="n">2</td><td class="n">0</td></tr>
+          <tr><th>RFP — طلب مقترح</th><td class="n">36</td><td class="n">36</td><td class="n">32</td><td class="n">3</td><td class="n">2</td><td class="n">—</td><td class="n">27</td><td class="n">0</td><td class="n">0</td></tr>
+          <tr><th>RFI — طلب استفسار</th><td class="n">40</td><td class="n">40</td><td class="n">22</td><td class="n">—</td><td class="n">—</td><td class="n">1</td><td class="n">21</td><td class="n">1</td><td class="n">1</td></tr>
+          <tr class="total"><th>الإجمالي</th><td class="n">1,242</td><td class="n">265</td><td class="n">169</td><td class="n">105</td><td class="n">10</td><td class="n">3</td><td class="n">48</td><td class="n">3</td><td class="n">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h3>SD — اعتماد 88.7%</h3><p class="ph" style="margin:0">102 معتمد بملاحظات (B) من 115 عند آخر مراجعة. لا توجد أي حالة A (اعتماد كامل) عند آخر مراجعة في 2026 — الاعتماد الأعلى المسجل هو B.</p></div>
+      <div class="panel"><h3>RFP — لغة الرد RESP</h3><p class="ph" style="margin:0">27 من 32 عند آخر مراجعة حالتها «تم الرد» — وهي لغة ردّ لا كود اعتماد؛ فقط 5 تحمل أكواد اعتماد (3 ‏B و2 ‏C)، ونسبة اعتمادها على هذا الأساس 60%.</p></div>
+      <div class="panel"><h3>أخرى: ‏E ‏2 + ملغاة 1</h3><p class="ph" style="margin:0">ثلاثة تقديمات SD عند آخر مراجعة خارج الأعمدة: حالتان بالكود E كما هو مسجل في المصدر (سيرانو — مدني)، وتقديم واحد ملغى Cancel (سيرانو — معماري). بها يكتمل العدد: 166 + 3 = 169.</p></div>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>القسم</th><th class="n">مستندات</th><th class="n">تقديمات</th><th class="n">عند آخر مراجعة</th><th class="n">لوحات فعلية</th><th>ملاحظة</th></tr></thead>
+        <tbody>
+          <tr><th>معماري ARCH</th><td class="n">1,066</td><td class="n">222</td><td class="n">139</td><td class="n">997</td><td>٨٥.٨٪ من مستندات العام</td></tr>
+          <tr><th>مدني CIVIL</th><td class="n">176</td><td class="n">43</td><td class="n">30</td><td class="n">162</td><td>أعلى كثافة لوحات في سيرانو (159 من 168 مستندًا)</td></tr>
+          <tr class="total"><th>الإجمالي</th><td class="n">1,242</td><td class="n">265</td><td class="n">169</td><td class="n">1,159</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ ٣ المقارنة ============ -->
+  <section class="slide" id="s-compare" data-slide="٣">
+    <div class="slide-head"><span class="tag">شريحة ٣</span><h2>سيرانو × إليفن — وجهًا لوجه</h2></div>
+    <p class="lead">نفس ترتيب البنود في المشروعين حتى تقع عينك على الفرق فورًا: سيرانو يتفوق في الحجم وسرعة الإغلاق، والفجوة الأوضح هي نسبة الاعتماد.</p>
+    <div class="vs">
+      <div class="card">
+        <h3>SERRANO — سيرانو</h3>
+        <div class="big" style="color:var(--accent)">77.9%</div>
+        <div style="font-weight:800">نسبة الاعتماد (A+B)</div>
+        <ul>
+          <li>المستندات <b>1,082</b></li>
+          <li>اللوحات الفعلية <b>1,024</b></li>
+          <li>التقديمات <b>225</b></li>
+          <li>عند آخر مراجعة <b>140</b></li>
+          <li>اعتماد SD وحده <b>89.3%</b></li>
+          <li>مفتوح / متأخر <b>3 / 1</b></li>
+        </ul>
+      </div>
+      <div class="mid">×</div>
+      <div class="card">
+        <h3>ELEVEN — إليفن</h3>
+        <div class="big" style="color:var(--orange)">40.0%</div>
+        <div style="font-weight:800">نسبة الاعتماد (A+B)</div>
+        <ul>
+          <li>المستندات <b>160</b></li>
+          <li>اللوحات الفعلية <b>135</b></li>
+          <li>التقديمات <b>40</b></li>
+          <li>عند آخر مراجعة <b>29</b></li>
+          <li>اعتماد SD وحده <b>83.3%</b></li>
+          <li>مفتوح / متأخر <b>0 / 0</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:20px">
+      <h3>أين تتركز الفجوة؟</h3>
+      <p class="ph">نسبة الاعتماد المجمعة لكل مشروع — وشريط سيرانو أطول بفارق 37.9 نقطة.</p>
+      <div class="bar-row" data-tip="سيرانو: اعتماد 77.9% — ‏95 معتمدًا من 122 ‏(SD + RFP)"><span class="bl">سيرانو</span><div class="bar-track"><div class="bar-fill g" style="width:77.9%"></div></div><span class="bv">77.9%</span></div>
+      <div class="bar-row" data-tip="إليفن: اعتماد 40% — ‏10 معتمدين من 25 ‏(SD + RFP)"><span class="bl">إليفن</span><div class="bar-track"><div class="bar-fill o" style="width:40%"></div></div><span class="bv">40.0%</span></div>
+      <div class="bar-row" data-tip="المجمع: 71.4% — ‏105 من 147"><span class="bl">المجمع</span><div class="bar-track"><div class="bar-fill b" style="width:71.4%"></div></div><span class="bv">71.4%</span></div>
+    </div>
+    <div class="gap-note"><b>قراءة الفجوة بإنصاف:</b> اعتماد SD وحده متقارب (89.3% سيرانو مقابل 83.3% إليفن). الفجوة الكبيرة تأتي من RFP: ‏إليفن كل ردوده عند آخر مراجعة RESP (‏13 من 13) بلا أي كود اعتماد B، بينما سيرانو عنده 3 ‏B من 19 — فتنخفض نسبة إليفن المجمعة إلى 40%. <b>التوصية المسجلة في التقرير:</b> نقل ممارسات إغلاق سيرانو إلى إليفن خلال الربع القادم.</div>
+  </section>
+
+  <!-- ============ ٤ المفتوح والمتأخر ============ -->
+  <section class="slide" id="s-open" data-slide="٤">
+    <div class="slide-head"><span class="tag">شريحة ٤</span><h2>المفتوح والمتأخر — أولًا</h2></div>
+    <p class="lead">من أصل 169 موقفًا عند آخر مراجعة، 3 بنود فقط بلا رد — كلها في سيرانو وقسم المعماري، وواحد منها تجاوز حد الـ 21 يومًا فصار متأخرًا. إليفن نظيف تمامًا: صفر مفتوح وصفر متأخر.</p>
+    <div class="alert-cards">
+      <div class="alert-card open"><div class="v">3</div><div class="t">بنود مفتوحة</div><p>آخر مراجعة بلا تاريخ رد حتى ٢٨ نوفمبر ٢٠٢٦ — بعد استبعاد التقديم الملغي (Cancel) لأنه لا ينتظر ردًا.</p></div>
+      <div class="alert-card over"><div class="v">1</div><div class="t">بند متأخر</div><p>مفتوح منذ أكثر من ٢١ يومًا: ‏RFI-0068 قُدّم ١٦ سبتمبر ومضى عليه ٧٣ يومًا بلا رد — هو أولوية الإغلاق الأولى.</p></div>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>المرجع</th><th>النوع</th><th>الوصف</th><th>تاريخ التقديم</th><th class="n">أيام مفتوح</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><th>SER-…-ARCH-RFI-0068</th><td><span class="pill b">RFI</span></td><td>تعديل أبعاد حمام السباحة في شقة 1771</td><td>١٦ سبتمبر ٢٠٢٦</td><td class="n">73</td><td><span class="pill r">متأخر — UR</span></td></tr>
+          <tr><th>SER-…-ARCH-SD-0295</th><td><span class="pill b">SD</span></td><td>غرفة الكهرباء — مبنى B11 (مراجعة 2)</td><td>١٥ نوفمبر ٢٠٢٦</td><td class="n">13</td><td><span class="pill a">مفتوح — UR</span></td></tr>
+          <tr><th>SER-…-ARCH-SD-0308</th><td><span class="pill b">SD</span></td><td>شقة 02 — نموذج 2: الجداول والرموز (مراجعة 5)</td><td>١٥ نوفمبر ٢٠٢٦</td><td class="n">13</td><td><span class="pill a">مفتوح — UR</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notes">
+      <h3>خطة الإغلاق المقترحة</h3>
+      <ul style="margin:0;padding-inline-start:22px">
+        <li><b>RFI-0068 (٧٣ يومًا):</b> تصعيد فوري — أقدم بند في العام كله بلا رد، ويخص تعديلًا معماريًا في شقة محددة.</li>
+        <li><b>البندان المقدّمان ١٥ نوفمبر:</b> ما زالا داخل مهلة الـ 21 يومًا — المتابعة قبل ٦ ديسمبر تمنع تحوّلهما لمتأخرين.</li>
+        <li><b>إليفن:</b> لا إجراء مطلوبًا — كل مواقفه عند آخر مراجعة مغلقة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ٥ الخط الزمني ============ -->
+  <section class="slide" id="s-time" data-slide="٥">
+    <div class="slide-head"><span class="tag">شريحة ٥</span><h2>إيقاع العام — أرباع وشهور</h2></div>
+    <p class="lead">الشغل لم يتوقف شهرًا واحدًا: كل ربع فوق 65 تقديمًا ما عدا الأخير (أكتوبر–نوفمبر فقط حتى تاريخ الاستخراج). يونيو هو ذروة العام بـ 33 تقديمًا و151 مستندًا.</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>التقديمات حسب الربع — المجمع</h3>
+        <p class="ph">الربع الرابع يغطي أكتوبر ونوفمبر فقط (الاستخراج ٢٨ نوفمبر) — وديسمبر بلا تقديمات مسجلة.</p>
+        <div class="bar-row" data-tip="الربع الأول: 84 تقديمًا — 414 مستندًا"><span class="bl">ربع ١ (ينا–مار)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">84</span></div>
+        <div class="bar-row" data-tip="الربع الثاني: 82 تقديمًا — 408 مستندات"><span class="bl">ربع ٢ (أبر–يون)</span><div class="bar-track"><div class="bar-fill" style="width:97.6%"></div></div><span class="bv">82</span></div>
+        <div class="bar-row" data-tip="الربع الثالث: 67 تقديمًا — 242 مستندًا"><span class="bl">ربع ٣ (يول–سبت)</span><div class="bar-track"><div class="bar-fill" style="width:79.8%"></div></div><span class="bv">67</span></div>
+        <div class="bar-row" data-tip="الربع الرابع: 32 تقديمًا — 178 مستندًا (أكتوبر–نوفمبر فقط)"><span class="bl">ربع ٤ (أكت–نوف)</span><div class="bar-track"><div class="bar-fill" style="width:38.1%"></div></div><span class="bv">32</span></div>
+      </div>
+      <div class="panel">
+        <h3>محطات العام</h3>
+        <p class="ph">خمس محطات تختصر رحلة 2026 من السجلات المتفرقة إلى هذا التقرير.</p>
+        <ul style="margin:0;padding-inline-start:22px">
+          <li><b>يناير–مارس:</b> انطلاقة قوية — 84 تقديمًا و414 مستندًا.</li>
+          <li><b>يونيو:</b> ذروة العام — 33 تقديمًا و151 مستندًا في شهر واحد.</li>
+          <li><b>سبتمبر:</b> أهدأ شهور المستندات (56) مع بقاء التقديمات عند 20.</li>
+          <li><b>أكتوبر:</b> عودة الارتفاع — 27 تقديمًا و122 مستندًا.</li>
+          <li><b>٢٨ نوفمبر:</b> استخراج التقرير — 3 مفتوحة و1 متأخر فقط من 169 موقفًا.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>الربع</th><th class="n">سيرانو — تقديمات</th><th class="n">سيرانو — مستندات</th><th class="n">إليفن — تقديمات</th><th class="n">إليفن — مستندات</th><th class="n">المجمع — تقديمات</th><th class="n">المجمع — مستندات</th></tr></thead>
+        <tbody>
+          <tr><th>ربع ١ — يناير إلى مارس</th><td class="n">65</td><td class="n">359</td><td class="n">19</td><td class="n">55</td><td class="n">84</td><td class="n">414</td></tr>
+          <tr><th>ربع ٢ — أبريل إلى يونيو</th><td class="n">72</td><td class="n">336</td><td class="n">10</td><td class="n">72</td><td class="n">82</td><td class="n">408</td></tr>
+          <tr><th>ربع ٣ — يوليو إلى سبتمبر</th><td class="n">61</td><td class="n">217</td><td class="n">6</td><td class="n">25</td><td class="n">67</td><td class="n">242</td></tr>
+          <tr><th>ربع ٤ — أكتوبر إلى نوفمبر</th><td class="n">27</td><td class="n">170</td><td class="n">5</td><td class="n">8</td><td class="n">32</td><td class="n">178</td></tr>
+          <tr class="total"><th>إجمالي 2026</th><td class="n">225</td><td class="n">1,082</td><td class="n">40</td><td class="n">160</td><td class="n">265</td><td class="n">1,242</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ ٦ التعريفات ============ -->
+  <section class="slide" id="s-notes" data-slide="٦">
+    <div class="slide-head"><span class="tag">شريحة ٦</span><h2>التعريفات وقواعد العدّ</h2></div>
+    <p class="lead">حتى تُقرأ كل الأرقام السابقة بنفس المعنى عند الجميع — هذه هي القواعد التي بُني عليها التقرير حرفيًا.</p>
+    <div class="grid2">
+      <div class="notes" style="margin:0">
+        <h3>قواعد العدّ</h3>
+        <ul style="margin:0;padding-inline-start:22px">
+          <li><b>مستند</b> = صف واحد في بيانات 2026. <b>تقديم</b> = رقم مرجع + مراجعة واحدة. <b>لوحة فعلية</b> = رقم لوحة مميز (Document No) داخل التقديم — الرقم المكرر داخل نفس التقديم يُحسب مرة واحدة، وRFI/RFP بلا أرقام لوحات أصلًا.</li>
+          <li><b>عند آخر مراجعة</b> = أعلى مراجعة مسجلة للمرجع داخل 2026، وحالتها هي الموقف الرسمي.</li>
+          <li><b>نسبة الاعتماد (A+B)</b> = المعتمد (A أو B) ÷ كل مواقف SD + RFP عند آخر مراجعة. ‏RFI خارج النسبة لأنه بلغة ردّ (RESP/UR) لا أكواد اعتماد.</li>
+          <li><b>مفتوح</b> = آخر مراجعة بلا تاريخ رد، مع استبعاد الملغاة. <b>متأخر</b> = مفتوح منذ أكثر من 21 يومًا حتى تاريخ التقرير الثابت ٢٨ نوفمبر ٢٠٢٦.</li>
+        </ul>
+      </div>
+      <div class="notes" style="margin:0">
+        <h3>ملاحظات جودة البيانات</h3>
+        <ul style="margin:0;padding-inline-start:22px">
+          <li>لا توجد أي حالة <b>A</b> (اعتماد كامل) عند آخر مراجعة في نطاق 2026 — أعلى اعتماد مسجل هو B (معتمد بملاحظات).</li>
+          <li>172 من 265 تقديمًا (64.9%) بلا مبنى مسجل في المصدر، لذلك لا تُبنى تصنيفات مبانٍ إلا على الباقي المسجل.</li>
+          <li>الكود <b>E</b> يظهر في تقديمَين SD (سيرانو — مدني) كما هو مسجل في المصدر، ويُعرض ضمن «أخرى» دون تفسير لمعناه.</li>
+          <li>النطاق: RFI وRFP وSD فقط — مدني ومعماري فقط — تواريخ تقديم داخل 2026 فقط — المشروعان سيرانو وإليفن.</li>
+        </ul>
+      </div>
+    </div>
+    <footer>
+      <div class="src">المصدر: «Annual Report 2026 — RFI RFP SD» ‏(Civil &amp; Arch) — تاب Data 2026 ‏(1,242 صفًا) وتاب Open &amp; Overdue، استخراج ٢٨ نوفمبر ٢٠٢٦ من الشيتات الموحدة (نسخ عمل — أصول الشركة لم تُمسّ). كل رقم في هذا العرض محسوب من ذلك الملف، والفلاتر في الشريحة الأولى تعيد حسابه أمامك من نفس البيانات.</div>
+    </footer>
+  </section>
+</main>
+
+<div class="slidenav">
+  <button id="prevBtn" aria-label="الشريحة السابقة">→</button>
+  <button id="nextBtn" aria-label="الشريحة التالية">←</button>
+</div>
+<div class="tooltip" id="tip"></div>
+
+<script>
+/* ===== البيانات المتحقق منها من Data 2026 — خلايا: مشروع × لوج × قسم =====
+   الحالات عند آخر مراجعة. المفتوح/المتأخر موزعة فعليًا: البنود الثلاثة كلها ARCH في سيرانو. */
+var CELLS = [
+ {p:'SER',l:'SD',   d:'CIVIL', docs:159, subs:28,  latest:18, dr:159, B:13, C:3, UR:0, RESP:0,  E:2, CAN:0, open:0, od:0},
+ {p:'SER',l:'RFI',  d:'CIVIL', docs:7,   subs:7,   latest:5,  dr:0,   B:0,  C:0, UR:0, RESP:5,  E:0, CAN:0, open:0, od:0},
+ {p:'SER',l:'RFP',  d:'CIVIL', docs:2,   subs:2,   latest:2,  dr:0,   B:0,  C:0, UR:0, RESP:2,  E:0, CAN:0, open:0, od:0},
+ {p:'SER',l:'SD',   d:'ARCH',  docs:867, subs:141, latest:85, dr:865, B:79, C:3, UR:2, RESP:0,  E:0, CAN:1, open:2, od:0},
+ {p:'SER',l:'RFI',  d:'ARCH',  docs:28,  subs:28,  latest:13, dr:0,   B:0,  C:0, UR:1, RESP:12, E:0, CAN:0, open:1, od:1},
+ {p:'SER',l:'RFP',  d:'ARCH',  docs:19,  subs:19,  latest:17, dr:0,   B:3,  C:2, UR:0, RESP:12, E:0, CAN:0, open:0, od:0},
+ {p:'ELV',l:'SD',   d:'CIVIL', docs:3,   subs:1,   latest:1,  dr:3,   B:1,  C:0, UR:0, RESP:0,  E:0, CAN:0, open:0, od:0},
+ {p:'ELV',l:'RFI',  d:'CIVIL', docs:2,   subs:2,   latest:1,  dr:0,   B:0,  C:0, UR:0, RESP:1,  E:0, CAN:0, open:0, od:0},
+ {p:'ELV',l:'RFP',  d:'CIVIL', docs:3,   subs:3,   latest:3,  dr:0,   B:0,  C:0, UR:0, RESP:3,  E:0, CAN:0, open:0, od:0},
+ {p:'ELV',l:'SD',   d:'ARCH',  docs:137, subs:19,  latest:11, dr:132, B:9,  C:2, UR:0, RESP:0,  E:0, CAN:0, open:0, od:0},
+ {p:'ELV',l:'RFI',  d:'ARCH',  docs:3,   subs:3,   latest:3,  dr:0,   B:0,  C:0, UR:0, RESP:3,  E:0, CAN:0, open:0, od:0},
+ {p:'ELV',l:'RFP',  d:'ARCH',  docs:12,  subs:12,  latest:10, dr:0,   B:0,  C:0, UR:0, RESP:10, E:0, CAN:0, open:0, od:0}
+];
+var MONTHS = {
+ SER:{subs:[21,20,24,27,18,27,15,26,20,22,5,0], docs:[131,104,124,121,82,133,84,77,56,114,56,0]},
+ ELV:{subs:[3,12,4,2,2,6,5,1,0,5,0,0],        docs:[3,40,12,6,48,18,14,11,0,8,0,0]}
+};
+var MNAMES = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var STATUS_META = {
+ B:  {name:'B — معتمد بملاحظات', color:'#d96f1e', meaning:'اعتماد مشروط بملاحظات — يُحتسب داخل نسبة الاعتماد'},
+ C:  {name:'C — غير معتمد', color:'#c22f1d', meaning:'غير معتمد — يُعاد تقديمه بعد التعديل'},
+ UR: {name:'UR — تحت المراجعة', color:'#b8860b', meaning:'ما زال قيد المراجعة — لم يُعتمد ولم يُرفض'},
+ RESP:{name:'RESP — تم الرد', color:'#1d6fb8', meaning:'لغة ردّ RFI وRFP — ردّ مكتمل، ليست كود اعتماد'},
+ OTH:{name:'أخرى — E وملغاة', color:'#7d8fa0', meaning:'كود E كما هو مسجل في المصدر (2) + تقديم ملغى Cancel ‏(1)'}
+};
+var F = {proj:'ALL', log:'ALL', disc:'ALL', status:'ALL'};
+var fmt = function(n){ return n.toLocaleString('en-US'); };
+
+function sel(){
+  return CELLS.filter(function(c){
+    return (F.proj==='ALL'||c.p===F.proj) && (F.log==='ALL'||c.l===F.log) && (F.disc==='ALL'||c.d===F.disc);
+  });
+}
+function sum(rows,k){ return rows.reduce(function(a,c){return a+(c[k]||0);},0); }
+function stCount(rows,k){ if(k==='OTH') return sum(rows,'E')+sum(rows,'CAN'); return sum(rows,k); }
+
+var tip = document.getElementById('tip');
+function bindTip(el, text){
+  el.addEventListener('mousemove', function(e){ tip.textContent=text; tip.style.opacity='1'; tip.style.left=Math.min(e.clientX+14, innerWidth-270)+'px'; tip.style.top=(e.clientY+16)+'px'; });
+  el.addEventListener('mouseleave', function(){ tip.style.opacity='0'; });
+}
+
+function render(){
+  var rows = sel();
+  var docs=sum(rows,'docs'), subs=sum(rows,'subs'), latest=sum(rows,'latest'), dr=sum(rows,'dr');
+  var open=sum(rows,'open'), od=sum(rows,'od'), ur=stCount(rows,'UR');
+  /* approval: A+B over SD+RFP latest; RFI excluded */
+  var apprRows = rows.filter(function(c){return c.l!=='RFI';});
+  var apprBase = sum(apprRows,'latest'), apprNum = sum(apprRows,'B');
+  var apprTxt, apprNote;
+  if(F.log==='RFI'){ apprTxt='—'; apprNote='RFI خارج نسبة الاعتماد — لغته RESP / UR'; }
+  else if(apprBase===0){ apprTxt='—'; apprNote='لا توجد مواقف SD/RFP في هذا الاختيار'; }
+  else { apprTxt=(apprNum/apprBase*100).toFixed(1)+'%'; apprNote='SD + RFP عند آخر مراجعة — ‏'+fmt(apprNum)+' من '+fmt(apprBase); }
+
+  setKpi('docs', fmt(docs)); setKpi('subs', fmt(subs)); setKpi('latest', fmt(latest)); setKpi('drawings', fmt(dr));
+  setKpi('ur', fmt(ur)); setKpi('open', fmt(open)); setKpi('overdue', fmt(od));
+  document.querySelector('[data-kpi="appr"]').innerHTML = apprTxt==='—' ? '—' : apprTxt.replace('%','<small>%</small>');
+  document.querySelector('[data-kpi="apprNote"]').textContent = apprNote;
+
+  var pName = F.proj==='ALL'?'المشروعان معًا':(F.proj==='SER'?'SERRANO سيرانو':'ELEVEN إليفن');
+  var lName = F.log==='ALL'?'اللوجات الثلاثة':F.log;
+  var dName = F.disc==='ALL'?'القسمان':(F.disc==='ARCH'?'معماري':'مدني');
+  document.getElementById('resultLine').innerHTML = 'العرض الحالي: <b>'+pName+'</b> · <b>'+lName+'</b> · <b>'+dName+'</b> ← ‏<b>'+fmt(docs)+'</b> مستندًا · <b>'+fmt(subs)+'</b> تقديمًا · <b>'+fmt(latest)+'</b> عند آخر مراجعة';
+
+  renderDonut(rows, latest);
+  renderBreak(rows);
+  renderMonths();
+  renderStatusFocus(rows, latest);
+}
+function setKpi(k,v){ document.querySelector('[data-kpi="'+k+'"]').textContent=v; }
+
+function renderDonut(rows, latest){
+  var svg = document.getElementById('donut'), leg = document.getElementById('donutLegend');
+  var keys = ['B','C','UR','RESP','OTH'];
+  var total = latest || 1, R=70, C=2*Math.PI*R, off=0, parts='';
+  keys.forEach(function(k){
+    var v = stCount(rows,k); if(v<=0) return;
+    var frac = v/total;
+    var col = STATUS_META[k].color;
+    var dim = (F.status!=='ALL' && F.status!==k) ? ' opacity="0.25"' : '';
+    parts += '<circle cx="95" cy="95" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="30" stroke-dasharray="'+(frac*C-3)+' '+C+'" transform="rotate('+(off*360-90)+' 95 95)"'+dim+'><title>'+STATUS_META[k].name+': '+v+'</title></circle>';
+    off += frac;
+  });
+  if(latest===0) parts = '<circle cx="95" cy="95" r="'+R+'" fill="none" stroke="var(--gray-soft)" stroke-width="30"/>';
+  svg.innerHTML = parts + '<text x="95" y="90" text-anchor="middle" font-size="30" style="fill:var(--ink)">'+fmt(latest)+'</text><text x="95" y="118" text-anchor="middle" font-size="13.5" style="fill:var(--ink2)">عند آخر مراجعة</text>';
+  leg.innerHTML='';
+  keys.forEach(function(k){
+    var v = stCount(rows,k), pc = latest? (v/latest*100).toFixed(1):'0.0';
+    var b = document.createElement('button');
+    b.className='li'+(F.status===k?' on':'');
+    b.innerHTML='<span class="dot" style="background:'+STATUS_META[k].color+'"></span>'+STATUS_META[k].name+'<span class="pc">'+pc+'%</span><b>'+fmt(v)+'</b>';
+    b.addEventListener('click', function(){ setStatus(F.status===k?'ALL':k); });
+    leg.appendChild(b);
+  });
+}
+function renderStatusFocus(rows, latest){
+  var el = document.getElementById('statusFocus');
+  if(F.status==='ALL'){ el.innerHTML='اختر حالة من الفلاتر أو من القائمة لعرض عددها وحدها داخل اختيارك الحالي.'; return; }
+  var v = stCount(rows, F.status);
+  var pc = latest? (v/latest*100).toFixed(1):'0.0';
+  el.innerHTML = 'الحالة المركّزة: <b>'+fmt(v)+'</b> تقديمًا — '+STATUS_META[F.status].name+' ('+pc+'% من مواقف آخر مراجعة في الاختيار).<br>'+STATUS_META[F.status].meaning+'.';
+}
+function barRow(label, val, max, cls, tipText, sub){
+  var pct = max? Math.max(val/max*100, val>0?2:0):0;
+  return '<div class="bar-row" data-tip="'+tipText+'"><span class="bl">'+label+'</span><div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+pct+'%"></div></div><span class="bv">'+fmt(val)+(sub?'<small>'+sub+'</small>':'')+'</span></div>';
+}
+function renderBreak(rows){
+  var box = document.getElementById('breakBars');
+  var html='';
+  if(F.log==='ALL'){
+    html += '<div style="font-weight:900;font-family:Cairo;margin-bottom:2px">المستندات حسب نوع اللوج</div>';
+    var mx=0; ['SD','RFP','RFI'].forEach(function(l){ mx=Math.max(mx, sum(rows.filter(function(c){return c.l===l;}),'docs')); });
+    [['SD','Shop Drawing',''],['RFP','RFP','b'],['RFI','RFI','g']].forEach(function(x){
+      var v=sum(rows.filter(function(c){return c.l===x[0];}),'docs');
+      html += barRow(x[1], v, mx, x[2], x[1]+': '+fmt(v)+' مستندًا');
+    });
+  }
+  if(F.disc==='ALL'){
+    html += '<div style="font-weight:900;font-family:Cairo;margin:14px 0 2px">المستندات حسب القسم</div>';
+    var a=sum(rows.filter(function(c){return c.d==='ARCH';}),'docs'), cv=sum(rows.filter(function(c){return c.d==='CIVIL';}),'docs');
+    html += barRow('معماري ARCH', a, Math.max(a,cv), 'g', 'معماري: '+fmt(a)+' مستندًا');
+    html += barRow('مدني CIVIL', cv, Math.max(a,cv), 'o', 'مدني: '+fmt(cv)+' مستندًا');
+  }
+  if(F.proj==='ALL'){
+    html += '<div style="font-weight:900;font-family:Cairo;margin:14px 0 2px">المستندات حسب المشروع</div>';
+    var s=sum(rows.filter(function(c){return c.p==='SER';}),'docs'), e=sum(rows.filter(function(c){return c.p==='ELV';}),'docs');
+    html += barRow('سيرانو', s, Math.max(s,e), '', 'سيرانو: '+fmt(s)+' مستندًا');
+    html += barRow('إليفن', e, Math.max(s,e), 'b', 'إليفن: '+fmt(e)+' مستندًا');
+  }
+  if(!html) html = barRow('المستندات في الاختيار', sum(rows,'docs'), sum(rows,'docs'), 'g', 'إجمالي مستندات الاختيار الحالي') + '<p style="color:var(--ink2);margin:6px 0 0">اختيارك محدد بالكامل — وسّع أي فلتر لعرض توزيع مقارن.</p>';
+  box.innerHTML = html;
+  box.querySelectorAll('[data-tip]').forEach(function(el){ bindTip(el, el.getAttribute('data-tip')); });
+}
+function renderMonths(){
+  var box = document.getElementById('months');
+  var subs = MNAMES.map(function(_,i){
+    var v=0; if(F.proj==='ALL'||F.proj==='SER') v+=MONTHS.SER.subs[i]; if(F.proj==='ALL'||F.proj==='ELV') v+=MONTHS.ELV.subs[i]; return v;
+  });
+  var docsA = MNAMES.map(function(_,i){
+    var v=0; if(F.proj==='ALL'||F.proj==='SER') v+=MONTHS.SER.docs[i]; if(F.proj==='ALL'||F.proj==='ELV') v+=MONTHS.ELV.docs[i]; return v;
+  });
+  var mx = Math.max.apply(null, subs.concat([1]));
+  var peak = subs.indexOf(Math.max.apply(null, subs));
+  box.innerHTML = subs.map(function(v,i){
+    var h = Math.round(v/mx*120);
+    return '<div class="mcol" data-tip="'+MNAMES[i]+': '+v+' تقديمًا — '+fmt(docsA[i])+' مستندًا"><span class="mv">'+v+'</span><div class="mb'+(i===peak&&v>0?' peak':'')+'" style="height:'+Math.max(h,4)+'px"></div><span class="ml">'+MNAMES[i]+'</span></div>';
+  }).join('');
+  box.querySelectorAll('[data-tip]').forEach(function(el){ bindTip(el, el.getAttribute('data-tip')); });
+  var pName = F.proj==='ALL'?'المشروعان':(F.proj==='SER'?'سيرانو':'إليفن');
+  document.getElementById('monthsNote').textContent = 'تقديمات '+pName+' شهرًا بشهر (بيانات الأشهر على مستوى المشروع). ذروة الاختيار: '+MNAMES[peak]+' بـ '+subs[peak]+' تقديمًا.';
+}
+function setStatus(v){
+  F.status=v;
+  document.querySelectorAll('[data-f="status"]').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-v')===v); });
+  render();
+}
+document.querySelectorAll('.chip').forEach(function(ch){
+  ch.addEventListener('click', function(){
+    var f=ch.getAttribute('data-f'), v=ch.getAttribute('data-v');
+    if(f==='status'){ setStatus(v); return; }
+    F[f]=v;
+    document.querySelectorAll('[data-f="'+f+'"]').forEach(function(c){ c.classList.toggle('on', c===ch); });
+    render();
+  });
+});
+document.querySelectorAll('.bar-row[data-tip]').forEach(function(el){ bindTip(el, el.getAttribute('data-tip')); });
+/* عناوين الأعمدة لكل خلية — تُستخدم في عرض الكروت على الموبايل */
+document.querySelectorAll('table').forEach(function(t){
+  var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function(th){ return th.textContent.trim(); });
+  t.querySelectorAll('tbody tr').forEach(function(tr){
+    Array.prototype.forEach.call(tr.querySelectorAll('td'), function(td, i){
+      var h = heads[i + (tr.querySelector('th') ? 1 : 0)];
+      if(h) td.setAttribute('data-l', h);
+    });
+  });
+});
+render();
+
+/* ===== تنقل الشرائح ===== */
+var slides = ['s-cover','s-dash','s-logs','s-compare','s-open','s-time','s-notes'];
+var cur = 0;
+function go(i){
+  cur = Math.max(0, Math.min(slides.length-1, i));
+  document.getElementById(slides[cur]).scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('nextBtn').addEventListener('click', function(){ go(cur+1); });
+document.getElementById('prevBtn').addEventListener('click', function(){ go(cur-1); });
+document.addEventListener('keydown', function(e){
+  if(e.key==='ArrowLeft') go(cur+1);
+  if(e.key==='ArrowRight') go(cur-1);
+});
+var obs = new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(en.isIntersecting){
+      var id = en.target.id;
+      var idx = slides.indexOf(id); if(idx>=0) cur=idx;
+      var num = en.target.getAttribute('data-slide');
+      document.getElementById('slideno').textContent = num ? ('شريحة '+num+' / ٦') : 'الغلاف';
+      document.querySelectorAll('nav.mainnav a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+id); });
+    }
+  });
+},{rootMargin:'-40% 0px -50% 0px'});
+slides.forEach(function(id){ var el=document.getElementById(id); if(el) obs.observe(el); });
+var heroEl=document.getElementById('s-cover'); if(heroEl) obs.observe(heroEl);
+</script>
+</body>
+</html>
