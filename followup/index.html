@@ -3,127 +3,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الأعمال المطلوب الرد عليها — المشاريع الخمسة</title>
+<title>الأعمال المطلوب الرد عليها — المشاريع الخمسة | ARKAN</title>
 <style>
-:root{--navy:#1F3864;--blue:#2E75B6;--light:#D9E2F3;--gold:#FFF2CC;--grey:#F2F2F2;--red:#C00000;--green:#375623;--orange:#BF8F00}
+:root{--navy:#16283F;--navy2:#1F3864;--blue:#2E75B6;--sky:#5B9BD5;--gold:#E8A33D;--bg:#E9EDF3;--card:#fff;--ink:#1F2A37;--mut:#68707C;--line:#E1E6EE;--green:#2F7D4F;--greenbg:#E3F1E8;--amber:#9A6B00;--amberbg:#FBF0D3;--red:#B42318;--redbg:#FDECEA;--org:#B54708;--orgbg:#FEF0E4}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#EEF1F6;color:#262626;line-height:1.5}
-header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:26px 18px 20px;text-align:center}
-header h1{font-size:clamp(20px,4vw,32px);margin-bottom:6px}
-header p{opacity:.9;font-size:14px}
-.wrap{max-width:1280px;margin:0 auto;padding:16px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.kpi{background:#fff;border-radius:10px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.kpi b{display:block;font-size:26px;color:var(--navy)}
-.kpi span{font-size:12.5px;color:#595959;font-weight:600}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.tab{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;font-size:14px}
-.tab.active{background:var(--navy);color:#fff}
-.tab small{opacity:.75;font-weight:400}
-.filters{background:#fff;border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.filters label{font-size:12px;font-weight:700;color:#404040;display:block;margin-bottom:4px}
-.filters select,.filters input{width:100%;padding:8px;border:1px solid #BFBFBF;border-radius:6px;font-size:14px;font-family:inherit}
-.count-line{margin:12px 2px;font-weight:700;color:var(--navy)}
-.tablebox{background:#fff;border-radius:10px;overflow:auto;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-table{width:100%;border-collapse:collapse;min-width:980px;font-size:13.5px}
-th{background:var(--navy);color:#fff;padding:10px 8px;text-align:right;white-space:nowrap;cursor:pointer}
-td{padding:8px;border-bottom:1px solid #E7EAF0;vertical-align:top}
-tr:nth-child(even) td{background:var(--grey)}
-.ref{font-weight:700;color:var(--navy);direction:ltr;text-align:left;white-space:nowrap}
-.subj{direction:ltr;text-align:left;min-width:260px}
-.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;white-space:nowrap}
-.b-ur{background:#E2EFDA;color:var(--green)}
-.b-fo{background:var(--gold);color:var(--orange)}
-.days{font-weight:800;text-align:center}
-.hot{color:var(--red)}
-.notes{background:#fff;border-radius:10px;padding:16px;margin-top:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:13.5px}
-.notes h3{color:var(--navy);margin-bottom:8px}
-.notes li{margin:4px 18px 4px 0}
-.notes table{min-width:0;font-size:13px}
-.notes th{cursor:default}
-footer{text-align:center;color:#808080;font-size:12px;padding:16px}
-@media print{.filters,.tabs{display:none}body{background:#fff}}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.topbar{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 22px;font-size:13px}
+.topbar .brand{font-weight:800;letter-spacing:.5px;font-size:15px}
+.topbar .brand span{color:var(--gold)}
+.hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 55%,var(--blue) 100%);color:#fff;padding:30px 22px 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(600px 200px at 15% 0%,rgba(255,255,255,.14),transparent 60%);pointer-events:none}
+.hero h1{font-size:clamp(22px,4vw,34px);font-weight:800;margin-bottom:6px}
+.hero p{opacity:.92;font-size:14px;max-width:820px}
+.hero .date{display:inline-block;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:4px 14px;border-radius:999px;font-size:12.5px;font-weight:700}
+.wrap{max-width:1320px;margin:-42px auto 0;padding:0 16px 20px;position:relative;z-index:2}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(22,40,63,.10);border-top:4px solid var(--blue);display:flex;gap:12px;align-items:center}
+.kpi.gold{border-top-color:var(--gold)}.kpi.green{border-top-color:var(--green)}.kpi.red{border-top-color:var(--red)}.kpi.grey{border-top-color:#98A2B3}
+.kpi .ic{width:44px;height:44px;border-radius:12px;background:#EBF2FA;display:flex;align-items:center;justify-content:center;flex:none}
+.kpi.green .ic{background:var(--greenbg)}.kpi.gold .ic{background:var(--amberbg)}.kpi.red .ic{background:var(--redbg)}.kpi.grey .ic{background:#EEF1F5}
+.kpi svg{width:22px;height:22px}
+.kpi b{font-size:27px;color:var(--navy);line-height:1.1;display:block}
+.kpi span{font-size:12px;color:var(--mut);font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:12px}
+.panel{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(22,40,63,.08)}
+.panel h3{color:var(--navy);font-size:15.5px;margin-bottom:4px}
+.panel .sub{color:var(--mut);font-size:12px;margin-bottom:12px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;gap:8px;margin:7px 0;font-size:12.5px}
+.bar-row .nm{font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden}
+.track{background:#EEF1F5;border-radius:6px;height:16px;display:flex;overflow:hidden}
+.seg-ur{background:var(--blue)}.seg-fo{background:var(--gold)}
+.legend{display:flex;gap:16px;font-size:11.5px;color:var(--mut);margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:5px}
+.donut-wrap{display:flex;align-items:center;gap:14px}
+.dleg{font-size:12.5px}
+.dleg div{margin:4px 0}
+.dleg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:6px}
+.age-row{display:grid;grid-template-columns:64px 1fr 30px;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
+.age-track{background:#EEF1F5;border-radius:6px;height:14px}
+.age-fill{height:100%;border-radius:6px;background:var(--sky)}
+.age-fill.hot{background:var(--red)}
+.slicers{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(22,40,63,.08);margin-top:12px}
+.slicers h3{color:var(--navy);font-size:15.5px;margin-bottom:10px}
+.sl-label{font-size:11.5px;font-weight:800;color:var(--mut);margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid #C6D2E4;background:#F6F9FC;color:var(--navy2);border-radius:9px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit;transition:.15s}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.chip small{opacity:.7;font-weight:400}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+.frow label{font-size:11.5px;font-weight:800;color:var(--mut);display:block;margin-bottom:4px}
+.frow select,.frow input{width:100%;padding:9px 10px;border:1.5px solid #C6D2E4;border-radius:9px;font-size:13.5px;font-family:inherit;background:#fff}
+.count-line{margin:14px 2px 8px;font-weight:800;color:var(--navy);font-size:14px}
+.count-line span{color:var(--mut);font-weight:600;font-size:12.5px}
+.tablebox{background:var(--card);border-radius:14px;overflow:auto;box-shadow:0 4px 14px rgba(22,40,63,.08);max-height:75vh}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:1020px;font-size:13.5px}
+thead th{position:sticky;top:0;background:var(--navy);color:#fff;padding:12px 10px;text-align:right;white-space:nowrap;font-size:13px;z-index:1}
+tbody td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{transition:background .12s}
+tbody tr:hover td{background:#F0F5FB}
+tbody tr:nth-child(even) td{background:#F8FAFC}
+tbody tr:nth-child(even):hover td{background:#F0F5FB}
+.proj{font-weight:800;color:var(--navy);white-space:nowrap}
+.typechip{background:#EBF2FA;color:var(--navy2);border-radius:6px;padding:2px 9px;font-weight:800;font-size:12px;white-space:nowrap}
+.ref{font-family:Consolas,'Courier New',monospace;font-weight:700;color:var(--navy2);direction:ltr;text-align:left;white-space:nowrap;font-size:12.5px}
+.subj{direction:ltr;text-align:left;min-width:250px;max-width:430px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.revchip{background:#EEF1F5;border-radius:6px;padding:1px 8px;font-weight:700}
+.date{white-space:nowrap;color:#3D4756}
+.dpill{display:inline-block;min-width:38px;text-align:center;border-radius:999px;padding:2px 9px;font-weight:800}
+.d-ok{background:var(--greenbg);color:var(--green)}.d-mid{background:var(--amberbg);color:var(--amber)}.d-warn{background:var(--orgbg);color:var(--org)}.d-hot{background:var(--redbg);color:var(--red)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%}
+.b-ur{background:var(--greenbg);color:var(--green)}.b-ur:before{background:var(--green)}
+.b-fo{background:var(--amberbg);color:var(--amber)}.b-fo:before{background:var(--gold)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+.alert{background:#FFF8E8;border:1.5px solid #F0D48A;border-radius:14px;padding:16px 18px;font-size:13.5px}
+.alert h3{color:#7A5200;margin-bottom:8px;font-size:15px}
+.alert li{margin:5px 18px 5px 0}
+.cmp table{min-width:0;font-size:13px}
+.cmp thead th{position:static;background:var(--navy2);padding:9px}
+.cmp td{padding:8px 10px}
+footer{text-align:center;color:#8A94A6;font-size:12px;padding:18px}
+@media print{.slicers,.topbar{display:none}.hero{padding-bottom:20px}.wrap{margin-top:10px}.tablebox{max-height:none}}
 </style>
 </head>
 <body>
-<header>
+<div class="topbar"><div class="brand">ARKAN <span>|</span> متابعة الأعمال</div><div>لوحة متابعة التقديمات المطلوب الرد عليها</div></div>
+<div class="hero">
 <h1>تقرير الأعمال المطلوب الرد عليها</h1>
-<p>المشاريع الخمسة: SERRANO • ELEVEN • ATIKA • Talah • Lanborghini — بتاريخ 29 نوفمبر 2026</p>
-<p style="font-size:12.5px">مصدر البيانات: ملفات تقارير المتابعة المرفوعة، وتم تعليم كل بند بمطابقته لحالة UR في اللوجات الأصلية</p>
-</header>
+<p>متابعة موحّدة لخمسة مشاريع — كل بند مُتحقق منه مقابل حالة UR في اللوجات الأصلية، ومُعلّم بنتيجته: «UR مؤكد» أو «متابعة فقط».</p>
+<span class="date">تاريخ التقرير: 29 نوفمبر 2026 — SERRANO • ELEVEN • ATIKA • Talah • Lanborghini</span>
+</div>
 <div class="wrap">
 <div class="kpis" id="kpis"></div>
-<div class="tabs" id="tabs"></div>
-<div class="filters">
-<div><label>بحث (رقم / موضوع)</label><input id="q" type="text" placeholder="ابحث..."></div>
-<div><label>نوع اللوج</label><select id="ft"><option value="">الكل</option></select></div>
-<div><label>القسم</label><select id="fd"><option value="">الكل</option></select></div>
+<div class="grid3">
+<div class="panel"><h3>البنود حسب المشروع</h3><div class="sub">مقسّمة: UR مؤكد في اللوج / متابعة فقط</div><div id="ch-proj"></div><div class="legend"><span><i style="background:var(--blue)"></i>UR مؤكد</span><span><i style="background:var(--gold)"></i>متابعة فقط</span></div></div>
+<div class="panel"><h3>البنود حسب نوع اللوج</h3><div class="sub">توزيع إجمالي البنود (155)</div><div class="donut-wrap"><div id="ch-donut"></div><div class="dleg" id="ch-dleg"></div></div></div>
+<div class="panel"><h3>أعمار البنود</h3><div class="sub">حسب أيام الانتظار حتى تاريخ التقرير</div><div id="ch-age"></div></div>
+</div>
+<div class="slicers">
+<h3>تصفية العرض</h3>
+<div class="sl-label">المشروع</div><div class="chips" id="chips-proj"></div>
+<div class="sl-label">نوع اللوج</div><div class="chips" id="chips-type"></div>
+<div class="frow">
+<div><label>بحث برقم المرجع أو الموضوع</label><input id="q" type="text" placeholder="ابحث هنا..."></div>
+<div><label>القسم</label><select id="fd"><option value="">كل الأقسام</option></select></div>
 <div><label>المتابعة مع</label><select id="ff"><option value="">الكل</option></select></div>
-<div><label>مدة الانتظار</label><select id="fa"><option value="0">الكل</option><option value="30">أكثر من 30 يوم</option><option value="60">أكثر من 60 يوم</option><option value="90">أكثر من 90 يوم</option></select></div>
-<div><label>المطابقة مع اللوجات</label><select id="fu"><option value="">الكل</option><option value="1">UR مؤكد في اللوج</option><option value="0">متابعة فقط</option></select></div>
+<div><label>مدة الانتظار</label><select id="fa"><option value="0">الكل</option><option value="14">أكثر من 14 يوم</option><option value="30">أكثر من 30 يوم</option><option value="60">أكثر من 60 يوم</option><option value="90">أكثر من 90 يوم</option></select></div>
+<div><label>المطابقة مع اللوجات</label><select id="fu"><option value="">الكل</option><option value="1">UR مؤكد فقط</option><option value="0">متابعة فقط</option></select></div>
+</div>
 </div>
 <div class="count-line" id="countline"></div>
 <div class="tablebox"><table>
-<thead><tr>
-<th>المشروع</th><th>النوع</th><th>القسم</th><th>الرقم المرجعي</th><th>Rev</th><th>الموضوع</th><th>تاريخ التقديم</th><th id="thdays">أيام الانتظار ↕</th><th>بعد خصم الإجازات</th><th>المتابعة</th><th>الحالة</th>
-</tr></thead>
+<thead><tr><th>المشروع</th><th>النوع</th><th>القسم</th><th>الرقم المرجعي</th><th>Rev</th><th>الموضوع</th><th>تاريخ التقديم</th><th id="thdays" style="cursor:pointer">أيام الانتظار ⇅</th><th>بعد خصم الإجازات</th><th>المتابعة</th><th>الحالة</th></tr></thead>
 <tbody id="tbody"></tbody>
 </table></div>
 <div class="notes">
-<h3>ملخص المطابقة مع تقرير UR من اللوجات</h3>
-<table><thead><tr><th>المشروع</th><th>بنود تقرير المتابعة</th><th>مطابق UR</th><th>عندهم بس</th><th>UR مش عندهم</th></tr></thead>
-<tbody>
-<tr><td>SERRANO</td><td>28</td><td>28</td><td>0</td><td>1</td></tr>
-<tr><td>ELEVEN</td><td>17</td><td>17</td><td>0</td><td>0</td></tr>
-<tr><td>ATIKA</td><td>44</td><td>28</td><td>16</td><td>5</td></tr>
-<tr><td>Talah</td><td>55</td><td>33</td><td>22</td><td>0</td></tr>
-<tr><td>Lanborghini</td><td>11</td><td>9</td><td>2</td><td>1</td></tr>
-</tbody></table>
-<h3 style="margin-top:12px">تنبيهات من المراجعة</h3>
-<ul>
-<li>الصفحة دي مبنية من الشيت الصحيح لكل ملف — خد بالك إن ملفات ATIKA وTALAH فيها شيت قديم بتاع SERRANO، وملف Lanborghini فيه شيت قديم بتاع ELEVEN، ودي ما اتعرضتش هنا.</li>
-<li>بنود «متابعة فقط» مش UR في اللوج: منها بنود حالتها B أو Closed، وبنود مش موجودة في اللوجات الحالية على Drive (أبرزها 21 بند BOQ بتوع Talah).</li>
-<li>بنود UR حقيقية غايبة من تقارير المتابعة: ATIKA خمسة (منهم ST-0054 وMTR-0053)، وSERRANO بند SD-0226، وLanborghini بند TS-0018.</li>
-</ul>
+<div class="panel cmp"><h3>ملخص المطابقة مع تقرير UR</h3><div class="sub">تقرير المتابعة × استخراج اللوجات</div>
+<table><thead><tr><th>المشروع</th><th>بنود المتابعة</th><th>مطابق UR</th><th>عندهم بس</th><th>UR غايب عندهم</th></tr></thead><tbody>
+<tr><td class="proj">SERRANO</td><td>28</td><td>28</td><td>0</td><td>1</td></tr>
+<tr><td class="proj">ELEVEN</td><td>17</td><td>17</td><td>0</td><td>0</td></tr>
+<tr><td class="proj">ATIKA</td><td>44</td><td>28</td><td>16</td><td>5</td></tr>
+<tr><td class="proj">Talah</td><td>55</td><td>33</td><td>22</td><td>0</td></tr>
+<tr><td class="proj">Lanborghini</td><td>11</td><td>9</td><td>2</td><td>1</td></tr>
+</tbody></table></div>
+<div class="alert"><h3>تنبيهات المراجعة</h3><ul>
+<li>الصفحة مبنية من الشيت الصحيح لكل ملف فقط — ملفا ATIKA وTALAH فيهما شيت قديم خاص بـ SERRANO، وملف Lanborghini فيه شيت قديم خاص بـ ELEVEN، ولم تُعرض هنا.</li>
+<li>بنود «متابعة فقط» ليست UR في اللوج: منها ما حالته B أو Closed، ومنها غير موجود في اللوجات الحالية على Drive (أبرزها 21 بند BOQ لمشروع Talah).</li>
+<li>بنود UR حقيقية غائبة من تقارير المتابعة: ATIKA خمسة (منها ST-0054 وMTR-0053)، وSERRANO بند SD-0226، وLanborghini بند TS-0018.</li>
+</ul></div>
 </div>
-<footer>أُعدت من ملفات المتابعة المرفوعة ولوجات المشاريع على Drive — 29 نوفمبر 2026</footer>
+<footer>أُعدّت هذه اللوحة من ملفات تقارير المتابعة المرفوعة ولوجات المشاريع على Google Drive — 29 نوفمبر 2026</footer>
 </div>
 <script>
 const DATA=[{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-0477","rev":"2","s":"KEYPLAN - BASEMENT COLUMNS- LANDSCAPE - PHASE 06","in":"2026-11-24","days":5,"wd":3,"f":"المكتب","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-0496","rev":"1","s":"KEY PLAN COLUMNS&AXES PLAN UPPER ROOF Type C1 (B11 & B13)","in":"2026-11-16","days":13,"wd":9,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-0497","rev":"1","s":"KEY PLAN - UPPER ROOF -TYPE C1 (B11 & B13)","in":"2026-11-16","days":13,"wd":9,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-Civil-SD-0537","rev":"1","s":"BOTTOM Y DIRECTION UR SLAB TYPE (E) 1/2","in":"2026-11-11","days":18,"wd":15,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-568","rev":"1","s":"COL AND AXES -PHASE 07 - L.S","in":"2026-11-15","days":14,"wd":12,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-571","rev":"0","s":"GENERAL LAYOUT PHASE 03 SLAB","in":"2026-11-12","days":17,"wd":14,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-572","rev":"0","s":"KEYPLAN RFT-FOUNDATION- R.W AND FOOTING,STARTER BAR - PHASE 07 - ZONE(3),(4)-L.S","in":"2026-11-15","days":14,"wd":12,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-575","rev":"0","s":"KEYPLAN-RFT - GROUND BEAMS AND FOOTING - PHASE 07 - ZONE(06)-L.S","in":"2026-11-16","days":13,"wd":11,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-576","rev":"0","s":"KEYPLAN RFT SLAB PHASE 04 - ALL ZONES FROM 01 TO 06","in":"2026-11-16","days":13,"wd":11,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-578","rev":"0","s":"KEYPLAN-RFT - GROUND BEAMS - PHASE 07 - ZONE(02)-L.S","in":"2026-11-18","days":11,"wd":9,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-579","rev":"0","s":"KEY PLAN RFT BEAMS DIR (X) FOR PHASE 03-ZONE 03","in":"2026-11-21","days":8,"wd":7,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-580","rev":"0","s":"KAY PLAN- RFT -UPPER ROOF SLAB-TYPE (C1)-B11&13 .","in":"2026-11-21","days":8,"wd":7,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-581","rev":"0","s":"KEY PLAN - RFT - GROUND BEAMS - PHASE 03 -ZONE ( 08 & 09 &10)","in":"2026-11-21","days":8,"wd":7,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-582","rev":"0","s":"KEYPLANE RFT BEAMS ZONE 05&06-PHASE 04","in":"2026-11-23","days":6,"wd":5,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-584","rev":"0","s":"KEYPLAN -RFT -FOOTING & STARTER BAR - PHASE 07 - ZONE(1),(2)-L.S","in":"2026-11-25","days":4,"wd":2,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-SD-585","rev":"0","s":"KEY PLAN RFT BEAMS BASEMENT DIR (X) FOR PHASE 03-ZONE 03","in":"2026-11-25","days":4,"wd":2,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0363","rev":"1","s":"LANDSCAPE - HARDSCAPE - PHASE TWO - LEGEND","in":"2026-10-24","days":36,"wd":25,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0505","rev":"0","s":"TYPE (A) - ID - UNITS (704 ) - KEYPLAN","in":"2026-11-17","days":12,"wd":10,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0506","rev":"0","s":"TYPE (C) - ID - UNITS ( GR02-102-202-302-402-502-602 ) - KEYPLAN","in":"2026-11-21","days":8,"wd":7,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0507","rev":"0","s":"TYPE (A) - ID - UNITS (GR03) - KEYPLAN","in":"2026-11-24","days":5,"wd":4,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0508","rev":"0","s":"TYPE (C) - ID - UNITS ( GR01 ) - KEYPLAN","in":"2026-11-24","days":5,"wd":4,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0509","rev":"0","s":"TYPE (C) - ID - UNIT ( 702 ) - KEYPLAN","in":"2026-11-26","days":3,"wd":2,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0510","rev":"0","s":"TYPE (B) - ID - UNIT ( 803) - KEYPLAN","in":"2026-11-24","days":5,"wd":4,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0511","rev":"0","s":"TYPE (C) - ID - UNITS ( GR03-103-203-303-403-503-603 ) - KEYPLAN","in":"2026-11-25","days":4,"wd":3,"f":"","ur":true},{"p":"ATIKA","t":"SD","d":"Arch","ref":"ATIKA-NP-KA-ARK-ARCH-SD-0512","rev":"0","s":"TYPE (C) - ID - UNITS (101-201-301-401-501-601 ) - KEYPLAN","in":"2026-11-25","days":4,"wd":3,"f":"","ur":true},{"p":"ATIKA","t":"BOQ","d":"Civil","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0480","rev":"1","s":"COLUMNS & WALL OF 2nd,3rd,4th FLOOR - TYPE D","in":"2026-11-24","days":5,"wd":3,"f":"SITE","ur":false},{"p":"ATIKA","t":"BOQ","d":"Arch","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0531","rev":"2","s":"RC FOUNDATIONS - PHASE 10","in":"2026-11-26","days":3,"wd":1,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Arch","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0533","rev":"0","s":"Main Water Feature Chemical Insulation - Phase 01.","in":"2026-11-23","days":6,"wd":4,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Arch","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0534","rev":"0","s":"PC, RC AND UPSTAND FOR WATER FEATURE - PHASE 01","in":"2026-11-23","days":6,"wd":5,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Arch","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0535","rev":"0","s":"PC, RC AND UPSTAND FOR WATER FEATURE No. 03 PHASE 01","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Arch","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0536","rev":"0","s":"PC, RC AND UPSTAND FOR WATER FEATURE No. 04-05 PHASE 01","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Arch","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0537","rev":"0","s":"PC, RC AND UPSTAND FOR WATER FEATURE No. 06-07-08 PHASE 02","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Elec","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0538","rev":"0","s":"RC AND UPSTAND FOR WATER FEATURE No. 09-10 PHASE 02","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Elec","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0539","rev":"0","s":"COLUMNS OF 5TH-6TH-7TH FLOOR - TYPE D - B15","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Elec","ref":"ATIKA-NP-KA-ARK-Civil-BOQ-0540","rev":"0","s":"fifth FLOOR Slab Of B15 -Type D","in":"2026-11-26","days":3,"wd":2,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Elec","ref":"ATIKA-NP-KA-ARK-MECH- BOQ-0008","rev":"0","s":"As Built QS - HVAC- Freon Copper Pipes Quantity for Type (H) Buildings: 07,08,09","in":"2026-11-17","days":12,"wd":10,"f":"","ur":false},{"p":"ATIKA","t":"BOQ","d":"Elec","ref":"ATIKA-NP-KA-ARK-MECH- BOQ-0009","rev":"0","s":"As Built QS - HVAC- Freon Copper Pipes Quantity for Type (I) Buildings: 01,02,03,0,4,05,06,10","in":"2026-11-19","days":10,"wd":8,"f":"","ur":false},{"p":"ATIKA","t":"MTR","d":"Civil","ref":"ATIKA-NP-KA-ARK-CIVIL-MTR-0017","rev":"0","s":"ETACO THREADED STUDS-M16-Grade8.8","in":"2026-11-25","days":4,"wd":3,"f":"","ur":false},{"p":"ATIKA","t":"ST","d":"Arch","ref":"ATK-NP-KA-ARK-ARCH-ST-0060","rev":"0","s":"JUTIK for paints and building materials","in":"2026-11-23","days":6,"wd":5,"f":"المكتب","ur":false},{"p":"ATIKA","t":"ST","d":"Mech","ref":"ATK-NP-KA-ARK-MECH-ST-0029","rev":"1","s":"Evolve company For Irrigation And Infrastructure","in":"2026-11-24","days":5,"wd":4,"f":"م. محمود ناصر","ur":false},{"p":"ATIKA","t":"RFP","d":"Mech","ref":"ATK-NP-KA-ARK-MECH-RFP-0011","rev":"0","s":"Modification of Fountain 11 Pipe Routing-Landscape","in":"2026-10-06","days":54,"wd":45,"f":"م. محمود ناصر","ur":false},{"p":"ATIKA","t":"RFI","d":"Arch","ref":"ATK-NP-KA-ARK-Arch-RFI-0085","rev":"0","s":"Missing AITR ROOM'S door details - AITR Room (Atika Main gate) – Landscape","in":"2026-10-11","days":49,"wd":35,"f":"المكتب","ur":true},{"p":"ATIKA","t":"RFI","d":"Civil","ref":"ATK-NP-KA-ARK-CIVIL-RFI-0087","rev":"1","s":"Conflict Between Electrical & Structural drawings - Fence (Electrical Room)","in":"2026-09-15","days":75,"wd":52,"f":"","ur":true},{"p":"ATIKA","t":"RFI","d":"Civil","ref":"ATIKA-NP-KH-ARK-GEN-RFI-0028","rev":"0","s":"Conflict between the (STR & ARCH & ELEC ) Phase 07","in":"2026-11-17","days":12,"wd":8,"f":"","ur":true},{"p":"ELEVEN","t":"SD","d":"Elec","ref":"ELEVEN-NP-KA-ARK-ELEC-SD-0148","rev":"1","s":"SKYLIGHT LIGHTING -SEVENTH FLOOR LEVEL-OVERALL","in":"2026-11-26","days":3,"wd":2,"f":"م . احمد معتوق","ur":true},{"p":"ELEVEN","t":"SD","d":"Elec","ref":"ELEVEN-NP-KA-ARK-ELEC-SD-0149","rev":"1","s":"LOAD SCHEDULES CALCULATIONS FOR - EMCC-FAN-B2-01","in":"2026-11-25","days":4,"wd":3,"f":"","ur":true},{"p":"ELEVEN","t":"SD","d":"Elec","ref":"ELEVEN-NP-KA-ARK-ELEC-SD-0150","rev":"1","s":"LOAD SCHEDULES CALCULATIONS FOR - EMCC-FAN-B1-01","in":"2026-11-26","days":3,"wd":2,"f":"","ur":true},{"p":"ELEVEN","t":"SD","d":"Mech","ref":"ELEVEN-NP-KA-ARK-MECH-SD-0134","rev":"3","s":"MEP COMPOSITE WORK AT BASEMENT 1 / OVERALL PLAN","in":"2026-11-14","days":15,"wd":13,"f":"م. محمود ناصر","ur":true},{"p":"ELEVEN","t":"SD","d":"Mech","ref":"ELEVEN-NP-KA-ARK-MECH-SD-0147","rev":"1","s":"ALL TRADES IN FOURTH FLOOR PLAN NON-TYPICAL","in":"2026-11-16","days":13,"wd":11,"f":"","ur":true},{"p":"ELEVEN","t":"RFI","d":"Elec","ref":"ELEVEN-NP-KA-ARK-ELEC-RFI-0082","rev":"1","s":"MCC Panels","in":"2026-11-24","days":5,"wd":4,"f":"م . احمد معتوق","ur":true},{"p":"ELEVEN","t":"RFI","d":"Elec","ref":"ELEVEN-NP-KA-ARK-ELEC-RFI-0083","rev":"1","s":"Basement 02 fans ( EXH.F-B2-01 ) quantity","in":"2026-11-11","days":18,"wd":15,"f":"","ur":true},{"p":"ELEVEN","t":"RFI","d":"Elec","ref":"ELEVEN-NP-KA-ARK-ELEC-RFI-0084","rev":"0","s":"Business area fire alarm detectors - Third Floor","in":"2026-11-11","days":18,"wd":15,"f":"","ur":true},{"p":"ELEVEN","t":"MTR","d":"Mech","ref":"ELEVEN-NP-KA-ARK-MECH-MTR-0105","rev":"0","s":"ELNADA - VOLUME CONTROL DAMPER","in":"2026-11-03","days":26,"wd":18,"f":"م. محمود ناصر","ur":true},{"p":"ELEVEN","t":"MTR","d":"Mech","ref":"ELEVEN-NP-KA-ARK-MECH-MTR-0106","rev":"0","s":"ELNADA - Air Outlets","in":"2026-11-03","days":26,"wd":18,"f":"","ur":true},{"p":"ELEVEN","t":"MTR","d":"Civil","ref":"ELEVEN-NP-KA-ARK-CIVIL-MTR-0033","rev":"0","s":"Horse HM-500-High Performance Injectable Epoxy Anchor Adhesive","in":"2026-10-27","days":33,"wd":23,"f":"المكتب","ur":true},{"p":"ELEVEN","t":"MTR","d":"Civil","ref":"ELEVEN-NP-KA-ARK-CIVIL-MTR-0034","rev":"0","s":"Horse HM-500-High Performance Injectable Epoxy Anchor Adhesive","in":"2026-10-27","days":33,"wd":23,"f":"","ur":true},{"p":"ELEVEN","t":"RFP","d":"Elec","ref":"ELEVEN-NP-KA-ARK-ELEC-RFP-0056","rev":"1","s":"Parking System Two Proposal","in":"2026-09-15","days":75,"wd":52,"f":"HOLD for REV...\n20-09-2026","ur":true},{"p":"ELEVEN","t":"RFP","d":"Mech","ref":"ELEVEN-NP-KA-ARK-MECH-RFP-0044","rev":"0","s":"Modifications to the Water Supply on the FIFTH floor - ( OFFICE. NO .17,18,19,23&24)","in":"2026-10-07","days":53,"wd":45,"f":"م. محمد عبدالباقى\n24-11-2026","ur":true},{"p":"ELEVEN","t":"BOQ","d":"Arch","ref":"ELEVEN-NP-KA-ARK-ARCH-BOQ-0159","rev":"1","s":"SANDWICH PANEL","in":"2026-11-18","days":11,"wd":9,"f":"SITE","ur":true},{"p":"ELEVEN","t":"BOQ","d":"Arch","ref":"ELEVEN-NP-KA-ARK-ARCH-BOQ-0167","rev":"1","s":"SANDWICH PANEL STEEL","in":"2026-11-18","days":11,"wd":9,"f":"","ur":true},{"p":"ELEVEN","t":"BOQ","d":"Arch","ref":"ELEVEN-NP-KA-ARK-ARCH-BOQ-0188","rev":"0","s":"Marble triesta beige for Copping","in":"2026-11-25","days":4,"wd":3,"f":"","ur":true},{"p":"Lanborghini","t":"SD","d":"Civil","ref":"LAM-NP-KA-ARK-CIVIL-SD-0052","rev":"2","s":"KEY PLAN RFT - COLUMNS,CORE - TYPE (G) - FIRST FLOOR -B2- ZONE (2)","in":"2026-11-09","days":20,"wd":14,"f":"المكتب","ur":true},{"p":"Lanborghini","t":"SD","d":"Civil","ref":"LAM-NP-KA-ARK-CIVIL-SD-0069","rev":"0","s":"COLUMNS & AXES--(AFTER VALUE ENGINEERING) BUILDING G -B04-GROUND FLOOR","in":"2026-11-25","days":4,"wd":2,"f":"","ur":true},{"p":"Lanborghini","t":"ST","d":"Civil","ref":"LAM-NP-KA-ARK-CIVIL-TS-0019","rev":"0","s":"MOS for Modification of Two Isolated Footing & Implement Column Inside Each One -Building B02","in":"2026-11-10","days":19,"wd":13,"f":"","ur":false},{"p":"Lanborghini","t":"RFI","d":"Civil","ref":"LAM-NP-KA-ARK-CIVIL-RFI-0016","rev":"0","s":"structural/Arch Coordination – Depressions, Beams & Shaft Levels (See Clouded Attachment)","in":"2026-11-25","days":4,"wd":2,"f":"المكتب","ur":true},{"p":"Lanborghini","t":"RFI","d":"Gen","ref":"LAM-NP-KA-ARK-GEN-RFI-0001","rev":"1","s":"Increasing all cores walls thickness","in":"2026-07-28","days":124,"wd":88,"f":"","ur":true},{"p":"Lanborghini","t":"RFI","d":"Gen","ref":"LAM-NP-KA-ARK-GEN-RFI-0002","rev":"1","s":"GROUND FLOOR WET AREAS SLAB DEPRESSION","in":"2026-08-09","days":112,"wd":80,"f":"","ur":true},{"p":"Lanborghini","t":"RFI","d":"Gen","ref":"LAM-NP-KA-ARK-GEN-RFI-0003","rev":"2","s":"Transformer and RMU Room Details","in":"2026-11-23","days":6,"wd":4,"f":"","ur":true},{"p":"Lanborghini","t":"RFI","d":"Gen","ref":"LAM-NP-KA-ARK-GEN-RFI-0005","rev":"0","s":"Conflict Between landscape and structural","in":"2026-08-24","days":97,"wd":69,"f":"","ur":true},{"p":"Lanborghini","t":"RFI","d":"Mech","ref":"LAM-NP-KA-ARK-MECH-RFI-0002","rev":"0","s":"Missing Toilet Details for ground floor package.","in":"2026-11-24","days":5,"wd":3,"f":"","ur":true},{"p":"Lanborghini","t":"RFI","d":"Elec","ref":"LAM-NP-KA-ARK-ELEC-RFI-0001","rev":"0","s":"Electrical shaft size and location","in":"2026-11-11","days":18,"wd":12,"f":"","ur":true},{"p":"Lanborghini","t":"RFI","d":"Civil","ref":"LAM-NP-KA-ARK-CIVIL-AST-0001","rev":"1","s":"GENERAL LAYOUT STORM WATER TANK -BUILDING B4","in":"2026-10-27","days":33,"wd":28,"f":"SITE","ur":false},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0134","rev":"5","s":"MODEL 2 - FLAT 02 - LIGHTING SYSTEM PLAN- FINISHING MODEL","in":"2026-11-26","days":3,"wd":2,"f":"م.احمد معتوق","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0135","rev":"4","s":"MODEL 5 - BUILDING 10 - 4TH-02 & 5TH-02 - FOURTH & FIFTH FLOOR LEVEL","in":"2026-11-17","days":12,"wd":10,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0140","rev":"5","s":"MODEL 03 - FLAT 03 - TYPE A - FINISHING MODEL","in":"2026-11-22","days":7,"wd":6,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0150","rev":"2","s":"MODEL1' - FLAT 01 - TYPE (A) - FINISHING MODEL","in":"2026-11-23","days":6,"wd":5,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0158","rev":"3","s":"MODEL2 - FLAT 02 - TYPE (A) - PANEL SCHEDUAL (DB - A - T02)","in":"2026-11-26","days":3,"wd":2,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0159","rev":"1","s":"MODEL3 - FLAT 03 - TYPE (A) - PANEL SCHEDUAL","in":"2026-11-22","days":7,"wd":6,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0185","rev":"1","s":"TYPE (C) - BUILDINGS (07,08,09) - FLOORS (03,04,05,07) - FLAT 02 - MODEL 05","in":"2026-11-17","days":12,"wd":10,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0186","rev":"1","s":"TYPE (B) - BUILDINGS (10) - FLOORS (04,05) - FLAT 02 - MODEL 05 - FINISHING MODEL","in":"2026-11-17","days":12,"wd":10,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0192","rev":"2","s":"TYPE (A) - BUILDINGS (01,14) - GROUND FLOOR - FLAT 01 - MODEL 01' - FINISHING MODEL - PANEL SCHEDUAL","in":"2026-11-23","days":6,"wd":5,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0219","rev":"1","s":"BUILDING (10,11,12,13,14,15) BASEMENT FLOOR CAR CHARGER POWER FEEDING","in":"2026-10-21","days":39,"wd":33,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0223","rev":"0","s":"BUILDING (09) BASEMENT FLOOR CAR CHARGER POWER FEEDING","in":"2026-10-25","days":35,"wd":30,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0227","rev":"0","s":"BUILDING (09) - BASEMENT FLOOR - FIRE ALARM SYSTEM - LOOP 9","in":"2026-11-14","days":15,"wd":13,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0228","rev":"0","s":"BUILDING (09) - BASEMENT FLOOR - STRUCTURE CABLING SYSTEM","in":"2026-11-15","days":14,"wd":12,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0229","rev":"0","s":"BUILDING (09) - BASEMENT FLOOR - ACCESS CONTROL SYSTEM","in":"2026-11-15","days":14,"wd":12,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-SD-0230","rev":"0","s":"BUILDING (09) - BASEMENT FLOOR - CCTV SYSTEM","in":"2026-11-15","days":14,"wd":12,"f":"","ur":true},{"p":"SERRANO","t":"SD","d":"Mech","ref":"SER-NP-KA-ARK-MECH-SD-0136","rev":"0","s":"AC DRAINAGE WORK – MODEL 16 - UNIT 1671 – TYPE A -CLIENT MODIFICATION","in":"2026-11-14","days":15,"wd":13,"f":"م.محمود ناصر","ur":true},{"p":"SERRANO","t":"SD","d":"Mech","ref":"SER-NP-KA-ARK-MECH-SD-0144","rev":"0","s":"HVAC WORK FOR CLIENT MODIFICATION – FLAT 531 TYPE B","in":"2026-11-26","days":3,"wd":2,"f":"","ur":true},{"p":"SERRANO","t":"BOQ","d":"Arch","ref":"SER-NP-KA-ARK-ARCH-BOQ-0171","rev":"2","s":"Stamped Concrete - B18 Spin landscape - Phase (01)","in":"2026-11-02","days":27,"wd":23,"f":"SITE","ur":true},{"p":"SERRANO","t":"BOQ","d":"Civil","ref":"SER-NP-KA-ARK-CIVIL-BOQ-0242","rev":"1","s":"Backfilling of Planters - Landscape - Phase 02","in":"2026-11-25","days":4,"wd":0,"f":"","ur":true},{"p":"SERRANO","t":"BOQ","d":"Civil","ref":"SER-NP-KA-ARK-CIVIL-BOQ-0244","rev":"0","s":"ISOLATION FOR SLAB OF PART 2 BASEMENT EXTENSION","in":"2026-11-21","days":8,"wd":7,"f":"","ur":true},{"p":"SERRANO","t":"BOQ","d":"Civil","ref":"SER-NP-KA-ARK-CIVIL-BOQ-0245","rev":"0","s":"ISOLATION FOR SLAB OF PART 3 BASEMENT EXTENSION","in":"2026-11-21","days":8,"wd":7,"f":"","ur":true},{"p":"SERRANO","t":"BOQ","d":"Civil","ref":"SER-NP-KA-ARK-CIVIL-BOQ-0246","rev":"0","s":"ISOLATION FOR SLAB OF PART 4 BASEMENT EXTENSION","in":"2026-11-22","days":7,"wd":6,"f":"","ur":true},{"p":"SERRANO","t":"RFI","d":"Arch","ref":"SER-NP-KA-ARK-ARCH-RFI-0068","rev":"1","s":"Modification of swimming pool dimensions in flat 1771","in":"2026-09-16","days":74,"wd":51,"f":"المكتب","ur":true},{"p":"SERRANO","t":"RFI","d":"Gen","ref":"SER-NP-KA-ARK-GEN-RFI-0014","rev":"2","s":"Electric Room 2 - GROUND FLOOR","in":"2026-08-25","days":96,"wd":66,"f":"","ur":true},{"p":"SERRANO","t":"RFI","d":"Gen","ref":"SER-NP-KA-ARK-GEN-RFI-0020","rev":"0","s":"Substation Room 1 GROUND FLOOR","in":"2026-08-25","days":96,"wd":66,"f":"","ur":true},{"p":"SERRANO","t":"RFI","d":"Gen","ref":"SER-NP-KA-ARK-GEN-RFI-0021","rev":"0","s":"Generator Room GROUND FLOOR","in":"2026-11-02","days":27,"wd":19,"f":"","ur":true},{"p":"SERRANO","t":"RFI","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-RFI-0099","rev":"1","s":"Review of ACUD Infrastructure – MV, LV & Street Lighting","in":"2026-10-06","days":54,"wd":45,"f":"م.احمد معتوق","ur":true},{"p":"SERRANO","t":"RFI","d":"Elec","ref":"SER-NP-KA-ARK-ELEC-RFI-0103","rev":"0","s":"ACUD Access Control Integration","in":"2026-10-18","days":42,"wd":36,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0126","rev":"2","s":"B 34 Type(E) PC Formwork","in":"2026-11-26","days":3,"wd":1,"f":"المكتب","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0127","rev":"2","s":"B 34 Type(E) RC Formwork","in":"2026-11-26","days":3,"wd":1,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0128","rev":"2","s":"B 34 Type(E) -COLUMNS & AXES -FROM FOUNDATION LEVEL TO BASEMENT SLAB LEVEL","in":"2026-11-26","days":3,"wd":1,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0361","rev":"3","s":"LANDSCAPE COLUMNS KEY PLAN REINFORCEMENT- BASEMENT LEVEL-B35-TYPE (D)","in":"2026-11-28","days":1,"wd":1,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0435","rev":"1","s":"BUILDING B (36) TYPE D -BASEMENT STAIRS REINFORCEMENT DETAILSKEY PLAN Stairs RFT BUILDINGS 36","in":"2026-11-08","days":21,"wd":18,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0459","rev":"1","s":"KEYPLAN (B01:B12) TYPE (A)-RFT BEAMS 3nd SLAB","in":"2026-11-28","days":1,"wd":1,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0465","rev":"1","s":"GROUND SLAB RFT BOTTOM X -DIR - BUILDING (35+36)-TYPE (D)","in":"2026-11-16","days":13,"wd":11,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0471","rev":"0","s":"RFT- MIDLANDING SLAB - BUILDING 36-TYPE (D)","in":"2026-11-11","days":18,"wd":15,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0472","rev":"0","s":"KEYPLAN B35 TYPE (D) FORM WORK STAIRS FROM GR TO 7 TH SLAB","in":"2026-11-11","days":18,"wd":15,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0473","rev":"0","s":"KEYPLAN B35 TYPE (D) - RFT STAIRS FROM GR TO 7 TH SLAB","in":"2026-11-15","days":14,"wd":10,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0474","rev":"0","s":"KEYPLAN B36 TYPE (D) FORM WORK STAIRS FROM GR TO 7 TH SLAB","in":"2026-11-15","days":14,"wd":10,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0475","rev":"0","s":"KEYPLAN- B36 TYPE (D)- RFT STAIRS FROM GR TO 7 TH SLAB","in":"2026-11-15","days":14,"wd":10,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0476","rev":"0","s":"KEYPLAN RFT BASEMENT COLUMNS - B22 - TYPE (I)","in":"2026-11-18","days":11,"wd":9,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0477","rev":"0","s":"KEYPLAN Stair CASE (01&02) FROM GR TO 7TH BUILDINGS (37) -TYPE C","in":"2026-11-19","days":10,"wd":8,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-SD-0478","rev":"0","s":"KEYPLAN RFT TYPICAL Stair CASE (01&02) FROM GR TO 7TH BUILDINGS (37) -TYPE C","in":"2026-11-21","days":8,"wd":7,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0003","rev":"2","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN GROUND FLOOR LEVEL","in":"2026-11-15","days":14,"wd":12,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0004","rev":"4","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN FIRST FLOOR LEVEL","in":"2026-11-15","days":14,"wd":12,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0005","rev":"4","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN SECOND FLOOR LEVEL","in":"2026-11-16","days":13,"wd":11,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0006","rev":"4","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN- THIRD FLOOR LEVEL","in":"2026-11-15","days":14,"wd":12,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0008","rev":"2","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN FOURTH FLOOR LEVEL","in":"2026-11-16","days":13,"wd":9,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0009","rev":"2","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN FIFTH FLOOR LEVEL","in":"2026-11-17","days":12,"wd":8,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0010","rev":"2","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN SIXTH FLOOR LEVEL","in":"2026-11-17","days":12,"wd":8,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0011","rev":"2","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN SEVENTH FLOOR LEVEL","in":"2026-11-17","days":12,"wd":10,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0012","rev":"2","s":"BUILDINGS 25,26&27 TYPE - H BLOCK WORK PLAN EIGHTH FLOOR LEVEL","in":"2026-11-18","days":11,"wd":9,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-SD-0043","rev":"1","s":"BUILDINGS 25 , 26 & 27 TYPE - H ELEVATIONS FRONT ELEVATION","in":"2026-11-24","days":5,"wd":4,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Elec","ref":"TAL-NP-KA-ARK-ELEC-SD-0283","rev":"5","s":"BUILDING (34)-TYPE (E) - BASEMENT FLOOR PLAN - POWER SYSTEM - CLEAN COPY","in":"2026-11-26","days":3,"wd":2,"f":"م.احمد معتوق","ur":true},{"p":"Talah","t":"SD","d":"Elec","ref":"TAL-NP-KA-ARK-ELEC-SD-0355","rev":"1","s":"FOURTH FLOOR PLAN - BUILDING 03 - TYPE A - LIGHTING SYSTEM","in":"2026-11-26","days":3,"wd":2,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Elec","ref":"TAL-NP-KA-ARK-ELEC-SD-0356","rev":"1","s":"FOURTH FLOOR PLAN - BUILDING 08 - TYPE A - LIGHTING SYSTEM","in":"2026-11-26","days":3,"wd":2,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Elec","ref":"TAL-NP-KA-ARK-ELEC-SD-0357","rev":"1","s":"FOURTH FLOOR PLAN - BUILDING (6-7) - TYPE A - LIGHTING SYSTEM","in":"2026-11-26","days":3,"wd":2,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Elec","ref":"TAL-NP-KA-ARK-ELEC-SD-0358","rev":"1","s":"FOURTH FLOOR PLAN - BUILDING (4-5) - TYPE A - LIGHTING SYSTEM","in":"2026-11-26","days":3,"wd":2,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Elec","ref":"TAL-NP-KA-ARK-ELEC-SD-0362","rev":"0","s":"PUMP ROOM 3 - BASEMENT FLOOR PLAN - LIGHTING SYSTEM","in":"2026-11-16","days":13,"wd":11,"f":"","ur":true},{"p":"Talah","t":"SD","d":"Mech","ref":"TAL-NP-KA-ARK-MECH-SD-0068","rev":"1","s":"Under Ground Drainage Type B Building (13-14)","in":"2026-11-21","days":8,"wd":7,"f":"م. محمود ناصر","ur":true},{"p":"Talah","t":"SD","d":"Mech","ref":"TAL-NP-KA-ARK-MECH-SD-0071","rev":"1","s":"HVAC WORKS FOR FIREFIGHTING PUMP ROOM","in":"2026-11-16","days":13,"wd":11,"f":"","ur":true},{"p":"Talah","t":"ST","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-ST-0051","rev":"0","s":"Mix design for Self-Compacted concrete – FILOMIX Company","in":"2026-11-23","days":6,"wd":4,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-BOQ-0245","rev":"0","s":"B 34 foundation & Basement floors Repair According to (Owner Modifications)","in":"2026-11-09","days":20,"wd":14,"f":"SITE","ur":false},{"p":"Talah","t":"BOQ","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-BOQ-0248","rev":"0","s":"Bitumen Insulation of Gate 01","in":"2026-11-16","days":13,"wd":9,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-BOQ-0250","rev":"0","s":"Bitumen Insulation For Internal isolation Foundation GATE 02","in":"2026-11-22","days":7,"wd":5,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-BOQ-0251","rev":"0","s":"Membrain Insulation For EXTERNAL isolation Foundation GATE 02","in":"2026-11-22","days":7,"wd":6,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-BOQ-0252","rev":"0","s":"ROOF SLAB Concrete FLOOR TYPE G B (28-29-30)","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-BOQ-0253","rev":"0","s":"SOG FOR MAIN BUILDING -TYPE-B -B(20)","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-BOQ-0254","rev":"0","s":"SOG FOR MAIN BUILDING -TYPE-I -B(24)","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Civil","ref":"TAL-NP-KA-ARK-CIVIL-BOQ-0256","rev":"0","s":"ROOF COLUMNS CONCRETE FOR TYPE G B(28-29-30)","in":"2026-11-25","days":4,"wd":3,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0024","rev":"1","s":"BLOCK WORK Fifth FLOOR TYPE G -(B28-29-30)","in":"2026-10-28","days":32,"wd":27,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0029","rev":"3","s":"BLOCK WORK Fence","in":"2026-11-10","days":19,"wd":16,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0040","rev":"2","s":"PLASTER GROUND FLOOR TYPE G -B 28-29-30","in":"2026-10-27","days":33,"wd":23,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0060","rev":"0","s":"BLOCKWORK OF GATE 2","in":"2026-10-21","days":39,"wd":27,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0061","rev":"0","s":"BLOCKWORK OF Seventh FLOOR TYPE - G","in":"2026-10-20","days":40,"wd":28,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0062","rev":"0","s":"INTERNAL PLASTER OF 8th FLOOR-TYPE G B28,29,30","in":"2026-10-25","days":35,"wd":25,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0063","rev":"0","s":"EXTERNAL PLASTER FOR ( TYPE H) ALL FLOORS -(B25-26-27)","in":"2026-11-14","days":15,"wd":13,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0065","rev":"0","s":"PLASTER OF STAIRS FOR TYPE F ALL FLOORS(B31-32-33)","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0066","rev":"0","s":"PLASTER OF STAIRS FOR TYPE G (ALL FLOORS)(B28-29-30)","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0067","rev":"0","s":"PLASTER OF STAIRS FOR TYPE H (ALL FLOORS) (B25-26-27)","in":"2026-11-24","days":5,"wd":4,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0068","rev":"0","s":"Plaster OF Eighth Floor Type F-B 31-32-33","in":"2026-11-25","days":4,"wd":3,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Arch","ref":"TAL-NP-KA-ARK-ARCH-BOQ-0069","rev":"0","s":"Plaster OF Eighth Floor Type H-B25-26-27","in":"2026-11-25","days":4,"wd":3,"f":"","ur":false},{"p":"Talah","t":"BOQ","d":"Elec","ref":"TAL-NP-KA-ARK-ELEC-BOQ-0050","rev":"0","s":"Electrical Works - (B34) - Type E - Basement Floor","in":"2026-11-25","days":4,"wd":3,"f":"","ur":false}];
-const projects=["الكل","SERRANO","ELEVEN","ATIKA","Talah","Lanborghini"];
-let curProj="الكل", sortDesc=true;
+const PROJS=["SERRANO","ELEVEN","ATIKA","Talah","Lanborghini"];
+let curProj="", curType="", sortDesc=true;
 const $=id=>document.getElementById(id);
-function uniq(key){return [...new Set(DATA.map(x=>x[key]).filter(v=>v!==""&&v!=null))].sort()}
-uniq("t").forEach(v=>$("ft").insertAdjacentHTML("beforeend",`<option>${v}</option>`));
+const ico=(p,c)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+function renderKpis(){
+  const tot=DATA.length, ur=DATA.filter(x=>x.ur).length, over30=DATA.filter(x=>x.days>30).length, maxd=DATA.reduce((a,x)=>Math.max(a,x.days||0),0);
+  const cards=[
+   ["إجمالي البنود",tot,"","M4 6h16M4 12h16M4 18h10","#2E75B6"],
+   ["UR مؤكد في اللوج",ur,"green","M20 6L9 17l-5-5","#2F7D4F"],
+   ["متابعة فقط",tot-ur,"gold","M12 8v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z","#E8A33D"],
+   ["بنود فوق 30 يوم",over30,"red","M12 9v4l2 2M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 17h.01","#B42318"],
+   ["أطول انتظار (يوم)",maxd,"grey","M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 7v5l3 3","#68707C"]];
+  $("kpis").innerHTML=cards.map(([l,v,cls,path,c])=>`<div class="kpi ${cls}"><div class="ic">${ico(path,c)}</div><div><b>${v}</b><span>${l}</span></div></div>`).join("");
+}
+function renderProjChart(){
+  const mx=Math.max(...PROJS.map(p=>DATA.filter(x=>x.p===p).length));
+  $("ch-proj").innerHTML=PROJS.map(p=>{const a=DATA.filter(x=>x.p===p),u=a.filter(x=>x.ur).length,f=a.length-u;
+    return `<div class="bar-row"><div class="nm">${p}</div><div class="track"><div class="seg-ur" style="width:${u/mx*100}%"></div><div class="seg-fo" style="width:${f/mx*100}%"></div></div><div><b>${a.length}</b></div></div>`}).join("");
+}
+function renderDonut(){
+  const types={}; DATA.forEach(x=>types[x.t]=(types[x.t]||0)+1);
+  const cols={SD:"#2E75B6",RFI:"#5B9BD5",BOQ:"#E8A33D",MTR:"#7FB069",RFP:"#9B7EDE",ST:"#E07A5F"};
+  const tot=DATA.length; let off=0, arcs="";
+  const R=52,C=2*Math.PI*R;
+  Object.entries(types).sort((a,b)=>b[1]-a[1]).forEach(([t,n])=>{const frac=n/tot;
+    arcs+=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${cols[t]||"#98A2B3"}" stroke-width="20" stroke-dasharray="${frac*C} ${C}" stroke-dashoffset="${-off*C}" transform="rotate(-90 70 70)"/>`; off+=frac;});
+  $("ch-donut").innerHTML=`<svg width="140" height="140" viewBox="0 0 140 140">${arcs}<text x="70" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#16283F">${tot}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#68707C">بند</text></svg>`;
+  $("ch-dleg").innerHTML=Object.entries(types).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<div><i style="background:${cols[t]||"#98A2B3"}"></i>${t} — <b>${n}</b> (${Math.round(n/tot*100)}%)</div>`).join("");
+}
+function renderAge(){
+  const B=[["0–7 أيام",0,7],["8–14 يوم",8,14],["15–30 يوم",15,30],["31–60 يوم",31,60],["61–90 يوم",61,90],["+90 يوم",91,1e9]];
+  const mx=Math.max(...B.map(([l,a,b])=>DATA.filter(x=>x.days>=a&&x.days<=b).length));
+  $("ch-age").innerHTML=B.map(([l,a,b])=>{const n=DATA.filter(x=>x.days>=a&&x.days<=b).length;
+    return `<div class="age-row"><div>${l}</div><div class="age-track"><div class="age-fill ${a>=61?"hot":""}" style="width:${mx?n/mx*100:0}%"></div></div><div><b>${n}</b></div></div>`}).join("");
+}
+function chips(el,vals,cur,fn){$(el).innerHTML=vals.map(([v,l,n])=>`<button class="chip ${v===cur?"on":""}" data-v="${v}">${l} <small>(${n})</small></button>`).join("");
+  $(el).querySelectorAll(".chip").forEach(b=>b.onclick=()=>{fn(b.dataset.v);render()});}
+function uniq(k){return [...new Set(DATA.map(x=>x[k]).filter(v=>v!==""&&v!=null))].sort()}
 uniq("d").forEach(v=>$("fd").insertAdjacentHTML("beforeend",`<option>${v}</option>`));
 uniq("f").forEach(v=>$("ff").insertAdjacentHTML("beforeend",`<option>${v}</option>`));
-function renderTabs(){
-  $("tabs").innerHTML=projects.map(p=>{
-    const n=p==="الكل"?DATA.length:DATA.filter(x=>x.p===p).length;
-    return `<button class="tab ${p===curProj?"active":""}" data-p="${p}">${p} <small>(${n})</small></button>`}).join("");
-  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{curProj=b.dataset.p;render()});
-}
-function renderKpis(){
-  const tot=DATA.length, ur=DATA.filter(x=>x.ur).length;
-  const maxd=DATA.reduce((a,x)=>x.days>a?x.days:a,0);
-  const over30=DATA.filter(x=>x.days>30).length;
-  $("kpis").innerHTML=[["إجمالي البنود",tot],["UR مؤكد في اللوج",ur],["متابعة فقط",tot-ur],["بنود فوق 30 يوم",over30],["أطول انتظار (يوم)",maxd]].map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
-}
+function dcls(d){return d===null?"":d>60?"d-hot":d>30?"d-warn":d>14?"d-mid":"d-ok"}
 function render(){
-  renderTabs(); renderKpis();
-  const q=$("q").value.trim().toLowerCase(), t=$("ft").value, d=$("fd").value, f=$("ff").value, a=+($("fa").value), u=$("fu").value;
-  let rows=DATA.filter(x=>(curProj==="الكل"||x.p===curProj)&&(!t||x.t===t)&&(!d||x.d===d)&&(!f||x.f===f)&&(x.days===null||x.days>a||a===0)&&(u===""||String(x.ur?1:0)===u)&&(!q||x.ref.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)));
-  if(a>0) rows=rows.filter(x=>x.days!==null&&x.days>a);
+  renderKpis(); renderProjChart(); renderDonut(); renderAge();
+  chips("chips-proj",[["","الكل",DATA.length],...PROJS.map(p=>[p,p,DATA.filter(x=>x.p===p).length])],curProj,v=>curProj=v);
+  const types=uniq("t"); chips("chips-type",[["","الكل",DATA.length],...types.map(t=>[t,t,DATA.filter(x=>x.t===t).length])],curType,v=>curType=v);
+  const q=$("q").value.trim().toLowerCase(), d=$("fd").value, f=$("ff").value, a=+($("fa").value), u=$("fu").value;
+  let rows=DATA.filter(x=>(!curProj||x.p===curProj)&&(!curType||x.t===curType)&&(!d||x.d===d)&&(!f||x.f===f)&&(a===0||(x.days!==null&&x.days>a))&&(u===""||String(x.ur?1:0)===u)&&(!q||x.ref.toLowerCase().includes(q)||x.s.toLowerCase().includes(q)));
   rows.sort((x,y)=>sortDesc?(y.days||0)-(x.days||0):(x.days||0)-(y.days||0));
-  $("countline").textContent=`عرض ${rows.length} بند`;
+  $("countline").innerHTML=`عرض <b>${rows.length}</b> بند <span>— مرتبة حسب أيام الانتظار ${sortDesc?"الأطول أولًا":"الأقصر أولًا"} (اضغط عنوان العمود للتبديل)</span>`;
   $("tbody").innerHTML=rows.map(x=>`<tr>
-    <td><b>${x.p}</b></td><td>${x.t}</td><td>${x.d}</td>
-    <td class="ref">${x.ref}</td><td style="text-align:center">${x.rev}</td>
-    <td class="subj">${x.s}</td><td style="white-space:nowrap">${x["in"]}</td>
-    <td class="days ${x.days>90?"hot":""}">${x.days??""}</td><td style="text-align:center">${x.wd??""}</td>
+    <td class="proj">${x.p}</td><td><span class="typechip">${x.t}</span></td><td>${x.d}</td>
+    <td class="ref">${x.ref}</td><td><span class="revchip">${x.rev}</span></td>
+    <td class="subj" title="${x.s.replace(/"/g,"&quot;")}">${x.s}</td><td class="date">${x["in"]}</td>
+    <td><span class="dpill ${dcls(x.days)}">${x.days??""}</span></td><td style="text-align:center">${x.wd??""}</td>
     <td>${x.f}</td><td><span class="badge ${x.ur?"b-ur":"b-fo"}">${x.ur?"UR مؤكد":"متابعة فقط"}</span></td></tr>`).join("");
 }
-["q","ft","fd","ff","fa","fu"].forEach(id=>{$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
+["q","fd","ff","fa","fu"].forEach(id=>{$(id).addEventListener("input",render);$(id).addEventListener("change",render)});
 $("thdays").onclick=()=>{sortDesc=!sortDesc;render()};
 render();
 </script>
