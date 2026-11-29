@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>معرض أشكال الداشبورد والبرزينتيشن</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  :root{
+    --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef1; --ink:#1b2430; --ink2:#55606e;
+    --line:#dde1e7; --accent:#0f6f5c; --accent-ink:#ffffff; --accent-soft:#e2f1ec;
+    --gold:#b8860b; --shadow:0 2px 10px rgba(20,30,45,.08), 0 14px 34px rgba(20,30,45,.06);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10141a; --surface:#1a2029; --surface2:#232b36; --ink:#eef2f6; --ink2:#a7b2c0;
+      --line:#2e3844; --accent:#2ea88a; --accent-soft:#173a31; --shadow:0 2px 10px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, sans-serif; line-height:1.65;}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 120px}
+  h1{font-size:clamp(24px,4.5vw,36px);margin:6px 0 8px;line-height:1.35}
+  .lead{color:var(--ink2);font-size:clamp(15px,2.4vw,17px);max-width:760px;margin:0 0 6px}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0 8px}
+  .principle{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .principle b{display:block;font-size:15px;margin-bottom:2px}
+  .principle span{color:var(--ink2);font-size:13.5px}
+  .filters{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .fbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:8px 18px;font-size:15px;cursor:pointer;font-family:inherit;min-height:40px}
+  .fbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .count-note{color:var(--ink2);font-size:13.5px;margin-inline-start:auto}
+  h2.section{font-size:22px;margin:30px 0 4px}
+  p.section-sub{color:var(--ink2);margin:0 0 14px;font-size:14.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+  @media (max-width:420px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card.selected{outline:3px solid var(--accent);outline-offset:-1px}
+  .preview{aspect-ratio:16/10.4;overflow:hidden;position:relative;font-size:10px;line-height:1.4}
+  .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card-head{display:flex;align-items:baseline;gap:8px}
+  .code{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:6px;
+    padding:1px 8px;font-size:13px;white-space:nowrap}
+  .card h3{margin:0;font-size:17.5px}
+  .desc{color:var(--ink2);font-size:14px;margin:0}
+  .balance{background:var(--surface2);border-radius:10px;padding:9px 12px;font-size:13.5px}
+  .balance b{color:var(--accent)}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;color:var(--ink2)}
+  .pick{margin-top:auto;border:1.5px solid var(--accent);background:transparent;color:var(--accent);
+    border-radius:10px;padding:10px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px}
+  .card.selected .pick{background:var(--accent);color:var(--accent-ink)}
+  /* ===== mockup shared bits ===== */
+  .mock{position:absolute;inset:0;padding:10px;display:flex;flex-direction:column;gap:7px}
+  .m-title{font-weight:700;font-size:11.5px}
+  .m-sub{opacity:.65;font-size:9px}
+  .kpis{display:flex;gap:6px}
+  .kpi{flex:1;border-radius:7px;padding:6px 7px}
+  .kpi .v{font-size:15px;font-weight:800;line-height:1.15}
+  .kpi .l{font-size:8.5px;opacity:.7}
+  .kpi .d{font-size:8.5px;font-weight:700}
+  .panel{border-radius:7px;padding:7px 8px;flex:1;display:flex;flex-direction:column;gap:4px;min-height:0}
+  .panel .p-t{font-size:9.5px;font-weight:700;opacity:.85}
+  .bars{display:flex;align-items:flex-end;gap:5px;flex:1;min-height:26px}
+  .bars i{flex:1;border-radius:3px 3px 0 0;display:block}
+  .hbars{display:flex;flex-direction:column;gap:4px;flex:1;justify-content:center}
+  .hbar{display:flex;align-items:center;gap:5px;font-size:8.5px}
+  .hbar .track{flex:1;height:7px;border-radius:4px;overflow:hidden}
+  .hbar .fill{height:100%;border-radius:4px}
+  .hbar .n{width:34px;opacity:.75}
+  .hbar .val{width:44px;font-weight:700;text-align:left;white-space:nowrap}
+  .rowflex{display:flex;gap:6px;flex:1;min-height:0}
+  .donut-wrap{display:flex;align-items:center;gap:7px;flex:1}
+  .legend{font-size:8.5px;display:flex;flex-direction:column;gap:3px}
+  .legend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-inline-end:4px;vertical-align:-1px}
+  table.mt{width:100%;border-collapse:collapse;font-size:8.8px}
+  table.mt th, table.mt td{padding:3.5px 5px;text-align:right;white-space:nowrap}
+  .chip{display:inline-block;border-radius:99px;padding:0 7px;font-size:8px;font-weight:700;line-height:1.7}
+  .slicers{display:flex;gap:5px;flex-wrap:wrap}
+  .slicer{border-radius:6px;padding:4px 6px;flex:1;min-width:60px}
+  .slicer .s-t{font-size:8px;font-weight:700;opacity:.75;margin-bottom:3px}
+  .slicer .opts{display:flex;gap:3px;flex-wrap:wrap}
+  .slicer .opt{border-radius:4px;padding:1px 6px;font-size:8px}
+  .timeline{position:relative;flex:1;padding-top:6px}
+  .gantt{display:flex;flex-direction:column;gap:5px;flex:1;justify-content:center}
+  .grow-row{display:flex;align-items:center;gap:5px;font-size:8.5px}
+  .grow-row .n{width:44px;opacity:.8}
+  .grow-row .track{flex:1;height:9px;border-radius:5px;position:relative}
+  .grow-row .fill{position:absolute;top:0;bottom:0;border-radius:5px}
+  .heat{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;flex:1}
+  .heat i{border-radius:3px;display:block}
+  /* summary bar */
+  .summary{position:fixed;bottom:0;right:0;left:0;z-index:40;background:var(--surface);
+    border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.12);padding:10px 16px;
+    display:none}
+  .summary.show{display:block}
+  .summary-in{max-width:1180px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .summary .txt{flex:1;min-width:200px;font-size:14.5px}
+  .summary .txt b{color:var(--accent)}
+  .copybtn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:10px;
+    padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px}
+  .sendbtn{background:#128c4b;color:#ffffff;border:none;border-radius:10px;
+    padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px}
+  .clearbtn{background:transparent;border:1px solid var(--line);color:var(--ink2);border-radius:10px;
+    padding:10px 14px;font-size:14px;cursor:pointer;font-family:inherit;min-height:44px}
+  .toast{position:fixed;bottom:86px;right:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);
+    padding:9px 18px;border-radius:99px;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+  .toast.show{opacity:1}
+  footer{color:var(--ink2);font-size:13.5px;margin-top:36px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>معرض أشكال الداشبورد والبرزينتيشن</h1>
+  <p class="lead">١٨ شكلًا جاهزًا للاختيار: ١٠ داشبورد و٨ برزينتيشن. كل شكل معمول بنفس الفلسفة — <b>معلومات كاملة ورسوم ومؤشرات كثيرة، لكن مرتبة ونظيفة وتتفهم من أول نظرة</b>. اختر شكلًا واحدًا أو أكثر، وفي الآخر انسخ اختياراتك وابعتها.</p>
+
+  <div class="principles">
+    <div class="principle"><b>شمول بالمعلومات</b><span>مؤشرات ورسوم وجداول تكفي لاتخاذ القرار من غير ما ترجع للملف الأصلي.</span></div>
+    <div class="principle"><b>بساطة العرض</b><span>ترتيب بصري واضح: الأهم أولًا، وكل عنصر في مكانه الطبيعي.</span></div>
+    <div class="principle"><b>وضوح من أول نظرة</b><span>ألوان الحالات ثابتة، وأرقام كبيرة، وعناوين تقول الخلاصة مش بس الموضوع.</span></div>
+    <div class="principle"><b>براعة التنفيذ</b><span>مساحات متوازنة وتنسيق موحد يخلي الشكل النهائي يبان احترافي في أي اجتماع.</span></div>
+  </div>
+
+  <div class="filters" role="group" aria-label="تصفية الأشكال">
+    <button class="fbtn" data-filter="all" aria-pressed="true">الكل (١٨)</button>
+    <button class="fbtn" data-filter="dash" aria-pressed="false">داشبورد (١٠)</button>
+    <button class="fbtn" data-filter="pres" aria-pressed="false">برزينتيشن (٨)</button>
+    <span class="count-note" id="selCount">لم تختر أي شكل بعد</span>
+  </div>
+
+  <h2 class="section" data-sec="dash">أشكال الداشبورد</h2>
+  <p class="section-sub" data-sec="dash">لوحات متابعة تفاعلية — الأرقام المعروضة في النماذج مأخوذة من تقريرك السنوي ٢٠٢٦ (RFI / RFP / SD) كمثال واقعي.</p>
+  <div class="grid" id="dashGrid"></div>
+
+  <h2 class="section" data-sec="pres">أشكال البرزينتيشن</h2>
+  <p class="section-sub" data-sec="pres">قوالب شرائح عرض — كل قالب بيحكي النتيجة كقصة قصيرة: عنوان يقول الخلاصة، ودليل واحد واضح، وخطوة تالية.</p>
+  <div class="grid" id="presGrid"></div>
+
+  <footer>اختر الأشكال اللي عجبتك من زرار «اختر هذا الشكل» تحت كل نموذج، وبعدين انسخ اختياراتك من الشريط اللي هيظهر تحت وابعتها — أو قول رقم الشكل بس (زي D3 أو P2).</footer>
+</div>
+
+<div class="summary" id="summary">
+  <div class="summary-in">
+    <div class="txt" id="summaryTxt"></div>
+    <button class="copybtn" id="copyBtn">نسخ اختياراتي</button>
+    <button class="sendbtn" id="sendBtn">إرسال الاختيارات</button>
+    <button class="clearbtn" id="clearBtn">مسح الكل</button>
+  </div>
+</div>
+<div class="toast" id="toast">اتنسخت اختياراتك ✓ ابعتها في الشات</div>
+
+<script>
+/* ---------- helpers to draw mini charts ---------- */
+function barsH(heights, color){ return heights.map(function(h){return '<i style="height:'+h+'%;background:'+color+'"></i>';}).join(''); }
+function hbarRows(rows){ return rows.map(function(r){
+  return '<div class="hbar"><span class="n">'+r[0]+'</span><span class="track" style="background:rgba(128,140,155,.18)"><span class="fill" style="display:block;width:'+r[1]+'%;background:'+r[2]+'"></span></span><span class="val">'+r[3]+'</span></div>';}).join(''); }
+function donut(segs, size, label){
+  var total=0; segs.forEach(function(s){total+=s[0];});
+  var off=25, parts='', leg='';
+  segs.forEach(function(s){
+    var pct=s[0]/total*100;
+    parts+='<circle cx="21" cy="21" r="15.9" fill="none" stroke="'+s[1]+'" stroke-width="6" stroke-dasharray="'+Math.max(pct-1.5,0.5)+' '+(100-pct)+'" stroke-dashoffset="'+off+'"/>';
+    off-=pct;
+    leg+='<span><i style="background:'+s[1]+'"></i>'+s[2]+' '+s[0]+'%</span>';
+  });
+  return '<div class="donut-wrap"><svg width="'+size+'" height="'+size+'" viewBox="0 0 42 42" style="transform:rotate(0deg);flex:none">'
+    +'<circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(128,140,155,.15)" stroke-width="6"/>'+parts
+    +'<text x="21" y="23.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor">'+label+'</text></svg>'
+    +'<div class="legend">'+leg+'</div></div>';
+}
+function lineChart(color, pts, area){
+  var fill = area ? '<polygon points="0,44 '+pts+' 100,44" fill="'+color+'" opacity="0.14" stroke="none"/>' : '';
+  return '<svg viewBox="0 0 100 44" preserveAspectRatio="none" style="flex:1;width:100%;min-height:30px">'
+    +'<line x1="0" y1="11" x2="100" y2="11" stroke="rgba(128,140,155,.18)"/><line x1="0" y1="22" x2="100" y2="22" stroke="rgba(128,140,155,.18)"/><line x1="0" y1="33" x2="100" y2="33" stroke="rgba(128,140,155,.18)"/>'
+    +fill+'<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+}
+
+/* ---------- the 18 styles ---------- */
+var STYLES = [
+/* ================= DASHBOARDS ================= */
+{ code:'D1', type:'dash', name:'التنفيذي الداكن',
+  desc:'لوحة قيادة فخمة بخلفية داكنة: صف مؤشرات رئيسية فوق، وتحته منحنى التقديمات ودونات الحالات — الشكل اللي بيليق بعرض الإدارة العليا.',
+  balance:'الغنى في المؤشرات الأربعة + رسمين، والبساطة في أن العين بتروح للأرقام الكبيرة المضيئة أولًا قبل أي تفاصيل.',
+  tags:['إدارة عليا','اجتماعات رسمية','شاشة كبيرة'],
+  mock:'<div class="mock" style="background:#0e1622;color:#e8eef5">'
+    +'<div><span class="m-title">لوحة متابعة التقديمات — ٢٠٢٦</span><div class="m-sub">سيرانو + إليفن · مدني ومعماري</div></div>'
+    +'<div class="kpis">'
+    +'<div class="kpi" style="background:#16222f"><div class="v">1,242</div><div class="l">إجمالي المستندات</div><div class="d" style="color:#3ecf8e">▲ 12%</div></div>'
+    +'<div class="kpi" style="background:#16222f"><div class="v">1,159</div><div class="l">لوحات فعلية</div><div class="d" style="color:#3ecf8e">▲ 8%</div></div>'
+    +'<div class="kpi" style="background:#16222f"><div class="v">71.4%</div><div class="l">نسبة الاعتماد</div><div class="d" style="color:#ffb02e">▲ 3.1</div></div>'
+    +'<div class="kpi" style="background:#16222f"><div class="v">3</div><div class="l">مفتوحة الآن</div><div class="d" style="color:#ff6b6b">1 متأخرة</div></div></div>'
+    +'<div class="rowflex"><div class="panel" style="background:#16222f;flex:1.6"><span class="p-t">التقديمات شهرًا بشهر</span>'+lineChart('#38bdf8','0,36 14,30 28,32 42,22 56,24 70,14 84,16 100,8',true)+'</div>'
+    +'<div class="panel" style="background:#16222f;flex:1"><span class="p-t">توزيع الحالات</span>'+donut([[57,'#3ecf8e','معتمد'],[24,'#38bdf8','قيد المراجعة'],[13,'#ffb02e','ملاحظات'],[6,'#ff6b6b','مرفوض']],74,'265')+'</div></div></div>' },
+
+{ code:'D2', type:'dash', name:'الفاتح النظيف بكروت KPI',
+  desc:'خلفية بيضاء وكروت منفصلة لكل مؤشر، كل كارت فيه الرقم واتجاهه ورسم صغير — أنضف شكل للمتابعة اليومية والطباعة.',
+  balance:'كل معلومة في كارت مستقل بحدود واضحة، فالمحتوى كثير لكن مفيش عنصرين بيتزاحموا في نفس المساحة أبدًا.',
+  tags:['متابعة يومية','طباعة','تقارير دورية'],
+  mock:'<div class="mock" style="background:#f7f9fb;color:#1c2733">'
+    +'<div><span class="m-title">نظرة عامة — الربع الحالي</span><div class="m-sub">آخر تحديث: اليوم ٩:٠٠ صباحًا</div></div>'
+    +'<div class="kpis">'
+    +'<div class="kpi" style="background:#fff;border:1px solid #e2e8ee"><div class="v" style="color:#0f6f5c">265</div><div class="l">تقديمات</div><div class="d" style="color:#0f6f5c">▲ +18</div></div>'
+    +'<div class="kpi" style="background:#fff;border:1px solid #e2e8ee"><div class="v" style="color:#2563eb">169</div><div class="l">عند آخر مراجعة</div><div class="d" style="color:#2563eb">64%</div></div>'
+    +'<div class="kpi" style="background:#fff;border:1px solid #e2e8ee"><div class="v" style="color:#d97706">10.7</div><div class="l">متوسط أيام الرد</div><div class="d" style="color:#d97706">يوم</div></div>'
+    +'<div class="kpi" style="background:#fff;border:1px solid #e2e8ee"><div class="v" style="color:#dc2626">1</div><div class="l">متأخرة</div><div class="d" style="color:#dc2626">تحتاج متابعة</div></div></div>'
+    +'<div class="rowflex"><div class="panel" style="background:#fff;border:1px solid #e2e8ee;flex:1.4"><span class="p-t">التقديمات حسب النوع</span><div class="bars">'+barsH([45,80,60,95,70],'#0f6f5c')+'</div></div>'
+    +'<div class="panel" style="background:#fff;border:1px solid #e2e8ee;flex:1"><span class="p-t">حسب القسم</span><div class="hbars">'+hbarRows([['مدني',82,'#0f6f5c','82%'],['معماري',64,'#2563eb','64%'],['أخرى',30,'#94a3b8','30%']])+'</div></div></div></div>' },
+
+{ code:'D3', type:'dash', name:'الشامل بالسلايسرز',
+  desc:'نفس فكرة نموذج الإكسل بتاعك: بلاطات فلترة (سلايسرز) فوق بألوان مختلفة، وكل ضغطة بتحدّث المؤشرات والرسوم والجدول تحتها فورًا.',
+  balance:'الفلترة المرئية فوق بتشيل الحاجة لجداول جانبية معقدة — المعلومات كلها موجودة، والوصول لأي شريحة منها بضغطة واحدة.',
+  tags:['تفاعلي','إكسل','تحليل حر'],
+  mock:'<div class="mock" style="background:#eef1f5;color:#1c2733">'
+    +'<div class="slicers">'
+    +'<div class="slicer" style="background:#1e3a5f;color:#fff"><div class="s-t">الحالة</div><div class="opts"><span class="opt" style="background:#fff;color:#1e3a5f;font-weight:700">A</span><span class="opt" style="background:rgba(255,255,255,.2)">B</span><span class="opt" style="background:rgba(255,255,255,.2)">C</span><span class="opt" style="background:rgba(255,255,255,.2)">UR</span></div></div>'
+    +'<div class="slicer" style="background:#0f6f5c;color:#fff"><div class="s-t">المبنى</div><div class="opts"><span class="opt" style="background:#fff;color:#0f6f5c;font-weight:700">الكل</span><span class="opt" style="background:rgba(255,255,255,.2)">B1</span><span class="opt" style="background:rgba(255,255,255,.2)">B2</span></div></div>'
+    +'<div class="slicer" style="background:#7c4a12;color:#fff"><div class="s-t">النوع</div><div class="opts"><span class="opt" style="background:#fff;color:#7c4a12;font-weight:700">SD</span><span class="opt" style="background:rgba(255,255,255,.2)">RFI</span><span class="opt" style="background:rgba(255,255,255,.2)">RFP</span></div></div>'
+    +'<div class="slicer" style="background:#5b4a8a;color:#fff"><div class="s-t">الدور</div><div class="opts"><span class="opt" style="background:rgba(255,255,255,.2)">بدروم</span><span class="opt" style="background:#fff;color:#5b4a8a;font-weight:700">أرضي</span><span class="opt" style="background:rgba(255,255,255,.2)">متكرر</span></div></div></div>'
+    +'<div class="kpis">'
+    +'<div class="kpi" style="background:#fff"><div class="v">486</div><div class="l">مستندات بعد الفلترة</div></div>'
+    +'<div class="kpi" style="background:#fff"><div class="v" style="color:#0f6f5c">78%</div><div class="l">اعتماد</div></div>'
+    +'<div class="kpi" style="background:#fff"><div class="v">92</div><div class="l">تقديمات</div></div>'
+    +'<div class="kpi" style="background:#fff"><div class="v" style="color:#dc2626">0</div><div class="l">متأخرة</div></div></div>'
+    +'<div class="rowflex"><div class="panel" style="background:#fff;flex:1.5"><span class="p-t">حسب الشهر</span><div class="bars">'+barsH([30,55,48,75,66,90,82],'#1e3a5f')+'</div></div>'
+    +'<div class="panel" style="background:#fff;flex:1"><span class="p-t">حسب المهندس</span><div class="hbars">'+hbarRows([['أحمد',88,'#0f6f5c','44'],['سارة',70,'#1e3a5f','35'],['كريم',52,'#b8860b','26']])+'</div></div></div></div>' },
+
+{ code:'D4', type:'dash', name:'الجدولي الكثيف المنظم',
+  desc:'داشبورد عمادها جدول كامل بكل التقديمات وأعمدتها، مع شارات حالة ملونة وصف ملخص فوقه — للي بيشتغل من الجدول نفسه مش من الرسوم.',
+  balance:'الكثافة هنا مقصودة لكن منضبطة: صف ملخص فوق الجدول يدي الخلاصة، والجدول تحته للتفاصيل — مستويان من القراءة من غير خلط.',
+  tags:['تشغيل يومي','مراجعة تفصيلية','فرق التنفيذ'],
+  mock:'<div class="mock" style="background:#ffffff;color:#1c2733">'
+    +'<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m-title">سجل التقديمات — كل التفاصيل</span><span class="m-sub">265 تقديم · 1,242 مستند</span></div>'
+    +'<div class="kpis">'
+    +'<div class="kpi" style="background:#e2f1ec"><div class="v" style="color:#0f6f5c">151</div><div class="l">معتمد A/B</div></div>'
+    +'<div class="kpi" style="background:#fef3d8"><div class="v" style="color:#92600a">64</div><div class="l">قيد المراجعة</div></div>'
+    +'<div class="kpi" style="background:#fde8e8"><div class="v" style="color:#b91c1c">37</div><div class="l">ملاحظات C</div></div>'
+    +'<div class="kpi" style="background:#eceef1"><div class="v">13</div><div class="l">ملغي / أخرى</div></div></div>'
+    +'<div class="panel" style="background:#fff;border:1px solid #e2e8ee;padding:2px 4px"><table class="mt">'
+    +'<tr style="color:#7a8794;border-bottom:1.5px solid #e2e8ee"><th>المرجع</th><th>الوصف</th><th>المبنى</th><th>Rev</th><th>الحالة</th><th>الأيام</th></tr>'
+    +'<tr style="border-bottom:1px solid #eef1f4"><td><b>SD-0282</b></td><td>لوحات أساسات — محور 4-9</td><td>B1</td><td>2</td><td><span class="chip" style="background:#92d050;color:#1e4620">A معتمد</span></td><td>9</td></tr>'
+    +'<tr style="border-bottom:1px solid #eef1f4"><td><b>SD-0283</b></td><td>تشطيبات واجهات — دور 3</td><td>B2</td><td>1</td><td><span class="chip" style="background:#ffff00;color:#5c5c00">UR مراجعة</span></td><td>14</td></tr>'
+    +'<tr style="border-bottom:1px solid #eef1f4"><td><b>RFI-0147</b></td><td>استفسار: منسوب بلاطة البدروم</td><td>B1</td><td>0</td><td><span class="chip" style="background:#ed7d31;color:#5f2d05">B ملاحظات</span></td><td>6</td></tr>'
+    +'<tr style="border-bottom:1px solid #eef1f4"><td><b>SD-0284</b></td><td>أعمدة وحوائط — دور أرضي</td><td>B3</td><td>3</td><td><span class="chip" style="background:#ff5a5a;color:#5f0d0d">C إعادة تقديم</span></td><td>21</td></tr>'
+    +'<tr><td><b>RFP-0031</b></td><td>مقترح تعديل مدخل رئيسي</td><td>B2</td><td>0</td><td><span class="chip" style="background:#92d050;color:#1e4620">A معتمد</span></td><td>4</td></tr>'
+    +'</table></div></div>' },
+
+{ code:'D5', type:'dash', name:'شبكة التحليلات (٤ رسوم)',
+  desc:'أربع رسوم مختلفة في شبكة واحدة — أعمدة، منحنى، دونات، وأعمدة مكدسة — كل رسم بيجاوب سؤال مختلف عن نفس البيانات.',
+  balance:'كل رسم له سؤال واحد واضح مكتوب في عنوانه، فبدل رسم واحد مزدحم بأربع أفكار، كل فكرة واخدة مساحتها لوحدها.',
+  tags:['تحليل شامل','مراجعة شهرية','اكتشاف الأنماط'],
+  mock:'<div class="mock" style="background:#f4f6f9;color:#1c2733">'
+    +'<div><span class="m-title">تحليلات ٢٠٢٦ — أربعة أسئلة، أربعة رسوم</span></div>'
+    +'<div class="rowflex">'
+    +'<div class="panel" style="background:#fff;flex:1"><span class="p-t">كم قدّمنا كل شهر؟</span><div class="bars">'+barsH([35,60,50,85,70,95],'#2563eb')+'</div></div>'
+    +'<div class="panel" style="background:#fff;flex:1"><span class="p-t">هل سرعة الرد بتتحسن؟</span>'+lineChart('#0f6f5c','0,10 20,16 40,14 60,24 80,28 100,36',false)+'</div></div>'
+    +'<div class="rowflex">'
+    +'<div class="panel" style="background:#fff;flex:1"><span class="p-t">أين تتركز الحالات؟</span>'+donut([[57,'#0f6f5c','A'],[26,'#f2c200','UR'],[17,'#dc2626','C']],62,'100%')+'</div>'
+    +'<div class="panel" style="background:#fff;flex:1"><span class="p-t">مدني مقابل معماري؟</span><div class="hbars">'+hbarRows([['مدني',78,'#2563eb','78%'],['معماري',55,'#7c9fd4','55%'],['مشترك',40,'#c3d4ec','40%']])+'</div></div></div></div>' },
+
+{ code:'D6', type:'dash', name:'الخط الزمني والتقدم',
+  desc:'أشرطة تقدم أفقية لكل مبنى أو مرحلة على خط زمني، مع علامة «اليوم» — الشكل الأنسب لمتابعة سير الشغل ونسب الإنجاز.',
+  balance:'كل صف قصة واحدة (مبنى واحد من البداية للنهاية)، والتكرار المنتظم للصفوف بيخلي المقارنة بين المباني فورية من غير قراءة أرقام.',
+  tags:['تقدم الإنجاز','إدارة مشاريع','اجتماعات أسبوعية'],
+  mock:'<div class="mock" style="background:#ffffff;color:#1c2733">'
+    +'<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m-title">تقدم التقديمات حسب المبنى</span><span class="m-sub">يناير ← ديسمبر ٢٠٢٦</span></div>'
+    +'<div class="panel" style="background:#f7f9fb"><div class="gantt">'
+    +'<div class="grow-row"><span class="n">مبنى B1</span><span class="track" style="background:#e6ebf0"><span class="fill" style="right:2%;width:78%;background:#0f6f5c"></span></span><b>92%</b></div>'
+    +'<div class="grow-row"><span class="n">مبنى B2</span><span class="track" style="background:#e6ebf0"><span class="fill" style="right:8%;width:58%;background:#2563eb"></span></span><b>74%</b></div>'
+    +'<div class="grow-row"><span class="n">مبنى B3</span><span class="track" style="background:#e6ebf0"><span class="fill" style="right:16%;width:44%;background:#d97706"></span></span><b>58%</b></div>'
+    +'<div class="grow-row"><span class="n">مبنى B4</span><span class="track" style="background:#e6ebf0"><span class="fill" style="right:26%;width:30%;background:#94a3b8"></span></span><b>41%</b></div>'
+    +'<div class="grow-row"><span class="n">أعمال خارجية</span><span class="track" style="background:#e6ebf0"><span class="fill" style="right:38%;width:20%;background:#c3cedb"></span></span><b>25%</b></div>'
+    +'</div><div style="display:flex;justify-content:space-between;font-size:8px;opacity:.55"><span>بدأ: 12 مبنى</span><span style="color:#dc2626;font-weight:700">▼ اليوم</span><span>اكتمل: 4</span></div></div>'
+    +'<div class="kpis">'
+    +'<div class="kpi" style="background:#e2f1ec"><div class="v" style="color:#0f6f5c">68%</div><div class="l">إنجاز عام</div></div>'
+    +'<div class="kpi" style="background:#eef2ff"><div class="v" style="color:#2563eb">4</div><div class="l">مبانٍ اكتملت</div></div>'
+    +'<div class="kpi" style="background:#fef3d8"><div class="v" style="color:#92600a">2</div><div class="l">متأخرة عن الخطة</div></div></div></div>' },
+
+{ code:'D7', type:'dash', name:'خريطة الحالات الحرارية',
+  desc:'شبكة ملونة بألوان أكواد الحالات المعتمدة عندك (A أخضر، B برتقالي، C أحمر، UR أصفر) — كل خلية مبنى × شهر، واللون بيقول الحالة الغالبة.',
+  balance:'اللون بيحمل المعلومة بدل الأرقام داخل الخلايا، فبتشوف ٨٤ خلية بيانات في نظرة واحدة وتلقط البقع الحمراء فورًا.',
+  tags:['رصد سريع','ألوان الحالات','تنبيه للمشاكل'],
+  mock:'<div class="mock" style="background:#101820;color:#e8eef5">'
+    +'<div><span class="m-title">حرارة الحالات — مبنى × شهر</span><div class="m-sub">اللون = الحالة الغالبة في الخلية · الأحمر يحتاج تدخل</div></div>'
+    +'<div class="heat">'
+    + ['#92d050','#92d050','#f2c200','#92d050','#ed7d31','#92d050','#92d050',
+       '#f2c200','#92d050','#92d050','#ff4040','#ed7d31','#92d050','#f2c200',
+       '#92d050','#ed7d31','#92d050','#92d050','#f2c200','#92d050','#92d050',
+       '#ed7d31','#f2c200','#ff4040','#ed7d31','#92d050','#f2c200','#92d050',
+       '#92d050','#92d050','#ed7d31','#92d050','#92d050','#f2c200','#ed7d31',
+       '#f2c200','#92d050','#92d050','#ed7d31','#f2c200','#92d050','#92d050']
+      .map(function(c){return '<i style="background:'+c+'"></i>';}).join('')
+    +'</div>'
+    +'<div style="display:flex;gap:10px;font-size:8.5px;flex-wrap:wrap"><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#92d050"></i> A معتمد</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#ed7d31"></i> B ملاحظات</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#ff4040"></i> C إعادة</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#f2c200"></i> UR مراجعة</span><span style="margin-inline-start:auto"><b>3 خلايا حرجة</b> هذا الربع</span></div></div>' },
+
+{ code:'D8', type:'dash', name:'الأرقام الكبيرة المينيمال',
+  desc:'ثلاثة أو أربعة أرقام ضخمة بس، كل رقم تحتها سطر تفسير واحد — أقوى شكل لما الرسالة أهم من التفاصيل، وبيبان ممتاز على شاشات العرض.',
+  balance:'البساطة هنا قصوى لكن مش فارغة: كل رقم كبير وراه سطر سياق (مقارنة أو هدف)، فالمعلومة كاملة في سطرين لكل مؤشر.',
+  tags:['شاشات عرض','رسالة واحدة','إدارة عليا'],
+  mock:'<div class="mock" style="background:#ffffff;color:#141a21;justify-content:center;gap:12px;padding:16px">'
+    +'<div style="font-size:10px;letter-spacing:.4px;opacity:.55;font-weight:700">تقرير ٢٠٢٦ في ثلاثة أرقام</div>'
+    +'<div style="display:flex;gap:10px;text-align:center">'
+    +'<div style="flex:1"><div style="font-size:34px;font-weight:900;line-height:1;color:#0f6f5c">1,242</div><div style="font-size:10px;font-weight:700;margin-top:4px">مستندًا تم تقديمه</div><div style="font-size:8.5px;opacity:.6">في 265 تقديم — سيرانو وإليفن</div></div>'
+    +'<div style="flex:1"><div style="font-size:34px;font-weight:900;line-height:1;color:#141a21">71.4%</div><div style="font-size:10px;font-weight:700;margin-top:4px">نسبة الاعتماد المجمعة</div><div style="font-size:8.5px;opacity:.6">سيرانو 77.9% · إليفن 40%</div></div>'
+    +'<div style="flex:1"><div style="font-size:34px;font-weight:900;line-height:1;color:#dc2626">1</div><div style="font-size:10px;font-weight:700;margin-top:4px">تقديم واحد متأخر فقط</div><div style="font-size:8.5px;opacity:.6">من أصل 3 مفتوحة — تحت المتابعة</div></div></div>'
+    +'<div style="font-size:9px;opacity:.55;text-align:center">أرقام نهائية معتمدة — التقرير السنوي RFI / RFP / SD · مدني ومعماري</div></div>' },
+
+{ code:'D9', type:'dash', name:'المقارن بين مشروعين',
+  desc:'عمودان متقابلان (سيرانو × إليفن) بنفس المؤشرات بنفس الترتيب، وشريط مجمع فوقهم — المقارنة العادلة من غير ما العين تتلخبط.',
+  balance:'تماثل كامل بين العمودين: نفس الصفوف ونفس الألوان، فأي فرق بيبان فورًا لأنه الحاجة الوحيدة اللي بتتغير بين الجانبين.',
+  tags:['مقارنة مشاريع','تقييم أداء','تقارير مجمعة'],
+  mock:'<div class="mock" style="background:#f4f6f9;color:#1c2733">'
+    +'<div class="kpi" style="background:#1e3a5f;color:#fff;text-align:center"><div class="v" style="font-size:13px">المجمع: 1,242 مستند · اعتماد 71.4% · 1,159 لوحة فعلية</div></div>'
+    +'<div class="rowflex">'
+    +'<div class="panel" style="background:#fff;flex:1"><span class="p-t" style="color:#0f6f5c;font-size:11px">سيرانو</span>'
+    +'<div style="font-size:19px;font-weight:900">1,082 <span style="font-size:9px;opacity:.6">مستند</span></div>'
+    +'<div class="hbars">'+hbarRows([['اعتماد',78,'#0f6f5c','77.9%'],['مراجعة',15,'#f2c200','15%'],['ملاحظات',7,'#dc2626','7%']])+'</div>'
+    +'<div style="font-size:8.5px;opacity:.65">متوسط الرد: 9.8 يوم</div></div>'
+    +'<div class="panel" style="background:#fff;flex:1"><span class="p-t" style="color:#b8860b;font-size:11px">إليفن</span>'
+    +'<div style="font-size:19px;font-weight:900">160 <span style="font-size:9px;opacity:.6">مستند</span></div>'
+    +'<div class="hbars">'+hbarRows([['اعتماد',40,'#b8860b','40%'],['مراجعة',38,'#f2c200','38%'],['ملاحظات',22,'#dc2626','22%']])+'</div>'
+    +'<div style="font-size:8.5px;opacity:.65">متوسط الرد: 14.6 يوم</div></div></div>'
+    +'<div style="font-size:8.8px;background:#fff;border-radius:6px;padding:5px 8px">الخلاصة: فجوة الاعتماد بين المشروعين <b>37.9 نقطة</b> — أغلبها من تراكم حالات المراجعة في إليفن.</div></div>' },
+
+{ code:'D10', type:'dash', name:'التنبيهي — المفتوح والمتأخر أولًا',
+  desc:'داشبورد بتقدّم الاستثناءات: شريط أحمر للمتأخر، وقائمة «يحتاج إجراء» مرقمة، وبعدين باقي المؤشرات بهدوء — مصممة عشان مفيش حاجة تقع.',
+  balance:'ترتيب حسب الإلحاح مش حسب الأهمية النظرية: الخطر فوق بخط كبير، والوضع الطبيعي تحت بخط صغير — فالزحمة بتختفي لأن ٩٠٪ من الشاشة هادية.',
+  tags:['متابعة استثناءات','منع التأخير','اجتماع صباحي'],
+  mock:'<div class="mock" style="background:#fbf7f2;color:#241d16">'
+    +'<div style="background:#dc2626;color:#fff;border-radius:7px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center"><b style="font-size:11px">⚠ 1 تقديم متأخر — SD-0197 (تجاوز 21 يوم)</b><span style="font-size:9px;background:rgba(255,255,255,.25);border-radius:99px;padding:1px 8px">إجراء اليوم</span></div>'
+    +'<div class="rowflex">'
+    +'<div class="panel" style="background:#fff;flex:1.3"><span class="p-t">يحتاج إجراء (بالترتيب)</span>'
+    +'<div style="font-size:9px;display:flex;flex-direction:column;gap:5px">'
+    +'<div><b>1.</b> متابعة رد SD-0197 — معماري، B2</div>'
+    +'<div><b>2.</b> إعادة تقديم SD-0284 بعد ملاحظات C</div>'
+    +'<div><b>3.</b> إغلاق RFI-0147 — الرد وصل أمس</div>'
+    +'<div><b>4.</b> مراجعة 2 تقديم عند آخر مراجعة +14 يوم</div></div></div>'
+    +'<div class="panel" style="background:#fff;flex:1"><span class="p-t">الوضع العام — هادئ</span>'
+    +'<div class="hbars">'+hbarRows([['مفتوح',12,'#d97706','3 فقط'],['معتمد',71,'#0f6f5c','71.4%'],['ملغي',4,'#94a3b8','مستبعد']])+'</div>'
+    +'<div style="font-size:8.5px;opacity:.65">لا توجد حالات حرجة أخرى هذا الأسبوع</div></div></div></div>' },
+
+/* ================= PRESENTATIONS ================= */
+{ code:'P1', type:'pres', name:'الغلاف السينمائي',
+  desc:'شريحة افتتاحية بصورة/خلفية قوية وعنوان كبير وسطر واحد — بتظبط إيقاع العرض كله وبتخلي أول انطباع احترافي.',
+  balance:'الغلاف دوره الإحساس مش المعلومات: عنوان + سطر سياق + ٣ أرقام صغيرة تحت، فبيوعد بالمحتوى من غير ما يزحم البداية.',
+  tags:['افتتاح عروض','انطباع أول','عروض إدارة'],
+  mock:'<div class="mock" style="background:linear-gradient(135deg,#0d2137,#14532d);color:#fff;justify-content:flex-end;padding:16px;gap:5px">'
+    +'<div style="font-size:9px;letter-spacing:1px;opacity:.75">التقرير السنوي · ٢٠٢٦</div>'
+    +'<div style="font-size:24px;font-weight:900;line-height:1.3">تقديمات تحت السيطرة:<br/>عام كامل في نظرة واحدة</div>'
+    +'<div style="font-size:10.5px;opacity:.85">RFI · RFP · Shop Drawings — مشروعا سيرانو وإليفن، قسما المدني والمعماري</div>'
+    +'<div style="display:flex;gap:14px;margin-top:6px;font-size:9.5px"><span><b style="font-size:14px">1,242</b> مستند</span><span><b style="font-size:14px">71.4%</b> اعتماد</span><span><b style="font-size:14px">265</b> تقديم</span></div></div>' },
+
+{ code:'P2', type:'pres', name:'شريحة الأرقام المفتاحية',
+  desc:'شريحة واحدة فيها ٤ أرقام كبيرة بعناوين تفسيرية — قلب أي عرض تنفيذي: النتيجة كلها قبل ما تدخل في التفاصيل.',
+  balance:'أربعة أرقام بس في الشريحة، لكن كل رقم معاه مقارنة أو هدف، فالمستمع بياخد الصورة الكاملة في ١٠ ثوانٍ وبعدين يقرر يسأل عن إيه.',
+  tags:['ملخص تنفيذي','قلب العرض','نتائج'],
+  mock:'<div class="mock" style="background:#ffffff;color:#141a21;padding:14px;gap:10px">'
+    +'<div class="m-title" style="font-size:13px">الخلاصة: اعتماد مرتفع وتأخير شبه منعدم</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1">'
+    +'<div style="background:#f2f7f4;border-radius:8px;padding:9px"><div style="font-size:22px;font-weight:900;color:#0f6f5c">71.4%</div><div style="font-size:9.5px;font-weight:700">اعتماد مجمع</div><div style="font-size:8.5px;opacity:.6">أعلى من هدف 65%</div></div>'
+    +'<div style="background:#f4f6fa;border-radius:8px;padding:9px"><div style="font-size:22px;font-weight:900;color:#1e3a5f">1,159</div><div style="font-size:9.5px;font-weight:700">لوحة فعلية</div><div style="font-size:8.5px;opacity:.6">من 1,242 صف تقديم</div></div>'
+    +'<div style="background:#fdf6e9;border-radius:8px;padding:9px"><div style="font-size:22px;font-weight:900;color:#92600a">10.7</div><div style="font-size:9.5px;font-weight:700">يوم متوسط الرد</div><div style="font-size:8.5px;opacity:.6">أسرع من 14 يوم مستهدف</div></div>'
+    +'<div style="background:#fdf0f0;border-radius:8px;padding:9px"><div style="font-size:22px;font-weight:900;color:#b91c1c">1</div><div style="font-size:9.5px;font-weight:700">تقديم متأخر</div><div style="font-size:8.5px;opacity:.6">من 3 مفتوحة فقط</div></div></div></div>' },
+
+{ code:'P3', type:'pres', name:'رسم واحد + خلاصة جانبية',
+  desc:'رسم بياني واحد كبير على أغلب الشريحة، وعمود جانبي ضيق فيه ٣ نقاط خلاصة — القالب الأقوى لشرح اتجاه أو نمط.',
+  balance:'رسم واحد بدل أربعة، والخلاصة مكتوبة كنقاط جاهزة — المستمع مش محتاج «يستنتج» حاجة، الشريحة بتقوله شايف إيه وليه يهم.',
+  tags:['شرح اتجاهات','تحليل','شرائح وسط العرض'],
+  mock:'<div class="mock" style="background:#f7f9fb;color:#1c2733;padding:12px">'
+    +'<div class="m-title" style="font-size:12.5px">التقديمات تسارعت في النصف الثاني من العام</div>'
+    +'<div class="rowflex"><div class="panel" style="background:#fff;flex:1.7"><div class="bars">'+barsH([25,35,30,45,55,50,70,85,78,95,88,100],'#2563eb')+'</div><div style="display:flex;justify-content:space-between;font-size:8px;opacity:.55"><span>يناير</span><span>يونيو</span><span>ديسمبر</span></div></div>'
+    +'<div style="flex:1;display:flex;flex-direction:column;gap:6px;font-size:9.5px">'
+    +'<div style="background:#e2f1ec;border-radius:7px;padding:7px"><b>+140%</b> نمو من يناير لديسمبر</div>'
+    +'<div style="background:#fff;border-radius:7px;padding:7px">ذروة أكتوبر: <b>138 مستند</b></div>'
+    +'<div style="background:#fff;border-radius:7px;padding:7px">السبب: بدء مرحلة التشطيبات في B2 وB3</div></div></div></div>' },
+
+{ code:'P4', type:'pres', name:'المقارنة وجهًا لوجه',
+  desc:'شريحة مقارنة بنصفين متماثلين ونتيجة حاسمة في شريط تحت — لعرض مشروعين، أو خطتين، أو قبل/بعد، من غير جداول طويلة.',
+  balance:'نفس البنود بنفس الترتيب في النصفين، وشريط نتيجة واحد تحت بيحسم المقارنة — القارئ بيقارن بس، مش بيبحث.',
+  tags:['مقارنات','قبل / بعد','قرارات'],
+  mock:'<div class="mock" style="background:#ffffff;color:#1c2733;padding:12px;gap:8px">'
+    +'<div class="m-title" style="font-size:12.5px">سيرانو يتفوق بوضوح — والفجوة في سرعة الإغلاق</div>'
+    +'<div class="rowflex">'
+    +'<div class="panel" style="background:#eef6f1;flex:1;align-items:center;text-align:center;justify-content:center"><div style="font-size:12px;font-weight:800;color:#0f6f5c">سيرانو</div><div style="font-size:24px;font-weight:900">77.9%</div><div style="font-size:9px">اعتماد · 1,082 مستند<br/>متوسط رد 9.8 يوم</div></div>'
+    +'<div style="align-self:center;font-weight:900;opacity:.4;font-size:13px">×</div>'
+    +'<div class="panel" style="background:#fdf6e9;flex:1;align-items:center;text-align:center;justify-content:center"><div style="font-size:12px;font-weight:800;color:#92600a">إليفن</div><div style="font-size:24px;font-weight:900">40%</div><div style="font-size:9px">اعتماد · 160 مستند<br/>متوسط رد 14.6 يوم</div></div></div>'
+    +'<div style="background:#1e3a5f;color:#fff;border-radius:7px;padding:6px 10px;font-size:9.5px;text-align:center">التوصية: نقل ممارسات إغلاق سيرانو إلى إليفن خلال الربع القادم</div></div>' },
+
+{ code:'P5', type:'pres', name:'الخط الزمني للإنجاز',
+  desc:'شريحة رحلة: محطات على خط أفقي، كل محطة بتاريخ ونتيجة — مثالية لعرض «وصلنا هنا إزاي» أو خطة المراحل الجاية.',
+  balance:'الزمن نفسه هو المنظم: ٥ محطات بس مختارة بعناية، وكل محطة سطر نتيجة واحد — القصة كاملة من غير فقرات طويلة.',
+  tags:['قصص إنجاز','خطط مراحل','مراجعات سنوية'],
+  mock:'<div class="mock" style="background:#101820;color:#e8eef5;padding:14px;justify-content:center;gap:14px">'
+    +'<div class="m-title" style="font-size:13px">رحلة ٢٠٢٦: من سجلات متفرقة إلى تقرير موحد</div>'
+    +'<div style="position:relative;margin:0 6px"><div style="height:3px;background:#2b3a4a;border-radius:2px"></div>'
+    +'<div style="display:flex;justify-content:space-between;margin-top:-8px">'
+    +['#3ecf8e','#3ecf8e','#38bdf8','#ffb02e','#8b98a8'].map(function(c){return '<span style="width:13px;height:13px;border-radius:50%;background:'+c+';display:block;border:2.5px solid #101820"></span>';}).join('')
+    +'</div></div>'
+    +'<div style="display:flex;justify-content:space-between;gap:6px;font-size:8.8px;text-align:center">'
+    +'<div style="flex:1"><b>يناير</b><br/><span style="opacity:.7">تجميع 38 شيت مصدر</span></div>'
+    +'<div style="flex:1"><b>مارس</b><br/><span style="opacity:.7">توحيد أكواد الحالات</span></div>'
+    +'<div style="flex:1"><b>يونيو</b><br/><span style="opacity:.7">اكتمال التنظيف والترحيل</span></div>'
+    +'<div style="flex:1"><b>سبتمبر</b><br/><span style="opacity:.7">داشبورد وسلايسرز تفاعلية</span></div>'
+    +'<div style="flex:1"><b>نوفمبر</b><br/><span style="opacity:.7">التقرير السنوي النهائي</span></div></div></div>' },
+
+{ code:'P6', type:'pres', name:'أجندة الأقسام البصرية',
+  desc:'شريحة تقسيم العرض لأقسام مرقمة بألوان ثابتة، وكل قسم لونه بيرجع يظهر في ترويسة شرائحه — الخريطة اللي بتخلي العرض الطويل مريح.',
+  balance:'بدل قائمة نصية مملة، كل قسم كارت بلون ورقم — والحضور بيبقى عارف دايمًا «إحنا فين» من لون الشريحة بس.',
+  tags:['عروض طويلة','تنظيم','ورش عمل'],
+  mock:'<div class="mock" style="background:#f4f6f9;color:#1c2733;padding:14px;gap:9px">'
+    +'<div class="m-title" style="font-size:13px">خطة العرض — أربعة أقسام، ٢٠ دقيقة</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1">'
+    +'<div style="background:#1e3a5f;color:#fff;border-radius:9px;padding:10px"><div style="font-size:16px;font-weight:900;opacity:.55">01</div><b style="font-size:11px">الصورة الكلية</b><div style="font-size:9px;opacity:.8">أرقام العام في ٣ دقائق</div></div>'
+    +'<div style="background:#0f6f5c;color:#fff;border-radius:9px;padding:10px"><div style="font-size:16px;font-weight:900;opacity:.55">02</div><b style="font-size:11px">أداء المشروعين</b><div style="font-size:9px;opacity:.8">سيرانو × إليفن بالتفصيل</div></div>'
+    +'<div style="background:#b8860b;color:#fff;border-radius:9px;padding:10px"><div style="font-size:16px;font-weight:900;opacity:.55">03</div><b style="font-size:11px">المشاكل والحلول</b><div style="font-size:9px;opacity:.8">التأخير وفجوة الاعتماد</div></div>'
+    +'<div style="background:#5b4a8a;color:#fff;border-radius:9px;padding:10px"><div style="font-size:16px;font-weight:900;opacity:.55">04</div><b style="font-size:11px">خطة ٢٠٢٧</b><div style="font-size:9px;opacity:.8">أهداف وقرارات مطلوبة</div></div></div></div>' },
+
+{ code:'P7', type:'pres', name:'الملخص التنفيذي المنظم',
+  desc:'شريحة نصية منضبطة: ثلاث كتل قصيرة (النتيجة — الدليل — المطلوب) بخطوط كبيرة ومساحات بيضاء سخية — للقرارات مش للزينة.',
+  balance:'النص هنا مش فقرات: كل كتلة سطر عنوان + سطرين كحد أقصى، والفراغ حوالين الكتل جزء من التصميم بيخلي القراءة سهلة.',
+  tags:['قرارات','اجتماعات إدارة','تقارير مكتوبة كعرض'],
+  mock:'<div class="mock" style="background:#ffffff;color:#141a21;padding:16px;gap:11px;justify-content:center">'
+    +'<div><div style="font-size:9px;font-weight:800;color:#0f6f5c;letter-spacing:.5px">النتيجة</div><div style="font-size:13.5px;font-weight:800;line-height:1.5">أغلقنا ٢٠٢٦ باعتماد 71.4% وتقديم متأخر واحد فقط.</div></div>'
+    +'<div style="border-top:1px solid #e6ebf0;padding-top:9px"><div style="font-size:9px;font-weight:800;color:#1e3a5f;letter-spacing:.5px">الدليل</div><div style="font-size:11px;line-height:1.6;opacity:.85">سيرانو 77.9% مقابل إليفن 40% — الفجوة متركزة في حالات المراجعة المتراكمة (38% من مستندات إليفن).</div></div>'
+    +'<div style="border-top:1px solid #e6ebf0;padding-top:9px"><div style="font-size:9px;font-weight:800;color:#92600a;letter-spacing:.5px">المطلوب</div><div style="font-size:11px;line-height:1.6;opacity:.85">اعتماد خطة إغلاق لإليفن بمراجعة أسبوعية، وهدف اعتماد 60% بنهاية الربع الأول.</div></div></div>' },
+
+{ code:'P8', type:'pres', name:'الختامية — خطوات تالية',
+  desc:'شريحة إغلاق بثلاث خطوات مرقمة بملاك ومواعيد، وسطر شكر/تواصل — العرض بينتهي بقرارات واضحة مش بـ«شكرًا لحسن استماعكم».',
+  balance:'ثلاث خطوات بس قابلة للتنفيذ فورًا (فعل + مسؤول + موعد) — العرض كله بيتلخص في شريحة أخيرة واحدة تفضل في الذاكرة.',
+  tags:['إغلاق عروض','قرارات','متابعة'],
+  mock:'<div class="mock" style="background:#0f6f5c;color:#fff;padding:14px;gap:9px">'
+    +'<div class="m-title" style="font-size:13.5px">الخطوات التالية — من اليوم</div>'
+    +'<div style="display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center">'
+    +'<div style="background:rgba(255,255,255,.12);border-radius:8px;padding:8px 10px;display:flex;gap:9px;align-items:center"><b style="font-size:16px">1</b><div style="font-size:10px"><b>إغلاق التقديم المتأخر SD-0197</b><br/><span style="opacity:.75">المسؤول: فريق المعماري · الموعد: هذا الأسبوع</span></div></div>'
+    +'<div style="background:rgba(255,255,255,.12);border-radius:8px;padding:8px 10px;display:flex;gap:9px;align-items:center"><b style="font-size:16px">2</b><div style="font-size:10px"><b>خطة رفع اعتماد إليفن إلى 60%</b><br/><span style="opacity:.75">المسؤول: إدارة المشروع · الموعد: نهاية الربع الأول</span></div></div>'
+    +'<div style="background:rgba(255,255,255,.12);border-radius:8px;padding:8px 10px;display:flex;gap:9px;align-items:center"><b style="font-size:16px">3</b><div style="font-size:10px"><b>تطبيق القالب الموحد على باقي المشاريع</b><br/><span style="opacity:.75">يبدأ فور اعتماد الشكل العام</span></div></div></div>'
+    +'<div style="font-size:9px;opacity:.8;text-align:center">شكرًا لوقتكم — الأسئلة والملاحظات مرحب بها الآن</div></div>' }
+];
+
+/* ---------- render ---------- */
+var selected = {};
+function cardHTML(s){
+  return '<article class="card" data-code="'+s.code+'" data-type="'+s.type+'">'
+    +'<div class="preview">'+s.mock+'</div>'
+    +'<div class="card-body">'
+    +'<div class="card-head"><span class="code">'+s.code+'</span><h3>'+s.name+'</h3></div>'
+    +'<p class="desc">'+s.desc+'</p>'
+    +'<div class="balance"><b>التوازن:</b> '+s.balance+'</div>'
+    +'<div class="tags">'+s.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('')+'</div>'
+    +'<button class="pick" data-pick="'+s.code+'">اختر هذا الشكل</button>'
+    +'</div></article>';
+}
+document.getElementById('dashGrid').innerHTML = STYLES.filter(function(s){return s.type==='dash';}).map(cardHTML).join('');
+document.getElementById('presGrid').innerHTML = STYLES.filter(function(s){return s.type==='pres';}).map(cardHTML).join('');
+
+/* ---------- selection ---------- */
+var summary = document.getElementById('summary'), summaryTxt = document.getElementById('summaryTxt'),
+    selCount = document.getElementById('selCount'), toast = document.getElementById('toast');
+function refreshSummary(){
+  var codes = Object.keys(selected);
+  var names = codes.map(function(c){ var s=STYLES.find(function(x){return x.code===c;}); return c+' — '+s.name; });
+  selCount.textContent = codes.length ? ('اخترت '+codes.length+' من الأشكال') : 'لم تختر أي شكل بعد';
+  if(!codes.length){ summary.classList.remove('show'); return; }
+  summaryTxt.innerHTML = 'اختياراتك: <b>'+names.join('</b> · <b>')+'</b>';
+  summary.classList.add('show');
+}
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('[data-pick]');
+  if(btn){
+    var code = btn.getAttribute('data-pick');
+    var card = btn.closest('.card');
+    if(selected[code]){ delete selected[code]; card.classList.remove('selected'); btn.textContent='اختر هذا الشكل'; }
+    else{ selected[code]=true; card.classList.add('selected'); btn.textContent='✓ تم الاختيار — اضغط للإلغاء'; }
+    refreshSummary();
+    return;
+  }
+  var f = e.target.closest('[data-filter]');
+  if(f){
+    document.querySelectorAll('[data-filter]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    f.setAttribute('aria-pressed','true');
+    var v = f.getAttribute('data-filter');
+    document.querySelectorAll('[data-sec]').forEach(function(el){
+      el.style.display = (v==='all' || el.getAttribute('data-sec')===v) ? '' : 'none';
+    });
+    document.getElementById('dashGrid').style.display = (v==='all'||v==='dash') ? '' : 'none';
+    document.getElementById('presGrid').style.display = (v==='all'||v==='pres') ? '' : 'none';
+  }
+});
+document.getElementById('clearBtn').addEventListener('click', function(){
+  selected = {};
+  document.querySelectorAll('.card.selected').forEach(function(c){ c.classList.remove('selected'); });
+  document.querySelectorAll('[data-pick]').forEach(function(b){ b.textContent='اختر هذا الشكل'; });
+  refreshSummary();
+});
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+}
+document.getElementById('sendBtn').addEventListener('click', function(){
+  var codes = Object.keys(selected);
+  if(!codes.length){ showToast('اختر شكلًا واحدًا على الأقل أولًا'); return; }
+  var text = 'اختياراتي من معرض أشكال الداشبورد والبرزينتيشن:\n' + codes.map(function(c){
+    var s = STYLES.find(function(x){return x.code===c;}); return '• '+c+' — '+s.name; }).join('\n');
+  window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank');
+});
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var codes = Object.keys(selected);
+  var text = 'اختياراتي من معرض أشكال الداشبورد والبرزينتيشن:\n' + codes.map(function(c){
+    var s = STYLES.find(function(x){return x.code===c;}); return '• '+c+' — '+s.name; }).join('\n');
+  function done(){ showToast('اتنسخت اختياراتك ✓ ابعتها في الشات'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, done); }
+  else{
+    var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(err){} document.body.removeChild(ta); done();
+  }
+});
+</script>
+</body>
+</html>
