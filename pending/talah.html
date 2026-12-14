@@ -78,7 +78,7 @@ tr.done td{background:#E7F4EA !important}
 <button class="btn" onclick="copyMsg()">نسخ نص الرسالة</button>
 <button class="btn" onclick="window.print()">طباعة القائمة</button></div>
 <div class="replybox"><h2>رد المقاول — تأكيد التقفيل</h2>
-<p>لكل بند في القائمة اختر الحالة عندكم من عمود «حالة الرد»: <b>تم التقفيل عندنا</b> بعد تسجيل رد الاستشاري في سجلكم، أو <b>مسجل عندنا أصلًا</b>، أو <b>غير موجود عندنا</b>، أو <b>قيد المراجعة</b>.  اختيارات الحالة محفوظة في متصفحك، وتقدر ترجع تكمل في أي وقت. بعد الاختيار اضغط «إرسال الرد» وسيصل تأكيدك مباشرة إلى الاستشاري.</p>
+<p>لكل بند في القائمة اختر الحالة عندكم من عمود «حالة الرد»: <b>تم التقفيل عندنا</b> بعد تسجيل رد الاستشاري في سجلكم، أو <b>مسجل عندنا أصلًا</b>، أو <b>غير موجود عندنا</b>، أو <b>قيد المراجعة</b>.  وتقدر ترفق ملف الرد نفسه مع البند من عمود «إرفاق الرد» (PDF أو صورة أو Excel، حتى 10 ميجا للملف) وسيُحفظ تلقائيًا في Google Drive عند الاستشاري مرتبطًا برقم البند. اختيارات الحالة محفوظة في متصفحك، وتقدر ترجع تكمل في أي وقت. بعد الاختيار اضغط «إرسال الرد» وسيصل تأكيدك مباشرة إلى الاستشاري.</p>
 <div class="fgrid">
 <input id="fCompany" placeholder="اسم شركة المقاول *">
 <input id="fName" placeholder="اسم المرسل *">
@@ -99,7 +99,7 @@ tr.done td{background:#E7F4EA !important}
 <div style="overflow-x:auto"><table>
 <thead><tr><th>#</th><th>Log</th><th>REF (Full)</th><th>REV<br>Consultant / Contractor</th><th>DESCR</th>
 <th>Consultant Code</th><th>Consultant Received</th><th>Consultant Reply</th>
-<th>Contractor Code</th><th>Contractor Received</th><th>الحالة عند المقاول</th><th>أيام منذ الرد</th><th>حالة الرد (المقاول)</th></tr></thead>
+<th>Contractor Code</th><th>Contractor Received</th><th>الحالة عند المقاول</th><th>أيام منذ الرد</th><th>حالة الرد (المقاول)</th><th>إرفاق الرد (Drive)</th></tr></thead>
 <tbody id="tb"></tbody></table></div>
 <p class="foot">كود عدم الرد عند المقاول: W (وتظهر صيغ Not Respond / OPEN / UNDER REVIEW بنفس المعنى). القائمة بنفس المراجعة عند الجهتين فقط، والمرجع مكتوب كاملًا كما في اللوج. RECEIVED = أول تاريخ استلام، وREPLY = آخر تاريخ رد عند الاستشاري، والأيام محسوبة حتى 14 ديسمبر 2026.</p>
 <div class="credit"><div class="who"><span>Programming &amp; Development</span><b>Eslam Ahmad</b></div>
@@ -113,7 +113,7 @@ const LSKEY='pending-followup-'+PROJECT;
 let replies={};
 try{replies=JSON.parse(localStorage.getItem(LSKEY)||'{}');}catch(e){replies={};}
 const STATUS_LABELS={closed:'تم التقفيل عندنا',recorded:'مسجل عندنا أصلًا',notfound:'غير موجود عندنا',review:'قيد المراجعة'};
-const UPLOAD_ENDPOINT="";
+const UPLOAD_ENDPOINT="https://script.google.com/macros/s/AKfycbxMY3uwXoXGjoU-DEs7gs133KOlcpeG9mo40a9wixSYC0_wmdwrCI2rqmLOD8kEHoGQ/exec";
 const UPLOAD_TOKEN="pending-ark-2026-7f3k9";
 const attachments={};
 function setFile(k,input){
@@ -139,7 +139,7 @@ function render(){
  const term=q.value.trim().toLowerCase();
  const rows=DATA.filter(r=>(!logF.value||r.log===logF.value)&&(!stateF.value||r.state===stateF.value)&&(!term||(r.ref+' '+r.descr+' '+r.code_c+' '+r.code_k+' '+r.disc).toLowerCase().includes(term)));
  tb.innerHTML=rows.map((r,i)=>{const k=keyOf(r);const v=replies[k]||'';
-  return `<tr class="${v==='closed'?'done':''}"><td>${i+1}</td><td><b>${r.log}</b></td><td class="ref">${r.ref}<br><small style="color:var(--mut)">${r.disc}</small></td><td>${r.rev_c} / ${r.rev_k}</td><td class="descr">${r.descr}</td><td><b>${r.code_c}</b></td><td>${r.recv_c}</td><td><b>${r.reply_c}</b></td><td><b>${r.code_k}</b></td><td>${r.recv_k}</td><td>${badge(r.state)}</td><td><b>${r.days}</b></td><td><select class="st" onchange="setStatus('${k.replace(/'/g,"\'")}',this.value,this)"><option value="">— اختر —</option><option value="closed" ${v==='closed'?'selected':''}>تم التقفيل عندنا</option><option value="recorded" ${v==='recorded'?'selected':''}>مسجل عندنا أصلًا</option><option value="notfound" ${v==='notfound'?'selected':''}>غير موجود عندنا</option><option value="review" ${v==='review'?'selected':''}>قيد المراجعة</option></select></td></tr>`;}).join('');
+  return `<tr class="${v==='closed'?'done':''}"><td>${i+1}</td><td><b>${r.log}</b></td><td class="ref">${r.ref}<br><small style="color:var(--mut)">${r.disc}</small></td><td>${r.rev_c} / ${r.rev_k}</td><td class="descr">${r.descr}</td><td><b>${r.code_c}</b></td><td>${r.recv_c}</td><td><b>${r.reply_c}</b></td><td><b>${r.code_k}</b></td><td>${r.recv_k}</td><td>${badge(r.state)}</td><td><b>${r.days}</b></td><td><select class="st" onchange="setStatus('${k.replace(/'/g,"\'")}',this.value,this)"><option value="">— اختر —</option><option value="closed" ${v==='closed'?'selected':''}>تم التقفيل عندنا</option><option value="recorded" ${v==='recorded'?'selected':''}>مسجل عندنا أصلًا</option><option value="notfound" ${v==='notfound'?'selected':''}>غير موجود عندنا</option><option value="review" ${v==='review'?'selected':''}>قيد المراجعة</option></select></td><td><input type="file" class="att" accept=".pdf,.png,.jpg,.jpeg,.gif,.xlsx,.xls,.docx,.doc,.zip,.dwg" onchange="setFile('${k.replace(/'/g,"\'")}',this)"><br><span class="attname">${attachments[k]?attachments[k].name:''}</span></td></tr>`;}).join('');
  count.textContent='المعروض الآن: '+rows.length+' من '+DATA.length+' تقديمًا';
  progress();
 }
