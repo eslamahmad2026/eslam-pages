@@ -38,6 +38,12 @@ tr:nth-child(even) td{background:#F2F4F7}
 .proj h3{color:var(--navy);font-size:20px;margin-bottom:8px}
 .proj p{font-size:13.5px;color:var(--mut);line-height:1.8}
 .foot{color:var(--mut);font-size:12px;margin:18px 0;line-height:1.8}
+.credit{background:var(--navy);border-top:3px solid var(--gold);border-radius:10px;color:#fff;padding:16px 20px;margin:22px 0 8px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between}
+.credit .who{font-size:15px}
+.credit .who b{color:var(--gold);letter-spacing:.4px}
+.credit .who span{display:block;font-size:11.5px;color:#B9CBE2;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:2px}
+.credit a{color:#fff;text-decoration:none;font-size:13.5px;border:1px solid #35577E;border-radius:20px;padding:6px 14px}
+.credit a:hover{border-color:var(--gold);color:var(--gold)}
 .back{color:var(--teal);text-decoration:none;font-weight:700}
 .replybox{background:#fff;border:2px solid var(--teal);border-radius:12px;padding:18px;margin:16px 0}
 .replybox h2{color:var(--navy);font-size:18px;margin-bottom:6px}
@@ -49,6 +55,8 @@ tr:nth-child(even) td{background:#F2F4F7}
 .btn-send:hover{background:#0A6564}
 .btn-mail{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer}
 select.st{padding:6px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;background:#fff;min-width:128px}
+input.att{font-size:11.5px;max-width:170px}
+.attname{font-size:11px;color:var(--teal);font-weight:700}
 tr.done td{background:#E7F4EA !important}
 #sendStatus{font-size:14px;font-weight:700;margin-top:10px}
 .progress{height:10px;background:#E1E6EE;border-radius:6px;overflow:hidden;margin:8px 0}
@@ -70,7 +78,7 @@ tr.done td{background:#E7F4EA !important}
 <button class="btn" onclick="copyMsg()">نسخ نص الرسالة</button>
 <button class="btn" onclick="window.print()">طباعة القائمة</button></div>
 <div class="replybox"><h2>رد المقاول — تأكيد التقفيل</h2>
-<p>لكل بند في القائمة اختر الحالة عندكم من عمود «حالة الرد»: <b>تم التقفيل عندنا</b> بعد تسجيل رد الاستشاري في سجلكم، أو <b>مسجل عندنا أصلًا</b>، أو <b>غير موجود عندنا</b>، أو <b>قيد المراجعة</b>. اختياراتك محفوظة في متصفحك، وتقدر ترجع تكمل في أي وقت. بعد الاختيار اضغط «إرسال الرد» وسيصل تأكيدك مباشرة إلى الاستشاري.</p>
+<p>لكل بند في القائمة اختر الحالة عندكم من عمود «حالة الرد»: <b>تم التقفيل عندنا</b> بعد تسجيل رد الاستشاري في سجلكم، أو <b>مسجل عندنا أصلًا</b>، أو <b>غير موجود عندنا</b>، أو <b>قيد المراجعة</b>.  اختيارات الحالة محفوظة في متصفحك، وتقدر ترجع تكمل في أي وقت. بعد الاختيار اضغط «إرسال الرد» وسيصل تأكيدك مباشرة إلى الاستشاري.</p>
 <div class="fgrid">
 <input id="fCompany" placeholder="اسم شركة المقاول *">
 <input id="fName" placeholder="اسم المرسل *">
@@ -94,6 +102,8 @@ tr.done td{background:#E7F4EA !important}
 <th>Contractor Code</th><th>Contractor Received</th><th>الحالة عند المقاول</th><th>أيام منذ الرد</th><th>حالة الرد (المقاول)</th></tr></thead>
 <tbody id="tb"></tbody></table></div>
 <p class="foot">كود عدم الرد عند المقاول: W (وتظهر صيغ Not Respond / OPEN / UNDER REVIEW بنفس المعنى). القائمة بنفس المراجعة عند الجهتين فقط، والمرجع مكتوب كاملًا كما في اللوج. RECEIVED = أول تاريخ استلام، وREPLY = آخر تاريخ رد عند الاستشاري، والأيام محسوبة حتى 14 ديسمبر 2026.</p>
+<div class="credit"><div class="who"><span>Programming &amp; Development</span><b>Eslam Ahmad</b></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="mailto:eslamahmadismail@gmail.com">eslamahmadismail@gmail.com</a><a href="tel:+201000206396">+20 100 020 6396</a></div></div>
 </div>
 <script>
 const DATA=[{"log": "IR", "disc": "Arch", "ref": "ELEVEN-NP-KA-ARK-ARCH-IR-0474", "rev_c": 0, "rev_k": "—", "descr": "Part 1- Ground Floor Led light strips sample for reflected ceiling at arckade slap as per highlighted", "code_c": "B", "recv_c": "13-Jul-2024", "reply_c": "15-Jul-2024", "code_k": "—", "recv_k": "", "state": "missing", "days": 882, "reply_d": "2024-07-15"}, {"log": "SD", "disc": "Arch", "ref": "ELEVEN-NP-KA-ARK-ARCH-SD-0092", "rev_c": 1, "rev_k": "—", "descr": "ELEVEN MALL - OFFICE'S WET AREAS - TYPE ( 08 ) - KEY PLAN - SECOND FLOOR", "code_c": "B", "recv_c": "20-May-2025", "reply_c": "21-May-2025", "code_k": "—", "recv_k": "", "state": "missing", "days": 572, "reply_d": "2025-05-21"}, {"log": "IR", "disc": "Mech", "ref": "Eleven-NP-KA-ARK-MECH-IR-0419", "rev_c": 0, "rev_k": 0, "descr": "Part 03 – Ground Floor installation of wall mounted fans for (TR-Room & RMU-Room) 2 fans (3500 CFM) & 1 fan ( 1000 CFM ) as per attached", "code_c": "B", "recv_c": "07-Dec-2026", "reply_c": "10-Dec-2026", "code_k": "OPEN", "recv_k": "07-Dec-2026", "state": "open", "days": 4, "reply_d": "2026-12-10"}, {"log": "MIR", "disc": "Mech", "ref": "ELEVEN-NP-KA-ARK-MECH-MIR-0144", "rev_c": 0, "rev_k": 0, "descr": "Univent Company – Axial wall mounted fan direct driven plate mounted caning galvanized steel epoxy painted C\\W external rotor motor p54 class (F) as per attached", "code_c": "B", "recv_c": "01-Dec-2026", "reply_c": "10-Dec-2026", "code_k": "OPEN", "recv_k": "30-Nov-2026", "state": "open", "days": 4, "reply_d": "2026-12-10"}, {"log": "MIR", "disc": "Mech", "ref": "ELEVEN-NP-KA-ARK-MECH-MIR-0145", "rev_c": 0, "rev_k": 0, "descr": "First Technology Company – Duct work Fabrication Galvanized sheet metal duct with weight (1108)Kg as per attached", "code_c": "B", "recv_c": "05-Dec-2026", "reply_c": "10-Dec-2026", "code_k": "OPEN", "recv_k": "05-Dec-2026", "state": "open", "days": 4, "reply_d": "2026-12-10"}, {"log": "MIR", "disc": "Mech", "ref": "ELEVEN-NP-KA-ARK-MECH-MIR-0146", "rev_c": 0, "rev_k": 0, "descr": "I G COMPANY - HOT deep Glavanized seamless SCH- (40) pipes with fitting with Quantities as per attached", "code_c": "B", "recv_c": "07-Dec-2026", "reply_c": "10-Dec-2026", "code_k": "OPEN", "recv_k": "07-Dec-2026", "state": "open", "days": 4, "reply_d": "2026-12-10"}];
@@ -103,6 +113,15 @@ const LSKEY='pending-followup-'+PROJECT;
 let replies={};
 try{replies=JSON.parse(localStorage.getItem(LSKEY)||'{}');}catch(e){replies={};}
 const STATUS_LABELS={closed:'تم التقفيل عندنا',recorded:'مسجل عندنا أصلًا',notfound:'غير موجود عندنا',review:'قيد المراجعة'};
+const UPLOAD_ENDPOINT="";
+const UPLOAD_TOKEN="pending-ark-2026-7f3k9";
+const attachments={};
+function setFile(k,input){
+ const f=input.files&&input.files[0];
+ if(f){attachments[k]=f;}else{delete attachments[k];}
+ const span=input.parentElement.querySelector('.attname');
+ if(span)span.textContent=f?f.name:'';
+}
 function badge(s){return s==='open'?'<span class="badge b-open">بكود انتظار — نفس المراجعة</span>':'<span class="badge b-missing">غير مسجل أصلًا</span>';}
 function keyOf(r){return r.log+'|'+r.disc+'|'+r.ref;}
 function progress(){
@@ -131,40 +150,65 @@ function collect(){
  const chosen=DATA.filter(r=>replies[keyOf(r)]);
  return {company,name,contact,notes,chosen};
 }
-function buildText(c){
+function buildText(c,links){
+ links=links||{};
  const groups={closed:[],recorded:[],notfound:[],review:[]};
  c.chosen.forEach(r=>groups[replies[keyOf(r)]].push(r));
  let t='رد المقاول على متابعة PENDING — مشروع '+PROJECT+'\n';
  t+='الشركة: '+c.company+'\nالمرسل: '+c.name+'\nالتواصل: '+c.contact+'\nالتاريخ: '+new Date().toLocaleString('ar-EG')+'\n';
  for(const s of ['closed','recorded','notfound','review']){
   t+='\n'+STATUS_LABELS[s]+' — عدد '+groups[s].length+':\n';
-  groups[s].forEach(r=>{t+='- '+r.ref+' | REV '+r.rev_c+' | رد الاستشاري '+r.reply_c+' ('+r.code_c+')\n';});
+  groups[s].forEach(r=>{const k=keyOf(r);t+='- '+r.ref+' | REV '+r.rev_c+' | رد الاستشاري '+r.reply_c+' ('+r.code_c+')'+(links[k]?' | المرفق على Drive: '+links[k]:'')+'\n';});
  }
  if(c.notes)t+='\nملاحظات: '+c.notes+'\n';
  return t;
+}
+function fileToBase64(f){return new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result.split(',')[1]);rd.onerror=rej;rd.readAsDataURL(f);});}
+async function uploadAttachments(c){
+ const links={};const fails=[];
+ if(!UPLOAD_ENDPOINT)return {links,fails};
+ for(const r of c.chosen){
+  const k=keyOf(r);const f=attachments[k];if(!f)continue;
+  if(f.size>10*1024*1024){fails.push(r.ref+' (الملف أكبر من 10 ميجا)');continue;}
+  try{
+   const b64=await fileToBase64(f);
+   const res=await fetch(UPLOAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:UPLOAD_TOKEN,project:PROJECT,ref:r.ref,rev:r.rev_c,company:c.company,sender:c.name,contact:c.contact,status:STATUS_LABELS[replies[k]]||'',fileName:f.name,mimeType:f.type,dataBase64:b64})});
+   const j=await res.json();
+   if(j.ok&&j.url)links[k]=j.url;else fails.push(r.ref+' ('+(j.error||'رفع فاشل')+')');
+  }catch(e){fails.push(r.ref+' (تعذر الاتصال)');}
+ }
+ return {links,fails};
 }
 async function sendReply(){
  const st=document.getElementById('sendStatus');const c=collect();
  if(!c.company||!c.name||!c.contact){st.textContent='من فضلك أكمل اسم الشركة واسم المرسل وبيانات التواصل أولًا.';st.style.color='var(--red)';return;}
  if(!c.chosen.length){st.textContent='اختر حالة لبند واحد على الأقل قبل الإرسال.';st.style.color='var(--red)';return;}
- st.textContent='جارٍ الإرسال...';st.style.color='var(--mut)';
+ st.textContent='جارٍ رفع المرفقات إلى Drive ثم الإرسال...';st.style.color='var(--mut)';
  const counts={};c.chosen.forEach(r=>{const s=replies[keyOf(r)];counts[s]=(counts[s]||0)+1;});
+ const up=await uploadAttachments(c);
  try{
   const res=await fetch('https://formsubmit.co/ajax/eslamahmad.muze@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({
    _subject:'PENDING Follow-up — '+PROJECT+' — رد المقاول ('+c.chosen.length+' بندًا)',
    _template:'table',project:PROJECT,company:c.company,sender:c.name,contact:c.contact,
    closed_count:counts.closed||0,recorded_count:counts.recorded||0,notfound_count:counts.notfound||0,review_count:counts.review||0,
-   details:buildText(c),notes:c.notes||'-'
+   attachments_uploaded:Object.keys(up.links).length,
+   details:buildText(c,up.links),notes:c.notes||'-'
   })});
   const j=await res.json();
-  if(res.ok&&(j.success==='true'||j.success===true)){st.textContent='تم إرسال ردك بنجاح إلى الاستشاري. شكرًا لكم.';st.style.color='var(--teal)';}
+  if(res.ok&&(j.success==='true'||j.success===true)){
+   st.textContent='تم إرسال ردك بنجاح إلى الاستشاري'+(Object.keys(up.links).length?' مع '+Object.keys(up.links).length+' مرفقًا على Drive':'')+'. شكرًا لكم.'+(up.fails.length?' تنبيه: تعذر رفع مرفقات: '+up.fails.join('، '):'');
+   st.style.color=up.fails.length?'var(--amb)':'var(--teal)';
+  }
   else{throw new Error('send failed');}
- }catch(e){st.textContent='تعذر الإرسال المباشر — استخدم زر «إرسال عبر البريد» بدلًا من ذلك.';st.style.color='var(--red)';}
+ }catch(e){st.textContent='تعذر الإرسال المباشر — استخدم زر «إرسال عبر البريد» بدلًا من ذلك.'+(Object.keys(up.links).length?' المرفقات رُفعت على Drive بنجاح.':'');st.style.color='var(--red)';}
 }
 function mailReply(){
  const c=collect();
  if(!c.chosen.length){alert('اختر حالة لبند واحد على الأقل قبل الإرسال.');return;}
  const subject='PENDING Follow-up — '+PROJECT+' — رد المقاول';
- window.location.href='mailto:eslamahmad.muze@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(buildText(c));
+ let body=buildText(c);
+ const attNames=c.chosen.filter(r=>attachments[keyOf(r)]).map(r=>r.ref+': '+attachments[keyOf(r)].name);
+ if(attNames.length)body+='\nمرفقات مختارة (أرفقها يدويًا في هذا البريد):\n'+attNames.join('\n')+'\n';
+ window.location.href='mailto:eslamahmad.muze@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 </script></body></html>

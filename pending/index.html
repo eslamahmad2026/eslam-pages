@@ -38,6 +38,12 @@ tr:nth-child(even) td{background:#F2F4F7}
 .proj h3{color:var(--navy);font-size:20px;margin-bottom:8px}
 .proj p{font-size:13.5px;color:var(--mut);line-height:1.8}
 .foot{color:var(--mut);font-size:12px;margin:18px 0;line-height:1.8}
+.credit{background:var(--navy);border-top:3px solid var(--gold);border-radius:10px;color:#fff;padding:16px 20px;margin:22px 0 8px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between}
+.credit .who{font-size:15px}
+.credit .who b{color:var(--gold);letter-spacing:.4px}
+.credit .who span{display:block;font-size:11.5px;color:#B9CBE2;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:2px}
+.credit a{color:#fff;text-decoration:none;font-size:13.5px;border:1px solid #35577E;border-radius:20px;padding:6px 14px}
+.credit a:hover{border-color:var(--gold);color:var(--gold)}
 .back{color:var(--teal);text-decoration:none;font-weight:700}
 .replybox{background:#fff;border:2px solid var(--teal);border-radius:12px;padding:18px;margin:16px 0}
 .replybox h2{color:var(--navy);font-size:18px;margin-bottom:6px}
@@ -49,6 +55,8 @@ tr:nth-child(even) td{background:#F2F4F7}
 .btn-send:hover{background:#0A6564}
 .btn-mail{background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer}
 select.st{padding:6px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;background:#fff;min-width:128px}
+input.att{font-size:11.5px;max-width:170px}
+.attname{font-size:11px;color:var(--teal);font-weight:700}
 tr.done td{background:#E7F4EA !important}
 #sendStatus{font-size:14px;font-weight:700;margin-top:10px}
 .progress{height:10px;background:#E1E6EE;border-radius:6px;overflow:hidden;margin:8px 0}
@@ -67,7 +75,7 @@ tr.done td{background:#E7F4EA !important}
 <div class="msg"><h2>عن هذه المتابعة</h2>
 <p>هذه الصفحات تعرض التقديمات التي تم الرد عليها من الاستشاري خلال الفترة من 2024 إلى 2026 ولم يظهر لها رد مسجل في سجل المقاول بنفس المراجعة. كل مشروع له صفحة مستقلة فيها نص رسالة المتابعة جاهزًا للنسخ، والقائمة الكاملة قابلة للبحث والتصفية والطباعة.</p>
 <p>نرجو من المقاول تحديث سجلاته بنتائج الردود الموضحة وتأكيد التسجيل، مع الإفادة بأي اختلاف خلال 3 أيام عمل.</p>
-<p>في صفحة كل مشروع توجد خانة «رد المقاول — تأكيد التقفيل»: اختر حالة كل بند (تم التقفيل عندنا / مسجل عندنا أصلًا / غير موجود عندنا / قيد المراجعة) ثم أرسل الرد، وسيصل تأكيدك مباشرة إلى الاستشاري.</p></div>
+<p>في صفحة كل مشروع توجد خانة «رد المقاول — تأكيد التقفيل»: اختر حالة كل بند (تم التقفيل عندنا / مسجل عندنا أصلًا / غير موجود عندنا / قيد المراجعة)، وارفق ملف الرد مع البند نفسه إن وجد ليُحفظ في Google Drive عند الاستشاري، ثم أرسل الرد وسيصل تأكيدك وروابط المرفقات مباشرة إلى الاستشاري.</p></div>
 <div class="proj-grid"><a class="proj" href="atika.html"><h3>ATIKA</h3>
 <p>الإجمالي بعدد <b>54</b> تقديمًا<br>بكود انتظار بنفس المراجعة بعدد <b>40</b><br>غير مسجل أصلًا بعدد <b>14</b><br>أقدم رد منتظر بتاريخ <b>08-Apr-2024</b></p></a><a class="proj" href="eleven.html"><h3>ELEVEN</h3>
 <p>الإجمالي بعدد <b>6</b> تقديمًا<br>بكود انتظار بنفس المراجعة بعدد <b>4</b><br>غير مسجل أصلًا بعدد <b>2</b><br>أقدم رد منتظر بتاريخ <b>15-Jul-2024</b></p></a><a class="proj" href="lamborghini.html"><h3>LAMBORGHINI</h3>
@@ -75,4 +83,6 @@ tr.done td{background:#E7F4EA !important}
 <p>الإجمالي بعدد <b>65</b> تقديمًا<br>بكود انتظار بنفس المراجعة بعدد <b>18</b><br>غير مسجل أصلًا بعدد <b>47</b><br>أقدم رد منتظر بتاريخ <b>31-Jan-2024</b></p></a><a class="proj" href="talah.html"><h3>TALAH</h3>
 <p>الإجمالي بعدد <b>342</b> تقديمًا<br>بكود انتظار بنفس المراجعة بعدد <b>32</b><br>غير مسجل أصلًا بعدد <b>310</b><br>أقدم رد منتظر بتاريخ <b>23-Mar-2024</b></p></a></div>
 <p class="foot">كود عدم الرد عند المقاول: W (وتظهر صيغ Not Respond / OPEN / UNDER REVIEW بنفس المعنى). القوائم بنفس المراجعة عند الجهتين فقط، والمرجع مكتوب كاملًا كما في اللوج. الحالات ذات المراجعة المختلفة بين الجهتين غير مشمولة هنا وتُتابع منفصلة.</p>
+<div class="credit"><div class="who"><span>Programming &amp; Development</span><b>Eslam Ahmad</b></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="mailto:eslamahmadismail@gmail.com">eslamahmadismail@gmail.com</a><a href="tel:+201000206396">+20 100 020 6396</a></div></div>
 </div></body></html>
