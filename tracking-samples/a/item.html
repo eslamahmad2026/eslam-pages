@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TRACKING — Item Timeline</title><style>:root{--bg:#070d1f;--card:#101c3d;--card2:#0d1734;--ink:#f2ead2;--mut:#a8b2cc;--acc:#c9a227;--acc2:#e8c85a;--line:#2a3a66;--good:#3ecf8e;--mid:#e8c85a;--bad:#ff7a7a;--open:#ffb35c;--barbg:#1b2a55;--head:#0a1330;--tablehead:#16224a;--shadow:0 10px 30px rgba(0,0,0,.45);}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 80% -10%,#16265c 0%,transparent 60%),linear-gradient(180deg,#070d1f,#0b1530);;min-height:100vh}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px 40px}
+header.top{background:var(--head);color:#fff;border-bottom:3px solid var(--acc)}
+header.top .in{max-width:1240px;margin:0 auto;padding:16px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:4px;font-weight:700}
+.brand small{display:block;font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;font-size:12px;letter-spacing:1px;font-weight:400;opacity:.85;margin-top:2px}
+nav a{color:#fff;opacity:.88;margin-left:14px;font-size:13.5px}nav a.on{opacity:1;border-bottom:2px solid var(--acc2);padding-bottom:2px;font-weight:700}
+.topline{font-size:15px;margin:18px 2px 4px}.topline .ar{color:var(--mut)}
+h1{font-family:Georgia,serif;font-size:30px;margin:6px 2px 4px}h2{font-family:Georgia,serif;font-size:21px;margin:26px 2px 10px;border-bottom:2px solid var(--acc);padding-bottom:6px}
+.sub{color:var(--mut);font-size:13px;margin:2px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:10px;padding:14px;box-shadow:var(--shadow)}
+.stat .k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}.stat .v{font-size:25px;font-weight:800;margin:4px 0 2px}.stat .d{font-size:12.5px;color:var(--mut);line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.pcard h3{margin:0 0 2px;font-family:Georgia,serif;font-size:19px;letter-spacing:1px}
+.rank{display:inline-block;background:var(--acc);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:2px 9px;margin-bottom:8px}
+.big{font-size:23px;font-weight:800}.frac{font-size:12.5px;color:var(--mut)}.rows{font-size:13.5px;line-height:1.9;margin-top:8px}.nw{white-space:nowrap}
+.bar{height:10px;background:var(--barbg);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--tablehead);text-align:left;padding:9px 10px;border-bottom:2px solid var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:hover td{background:var(--card2)}
+.ref{font-family:'Courier New',monospace;font-weight:700;font-size:12.5px;word-break:break-all}
+.chip{display:inline-block;border-radius:14px;padding:2px 10px;font-weight:800;font-size:12px;color:#fff;white-space:nowrap}
+.cA{background:var(--good)}.cB{background:#1f9d7a}.cBC{background:var(--mid)}.cC{background:var(--bad)}.cUR{background:var(--open)}.cBL{background:#8a8a8a}.cDE{background:#6b5ca5}.cESC{background:var(--bad)}
+.note{font-size:12.5px;color:var(--mut);line-height:1.7}
+.searchbox{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.searchbox input{flex:1;min-width:260px;padding:12px 14px;border:1.5px solid var(--acc);border-radius:9px;font-size:15px;background:var(--card);color:var(--ink)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:13.5px}.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.rankrow{display:grid;grid-template-columns:150px 1fr 190px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}.rankrow .bar{margin:0}
+.tl{position:relative;margin:10px 0 0 14px;padding-left:26px;border-left:3px solid var(--acc)}
+.tl .ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:0 0 12px;box-shadow:var(--shadow)}
+.tl .ev:before{content:'';position:absolute;left:-35px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.banner{border-radius:12px;padding:16px 18px;color:#fff;background:linear-gradient(90deg,var(--acc2),var(--acc));box-shadow:var(--shadow);margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:820px){.grid2{grid-template-columns:1fr}.rankrow{grid-template-columns:110px 1fr 140px}}
+footer{border-top:2px solid var(--acc);margin-top:30px;padding:16px 4px;font-size:13px;color:var(--mut);text-align:center}
+.ar{direction:rtl;unicode-bidi:embed}
+@media print{header.top nav,.searchbox,.btn{display:none}body{background:#fff}.panel,.pcard,.stat{box-shadow:none;break-inside:avoid}}
+
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0}
+.fgrid label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.fgrid select,.fgrid input[type=date],.fgrid input[type=number],.fgrid input[type=search]{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13.5px}
+.pchecks{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.pchecks label{display:inline-flex;gap:6px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ink)}
+.pchecks input{accent-color:var(--acc)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.presets .btn{padding:8px 13px;font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.toolbar .sp{flex:1}
+.count{font-size:15px;font-weight:700}
+.pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0;font-size:13px}
+.pager button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:700}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager select{padding:7px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tscroll{overflow-x:auto}
+table.data th{cursor:pointer;white-space:nowrap}table.data th .arr{color:var(--acc)}
+table.data td{font-size:12.5px}
+tr.clickable{cursor:pointer}
+.src{font-size:11px;color:var(--mut);word-break:break-word}
+.src a{white-space:nowrap}
+.progress{height:8px;background:var(--barbg);border-radius:5px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0%}
+.loadmsg{font-size:13px;color:var(--mut)}
+.chip.cRESP{background:#2f7fc4}.chip.cCLO{background:#5b7a99}.chip.cOTH{background:#7a7a7a}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.kv .stat .v{font-size:19px}
+#printarea{display:none}
+@media print{#printarea{display:block} .noprint{display:none!important} table.data td{font-size:10px}}
+</style></head><body><header class="top"><div class="in"><div class="brand">TRACKING<small>Consultant logs only · New Plan <span class="ar">مشروعات</span> · New Administrative Capital · Sample A — Midnight Navy & Gold</small></div><nav><a href="index.html" class="">Home</a><a href="serrano.html" class="">SERRANO</a><a href="eleven.html" class="">ELEVEN</a><a href="atika.html" class="">ATIKA</a><a href="talah.html" class="">TALAH</a><a href="lamborghini.html" class="">LAMBORGHINI</a><a href="data.html" class="on">Data · <span class="ar">البيانات</span></a></nav></div></header>
+<div class="wrap">
+<p class="topline">This page shows the full history of one item at the consultant, from first submittal to last reply. <span class="ar">التاريخ الكامل لبند واحد عند الاستشاري من أول تقديم لآخر رد</span></p>
+<div id="content"><p class="loadmsg">Loading item… · جاري تحميل البند</p><div class="progress"><i id="prog"></i></div></div>
+</div>
+<footer>Programming &amp; Development — Eslam Ahmad · eslamahmadismail@gmail.com · +20 100 020 6396<br><span class="note">Data as of 15 December 2026 · 74 consultant log files · Every figure traces to its log file, sheet and row.</span></footer></div><script>
+/*FILTER-LOGIC-START*/
+function statusMatch(r, st){
+  if(!st) return true;
+  if(st==='escalated') return r.status==='open_UR' && r.esc===1;
+  if(st==='uncertain_all') return r.status==='uncertain_blank_replied' || r.status==='uncertain_blank';
+  return r.status===st;
+}
+function applyFilters(rows, F){
+  var q=(F.q||'').toLowerCase();
+  return rows.filter(function(r){
+    if(F.logs && F.logs.length && F.logs.indexOf(r.log)<0) return false;
+    if(F.disc && r.disc!==F.disc) return false;
+    if(F.bldg && r.bldg!==F.bldg) return false;
+    if(!statusMatch(r, F.status)) return false;
+    if(F.code && (r.code||'(blank)')!==F.code) return false;
+    if(F.rev!=='' && F.rev!=null && String(r.rev)!==String(F.rev)) return false;
+    if(F.rf && (!r.recv || r.recv<F.rf)) return false;
+    if(F.rt && (!r.recv || r.recv>F.rt)) return false;
+    if(F.pf && (!r.reply || r.reply<F.pf)) return false;
+    if(F.pt && (!r.reply || r.reply>F.pt)) return false;
+    if(F.wmin!=='' && F.wmin!=null && (r.wdays==null || r.wdays<Number(F.wmin))) return false;
+    if(q && (r.ref+' '+r.desc+' '+r.act).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+}
+function sortRows(rows, key, dir){
+  var sgn = dir==='asc'?1:-1;
+  function val(r){
+    if(key==='rev'){ var n=parseFloat(r.rev); return isNaN(n)?String(r.rev):n; }
+    if(key==='rdays') return r.rdays==null?-1e9:r.rdays;
+    if(key==='wdays') return r.wdays==null?-1e9:r.wdays;
+    return r[key]==null?'':r[key];
+  }
+  return rows.slice().sort(function(a,b){
+    var va=val(a), vb=val(b);
+    if(va<vb) return -1*sgn; if(va>vb) return 1*sgn;
+    return a.ref<b.ref?-1:(a.ref>b.ref?1:0);
+  });
+}
+function csvCell(v){ v=(v==null?'':String(v)).replace(/\s*\n\s*/g,' '); return /[",]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function buildCSV(rows){
+  var head=['Project','Log','Discipline','Building','REF','REV','Description','Activity','Received','Reply','Code','Code raw','Status class','Reply days','Waiting days','Escalated','Source file','Sheet','Row'];
+  var lines=[head.join(',')];
+  rows.forEach(function(r){
+    lines.push([r.project,r.log,r.disc,r.bldg,r.ref,r.rev,r.desc,r.act,r.recv||'',r.reply||'',r.code||'',r.code_raw||r.code||'',r.status,r.rdays==null?'':r.rdays,r.wdays==null?'':r.wdays,r.esc?'مصعّد':'',r.file,r.sheet,r.srow].map(csvCell).join(','));
+  });
+  return lines.join('\n');
+}
+/*FILTER-LOGIC-END*/
+
+var META=null;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function chip(code, raw, status){
+  var cls='cOTH', label=code||'';
+  if(status==='approved') cls=(code==='A'?'cA':'cB');
+  else if(status==='partial_BC') cls='cBC';
+  else if(status==='not_approved') cls='cC';
+  else if(status==='open_UR') cls='cUR';
+  else if(status==='responded') cls='cRESP';
+  else if(status==='closed') cls='cCLO';
+  else if(status==='code_undefined_DEW') cls='cDE';
+  else if(status==='uncertain_blank_replied'){cls='cBL';label='تم الرد — الكود غير مسجل';}
+  else if(status==='uncertain_blank'){cls='cBL';label='حالة غير مؤكدة';}
+  if(raw && raw!==code && label===code) label=code+' ('+raw+')';
+  return '<span class="chip '+cls+'">'+esc(label||'—')+'</span>';
+}
+function statusLabel(s){ return (META && META.status_labels[s]) || s; }
+function driveLink(file){ var l=META.files[file]; return l?' <a href="'+esc(l)+'" target="_blank" rel="noopener">Drive ↗</a>':''; }
+function loadChunks(files){
+  var out={}, done=0;
+  return files.reduce(function(chain,fn){
+    return chain.then(function(){ return fetch('../data/'+fn).then(function(r){return r.json();}).then(function(d){
+      Object.assign(out,d.items); done++; document.getElementById('prog').style.width=Math.round(done/files.length*100)+'%';
+    });});
+  }, Promise.resolve()).then(function(){ return out; });
+}
+function render(it, all){
+  var openTxt = it.open ? '<span class="ar">مفتوح</span> · Open' : '<span class="ar">مقفول</span> · Closed';
+  var wait = it.open ? (' · <span class="nw">Waiting '+(it.wdays==null?'—':it.wdays+' days')+'</span>'+(it.esc?' <span class="chip cESC">مصعّد</span>':'')) : '';
+  var filesHtml=it.files.map(function(f){ return esc(f)+driveLink(f); }).join(' · ');
+  var h='<h1><span class="ref" style="font-size:22px">'+esc(it.ref)+'</span></h1>';
+  h+='<p class="sub">'+esc(it.project)+' · '+esc(it.log)+' · '+esc(it.disc)+(it.bldg?' · Building '+esc(it.bldg):'')+' · <span class="nw">Revisions '+it.revs+'</span></p>';
+  h+='<div class="banner"><b>'+openTxt+'</b> · '+chip(it.code,it.code_raw,it.status)+' <span class="nw">'+esc(statusLabel(it.status))+'</span>'+wait+'<br><span style="font-size:13px">Current REV '+esc(it.rev)+' · First received '+esc(it.first_recv||'—')+' · Last reply '+esc(it.last_reply||'—')+'</span></div>';
+  h+='<div class="kv"><div class="stat"><div class="k">Description · الوصف</div><div class="d" style="font-size:14px;color:var(--ink)">'+esc(it.desc||'—')+'</div></div>';
+  h+='<div class="stat"><div class="k">Activity · النشاط</div><div class="d" style="font-size:14px;color:var(--ink)">'+esc(it.act||'—')+'</div></div>';
+  h+='<div class="stat"><div class="k">Source files · ملفات المصدر</div><div class="d" style="font-size:13px;color:var(--ink)">'+filesHtml+'</div></div></div>';
+  h+='<h2>Revision timeline · <span class="ar">الخط الزمني للمراجعات</span></h2><div class="tl">';
+  it.revisions.forEach(function(rv){
+    var days='';
+    rv.lines.forEach(function(ln){ if(ln.rdays!=null) days=ln.rdays; });
+    h+='<div class="ev"><b>REV '+esc(rv.rev)+'</b> '+chip(rv.code,rv.code_raw,rv.status)+' <span class="note">'+esc(statusLabel(rv.status))+'</span><br>';
+    h+='<span class="nw">Received '+esc(rv.recv||'—')+'</span> · <span class="nw">Reply '+esc(rv.reply||'—')+'</span>'+(days!==''?' · <span class="nw">Reply time '+days+' days</span>':'')+'<br>';
+    if(rv.lines.length===1){
+      var ln=rv.lines[0];
+      h+='<span>'+esc(ln.desc)+'</span>'+(ln.act?'<br><span class="note">Activity: '+esc(ln.act)+'</span>':'');
+      h+='<br><span class="src">Source: '+esc(ln.sheet)+' · row '+esc(ln.srow)+'</span>';
+    } else {
+      h+='<div class="tscroll"><table><thead><tr><th>Drawing No</th><th>Description</th><th>Activity</th><th>Code</th><th>Received</th><th>Reply</th><th>Days</th><th>Source</th></tr></thead><tbody>';
+      rv.lines.forEach(function(ln){
+        h+='<tr><td><span class="ref">'+esc(ln.dn||'—')+'</span></td><td>'+esc(ln.desc)+'</td><td>'+esc(ln.act)+'</td><td>'+chip(ln.code,ln.code_raw,ln.status)+'</td><td><span class="nw">'+esc(ln.recv||'—')+'</span></td><td><span class="nw">'+esc(ln.reply||'—')+'</span></td><td>'+(ln.rdays==null?(ln.wdays==null?'—':ln.wdays+' waiting'):ln.rdays)+'</td><td class="src">'+esc(ln.sheet)+' · row '+esc(ln.srow)+'</td></tr>';
+      });
+      h+='</tbody></table></div>';
+    }
+    h+='</div>';
+  });
+  h+='</div>';
+  var rel=[];
+  Object.keys(all).forEach(function(k){
+    if(k===KEY) return; var o=all[k];
+    if(o.ref===it.ref) rel.push({k:k,o:o,why:'Same REF · نفس المرجع'});
+    else if(it.act && o.act===it.act && o.bldg===it.bldg && it.bldg) rel.push({k:k,o:o,why:'Same building and activity · نفس المبنى والنشاط'});
+  });
+  h+='<h2>Related items · <span class="ar">بنود ذات صلة</span></h2>';
+  if(rel.length){
+    h+='<div class="panel"><table><thead><tr><th>REF (full)</th><th>Log · Discipline · Building</th><th>Status</th><th>Why related</th></tr></thead><tbody>';
+    rel.slice(0,12).forEach(function(x){ h+='<tr><td><a href="item.html?key='+encodeURIComponent(x.k)+'"><span class="ref">'+esc(x.o.ref)+'</span></a><br><span class="note">'+esc(x.o.desc)+'</span></td><td>'+esc(x.o.log)+' · '+esc(x.o.disc)+' · '+esc(x.o.bldg||'—')+'</td><td>'+chip(x.o.code,x.o.code_raw,x.o.status)+'</td><td class="note">'+esc(x.why)+'</td></tr>'; });
+    h+='</tbody></table><p class="note">Related items match on building, discipline and activity text, because direct REF links between logs stand at 2 REFs in the source. Same-REF items across disciplines (ATIKA Civil and Survey IR) are real cross-discipline links.</p></div>';
+  } else {
+    h+='<div class="panel"><p class="note">No related item shares this REF, or the same building and activity, in '+esc(it.project)+'. Cross-discipline matching runs on building, discipline and activity text, because direct REF links between logs stand at 2 REFs in the source.</p></div>';
+  }
+  h+='<p><a class="btn" href="data.html?p='+esc(it.project)+'&q='+encodeURIComponent(it.ref)+'">Open in Data Explorer · افتح في مستكشف البيانات</a> <button class="btn ghost" onclick="window.print()">Print · طباعة</button></p>';
+  document.getElementById('content').innerHTML=h;
+}
+var KEY=new URLSearchParams(location.search).get('key')||'';
+fetch('../data/meta.json').then(function(r){return r.json();}).then(function(m){
+  META=m;
+  var parts=KEY.split('|'); var proj=parts[0], log=parts[1];
+  var pm=m.projects[proj];
+  if(!pm){ document.getElementById('content').innerHTML='<p class="note">Item key not recognized: '+esc(KEY)+'</p>'; return; }
+  var chunks=pm.items_chunks, files=[];
+  if(chunks['*']) files=[chunks['*']];
+  else { Object.keys(chunks).forEach(function(k){ if(k===log||k.indexOf(log+'|')===0) files.push(chunks[k]); }); }
+  loadChunks(files).then(function(items){
+    if(items[KEY]){ 
+      var rest=Object.values(chunks).filter(function(f){return files.indexOf(f)<0;});
+      if(!rest.length){ render(items[KEY], items); return; }
+      return loadChunks(rest).then(function(more){ Object.assign(items,more); render(items[KEY], items); });
+    }
+    var rest2=Object.values(chunks).filter(function(f){return files.indexOf(f)<0;});
+    return loadChunks(rest2).then(function(more){ Object.assign(items,more);
+      if(items[KEY]) render(items[KEY], items);
+      else document.getElementById('content').innerHTML='<p class="note">Item not found in '+esc(proj)+' data: <span class="ref">'+esc(KEY)+'</span></p>';
+    });
+  });
+}).catch(function(e){ document.getElementById('content').innerHTML='<p class="note">Item failed to load: '+esc(e.message)+'</p>'; });
+</script></body></html>
