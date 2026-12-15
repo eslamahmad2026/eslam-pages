@@ -40,14 +40,14 @@ html[data-style=C] .btn-mail{border-color:var(--accent);color:var(--accent)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .toolbar input,.toolbar select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--surface);color:var(--ink)}
 .toolbar input{flex:1;min-width:220px}
-table{width:100%;border-collapse:collapse;background:var(--surface);font-size:11.5px}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px}
 th{background:var(--brand);color:var(--head-ink);padding:7px 3px;text-align:center;position:sticky;top:0;z-index:2;white-space:nowrap;font-size:11px}
 td{border-bottom:1px solid var(--line);padding:5px 3px;vertical-align:top;white-space:nowrap}
 tr:nth-child(even) td{background:var(--surface2)}
 tr.done td{background:var(--grnbg) !important}
 tr.esc td{background:transparent}
 .ref{font-weight:700;direction:ltr;text-align:left;white-space:nowrap;font-size:11px}
-.descr{direction:ltr;text-align:left;width:640px;min-width:500px;max-width:640px;white-space:normal;word-break:break-word;font-size:11.5px;line-height:1.35}
+.descr{direction:ltr;text-align:left;width:640px;min-width:500px;max-width:640px;white-space:normal;word-break:break-word;font-size:13px;line-height:1.4}
 .reason{white-space:normal;min-width:300px;max-width:370px;line-height:1.5}
 td.dt,td.cd{white-space:nowrap}
 .drivebtn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14.5px;border-radius:10px;padding:11px 18px;text-decoration:none;margin:4px 6px 4px 0}
@@ -106,7 +106,7 @@ html[data-style=C] .back,html[data-style=F] .back{color:#FFFFFF}
 <div class="band" style="margin-top:10px"><h1>PENDING</h1>
 <div class="sub">ELEVEN — Consultant × Contractor Reconciliation</div>
 <p>Replies in 2026 · Same revision at both sides in the main lists · Full reference as in the log</p><span class="stamp">Last updated: 15-Dec-2026 · Source: Google Drive — PENDING</span></div>
-<div style="margin-top:14px"><a class="drivebtn" href="https://drive.google.com/drive/folders/182SX1AVxaErXPl2FTziPFKaWds_6zLH-" target="_blank" rel="noopener">فتح ملفات لوجات الاستشاري على Drive لتحديثها</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1ZSqlbp6zC0jHQwMA3ZY1Qi-z29o_t10G" target="_blank" rel="noopener">فتح ملفات لوجات المقاول على Drive</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
+<div style="margin-top:14px"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit">تثبيت التطبيق</button><a class="drivebtn alt" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a><a class="drivebtn" href="https://drive.google.com/drive/folders/182SX1AVxaErXPl2FTziPFKaWds_6zLH-" target="_blank" rel="noopener">فتح ملفات لوجات الاستشاري على Drive لتحديثها</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1ZSqlbp6zC0jHQwMA3ZY1Qi-z29o_t10G" target="_blank" rel="noopener">فتح ملفات لوجات المقاول على Drive</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
 <div class="panel sharepanel">
 <h2>تحميل وشير ملفات بين الفريق — Team File Sharing</h2>
 <p class="rtl" style="color:var(--mut);font-size:13.5px;margin:0 0 10px">كل واحد يدخل على مجلده مباشرة ويرفع ملفاته، ومجلدات المشروعات لملفات كل مشروع. <a href="https://drive.google.com/drive/folders/1RUstIeLUtsEXv6Rj360j7ZyhEs_kjRE0" target="_blank" rel="noopener">فتح مجلد المشاركة الرئيسي</a></p>
@@ -292,7 +292,7 @@ function mailReply(){const c=collect(); if(!c.chosen.length){alert('اختر ح�
  window.location.href='mailto:eslamahmad.muze@gmail.com?subject='+encodeURIComponent('PENDING Follow-up — '+PROJECT+' — رد المقاول')+'&body='+encodeURIComponent(body);}
 renderAll();
 </script>
-<button id="installBtn" class="drivebtn" style="position:fixed;bottom:18px;right:18px;z-index:60;box-shadow:0 6px 22px rgba(0,0,0,.45)">تثبيت التطبيق</button>
+
 <div id="installHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:70;align-items:center;justify-content:center">
 <div style="background:#1E2129;color:#F2EDE3;max-width:440px;width:92%;border-radius:14px;padding:22px;border:1px solid #A98F63" dir="rtl">
 <h3 style="margin:0 0 10px;font-size:18px">تثبيت تطبيق PENDING</h3>
