@@ -254,7 +254,7 @@ function render(it, all){
   } else {
     h+='<div class="panel"><p class="note">No related item shares this REF, or the same building and activity, in '+esc(it.project)+'. Cross-discipline matching runs on building, discipline and activity text, because direct REF links between logs stand at 2 REFs in the source.</p></div>';
   }
-  h+='<p><a class="btn" href="data.html?p='+esc(it.project)+'&q='+encodeURIComponent(it.ref)+'">Open in Data Explorer · افتح في مستكشف البيانات</a> <button class="btn ghost" onclick="window.print()">Print · طباعة</button></p>';
+  h+='<p><a class="btn" href="data.html?p='+esc(it.project)+'&q='+encodeURIComponent(it.ref)+'">Open in Data · افتح في البيانات</a> <button class="btn ghost" onclick="window.print()">Print · طباعة</button></p>';
   document.getElementById('content').innerHTML=h;
 }
 var KEY=new URLSearchParams(location.search).get('key')||'';
