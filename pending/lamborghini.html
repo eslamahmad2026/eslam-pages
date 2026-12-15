@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ar" dir="ltr" data-style="C"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14161A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PENDING">
 <title>PENDING — Lamborghini</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Marcellus&family=Cinzel:wght@600;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{
 --bg:#101216;--surface:#1B1E24;--surface2:#23262E;--ink:#ECE7DA;--mut:#A9A294;--line:#33363F;
 --brand:#14161A;--brand2:#1E2129;--accent:#A98F63;--accent-ink:#14161A;--teal:#3FBFB6;
@@ -276,4 +283,29 @@ function mailReply(){const c=collect(); if(!c.chosen.length){alert('اختر ح�
  if(att.length)body+='\nمرفقات مختارة (أرفقها يدويًا في هذا البريد):\n'+att.join('\n')+'\n';
  window.location.href='mailto:eslamahmad.muze@gmail.com?subject='+encodeURIComponent('PENDING Follow-up — '+PROJECT+' — رد المقاول')+'&body='+encodeURIComponent(body);}
 renderAll();
-</script></body></html>
+</script>
+<button id="installBtn" class="drivebtn" style="position:fixed;bottom:18px;right:18px;z-index:60;box-shadow:0 6px 22px rgba(0,0,0,.45)">تثبيت التطبيق</button>
+<div id="installHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:70;align-items:center;justify-content:center">
+<div style="background:#1E2129;color:#F2EDE3;max-width:440px;width:92%;border-radius:14px;padding:22px;border:1px solid #A98F63" dir="rtl">
+<h3 style="margin:0 0 10px;font-size:18px">تثبيت تطبيق PENDING</h3>
+<p style="font-size:14px;line-height:1.7;margin:0 0 8px"><b>أندرويد (Chrome):</b> اضغط زر «تثبيت التطبيق» أو قائمة ⋮ ثم «تثبيت التطبيق».</p>
+<p style="font-size:14px;line-height:1.7;margin:0 0 8px"><b>ويندوز (Edge أو Chrome):</b> اضغط أيقونة التثبيت في شريط العنوان، أو القائمة ثم «التطبيقات» ثم «تثبيت هذا الموقع كتطبيق».</p>
+<p style="font-size:14px;line-height:1.7;margin:0 0 14px"><b>آيفون (Safari):</b> زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p>
+<button onclick="document.getElementById('installHelp').style.display='none'" class="drivebtn" style="margin:0">إغلاق</button>
+</div></div>
+<script>
+(function(){
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+  var deferred=null;
+  var btn=document.getElementById('installBtn');
+  function installed(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
+  if(installed()){ btn.style.display='none'; return; }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; });
+  window.addEventListener('appinstalled', function(){ btn.style.display='none'; deferred=null; });
+  btn.addEventListener('click', function(){
+    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; }); }
+    else { document.getElementById('installHelp').style.display='flex'; }
+  });
+})();
+</script>
+</body></html>
