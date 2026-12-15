@@ -23,6 +23,11 @@ body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color
 .bandrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .bandbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:2px}
 .bandbtns .drivebtn.alt{color:var(--head-ink);background:rgba(255,255,255,.07)}
+.bandmid{flex:1;display:flex;justify-content:center;align-items:center;min-width:220px}
+.viewitems{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:19px;padding:15px 40px;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35);border:2px solid var(--head-ink)}
+.viewitems:hover{filter:brightness(1.08)}
+.projswitch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.projswitch span{font-weight:800;font-size:15px}
 html[data-theme=light] .back{color:var(--ink)}
 .band .sub{font-size:16px;font-weight:700;margin-top:8px}
 .band p{color:var(--head-sub);font-size:13px;margin-top:4px}
@@ -112,7 +117,8 @@ html[data-theme=light] .back{color:var(--ink)}
 <a class="back" href="index.html">← All projects — كل المشروعات</a>
 <div class="band" style="margin-top:10px"><div class="bandrow"><div><h1>PENDING</h1>
 <div class="sub">TALAH — Consultant × Contractor Reconciliation</div>
-<p>Replies in 2026 · Same revision at both sides in the main lists · Full reference as in the log</p><span class="stamp">Last updated: 15-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandbtns"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a></div></div></div>
+<p>Replies in 2026 · Same revision at both sides in the main lists · Full reference as in the log</p><span class="stamp">Last updated: 15-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandmid"><a class="viewitems" href="#items">عرض البنود ↓</a></div><div class="bandbtns"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a></div></div></div>
+<div class="projswitch"><span>المشروعات:</span><a class="drivebtn alt" style="margin:0" href="atika.html">ATIKA</a><a class="drivebtn alt" style="margin:0" href="eleven.html">ELEVEN</a><a class="drivebtn alt" style="margin:0" href="lamborghini.html">LAMBORGHINI</a><a class="drivebtn alt" style="margin:0" href="serrano.html">SERRANO</a><a class="drivebtn" style="margin:0" href="talah.html">TALAH</a></div>
 <div style="margin-top:14px"><a class="drivebtn" href="https://drive.google.com/drive/folders/1syC8GHxJQTv5jLraKsgjCrKjL5uyLNkE" target="_blank" rel="noopener">فتح ملفات لوجات الاستشاري على Drive لتحديثها</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1vAiyihMqrSgBy7HMHG4P1kUT9msPGGHh" target="_blank" rel="noopener">فتح ملفات لوجات المقاول على Drive</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
 <div class="panel sharepanel">
 <h2>تحميل وشير ملفات بين الفريق — Team File Sharing</h2>
@@ -131,7 +137,7 @@ html[data-theme=light] .back{color:var(--ink)}
 <div class="panel"><h2>Closure progress — تقدم التقفيل</h2>
 <div class="pbar-row"><span>TALAH</span><div class="progress"><div id="progBar"></div></div><b id="progTxt">0 / 183</b></div>
 <p class="rtl">شريط التقدم يتحدث تلقائيًا من ردود المقاول المسجلة. البنود المصعّدة (رد أقدم من 30 يومًا ولم يؤكد المقاول تقفيلها) مظللة بالأحمر في القائمة.</p>
-<a class="btn btn-gold" href="#items" style="text-decoration:none;display:inline-block">عرض البنود ↓</a>
+
 <button class="btn btn-gold" onclick="copyReminder()">نسخ نص تذكير التصعيد</button>
 <button class="btn" onclick="window.print()">طباعة</button></div>
 <h2 id="items" style="font-family:'Playfair Display',serif;color:var(--ink);font-size:22px;margin:22px 0 4px">البنود — Items</h2>
