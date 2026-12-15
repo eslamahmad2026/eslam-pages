@@ -22,6 +22,8 @@ body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color
 .band h1{font-family:'Playfair Display',serif;font-size:40px;letter-spacing:3px;line-height:1}
 .bandrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .bandbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:2px}
+.bandbtns .drivebtn.alt{color:var(--head-ink);background:rgba(255,255,255,.07)}
+html[data-theme=light] .back{color:var(--ink)}
 .band .sub{font-size:16px;font-weight:700;margin-top:8px}
 .band p{color:var(--head-sub);font-size:13px;margin-top:4px}
 .stamp{display:inline-block;margin-top:10px;border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:3px 12px;font-size:12px}
@@ -102,6 +104,7 @@ input.att{display:none}
 a{color:var(--brand2)}
 html[data-style=C] a,html[data-style=F] a{color:#FFFFFF}
 html[data-style=C] .back,html[data-style=F] .back{color:#FFFFFF}
+html[data-theme=light] .back{color:var(--ink)}
 .samplebar{background:var(--accent);color:var(--accent-ink);text-align:center;font-weight:700;padding:8px;border-radius:10px;margin-bottom:12px;font-size:14px}
 @media print{.toolbar,.btn,.btn-send,.btn-mail,.back,.tabs,.replybox{display:none}body{background:#fff}}
 </style></head><body><div class="wrap">
