@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070D1F"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>(function(){try{var t=localStorage.getItem("tracking-theme");if(!t){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script><title>TRACKING — Data</title><style>:root{--bg:#070d1f;--card:#101c3d;--card2:#0d1734;--ink:#f2ead2;--mut:#a8b2cc;--acc:#c9a227;--acc2:#e8c85a;--line:#2a3a66;--good:#3ecf8e;--mid:#e8c85a;--bad:#ff7a7a;--open:#ffb35c;--barbg:#1b2a55;--head:#0a1330;--tablehead:#16224a;--shadow:0 10px 30px rgba(0,0,0,.45);}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 80% -10%,#16265c 0%,transparent 60%),linear-gradient(180deg,#070d1f,#0b1530);;min-height:100vh}
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D0E11"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>(function(){try{var t=localStorage.getItem("tracking-theme");if(!t){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script><title>TRACKING — Data</title><style>:root{--bg:#0D0E11;--card:#16181D;--card2:#1A1C21;--ink:#f2ead2;--mut:#A9A49A;--acc:#c9a227;--acc2:#e8c85a;--line:#26292F;--good:#3ecf8e;--mid:#e8c85a;--bad:#ff7a7a;--open:#ffb35c;--barbg:#23262D;--head:#101216;--tablehead:#1E2026;--shadow:0 10px 30px rgba(0,0,0,.45);}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 80% -10%,#1C1E24 0%,transparent 60%),linear-gradient(180deg,#0D0E11,#101216);;min-height:100vh}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1240px;margin:0 auto;padding:0 22px 40px}
 header.top{background:var(--head);color:#fff;border-bottom:3px solid var(--acc)}
@@ -62,18 +62,18 @@ tr.clickable{cursor:pointer}
 .progress{height:8px;background:var(--barbg);border-radius:5px;overflow:hidden;margin:8px 0}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0%}
 .loadmsg{font-size:13px;color:var(--mut)}
-.chip.cRESP{background:#2f7fc4}.chip.cCLO{background:#5b7a99}.chip.cOTH{background:#7a7a7a}
+.chip.cRESP{background:#8A6D35}.chip.cCLO{background:#6E6A5E}.chip.cOTH{background:#7a7a7a}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
 .kv .stat .v{font-size:19px}
 #printarea{display:none}
 @media print{#printarea{display:block} .noprint{display:none!important} table.data td{font-size:10px}}
 </style>
 <style>
-:root{--acc:#C3A878;--acc2:#D8C49A;--mid:#C3A878;--accdark:#A98F63}
-/* Dark theme: midnight navy كحلي (original Sample A palette; Eslam 2026-12-15: «خليها كحلى افضل») */
-:root,html[data-theme="dark"]{--bg:#070D1F;--card:#101C3D;--card2:#0D1734;--ink:#F2EAD2;--mut:#A8B2CC;--line:#2A3A66;--good:#3ECF8E;--bad:#FF7A7A;--open:#FFB35C;--barbg:#1B2A55;--head:#0A1330;--tablehead:#16224A;--shadow:0 10px 30px rgba(0,0,0,.45)}
-html[data-theme="dark"] body{background:radial-gradient(1200px 600px at 80% -10%,#16265C 0%,transparent 60%),linear-gradient(180deg,#070D1F,#0B1530)}
-html[data-theme="dark"] .dialog{background:rgba(4,8,20,.62)}
+:root{--acc:#C9A86A;--acc2:#DCC08A;--mid:#C9A86A;--accdark:#A98F63}
+/* Dark theme: charcoal black + champagne (PENDING look, slightly darker; Eslam 2026-12-15: «اجعله بهذا التصميم ولكن اغمق قليلا») */
+:root,html[data-theme="dark"]{--bg:#0D0E11;--card:#16181D;--card2:#1A1C21;--ink:#F2EAD2;--mut:#A9A49A;--line:#26292F;--good:#3ECF8E;--bad:#FF7A7A;--open:#FFB35C;--barbg:#23262D;--head:#101216;--tablehead:#1E2026;--shadow:0 10px 30px rgba(0,0,0,.5)}
+html[data-theme="dark"] body{background:radial-gradient(1200px 600px at 80% -10%,#1C1E24 0%,transparent 60%),linear-gradient(180deg,#0D0E11,#101216)}
+html[data-theme="dark"] .dialog{background:rgba(0,0,0,.62)}
 html[data-theme="light"]{--bg:#f4f6fb;--card:#ffffff;--card2:#eef2fa;--ink:#14264f;--mut:#5a6b8c;--acc:#A98F63;--acc2:#1d4e9e;--mid:#A98F63;--line:#d5deee;--good:#1c8a5a;--bad:#c0392b;--open:#b96a00;--barbg:#e3eaf6;--head:#123a7d;--tablehead:#e8eef9;--shadow:0 8px 24px rgba(20,38,79,.12)}
 html[data-theme="light"] body{background:linear-gradient(180deg,#f7f9fd,#eef2fa)}
 html[data-theme="light"] .btn{color:#14264f}
@@ -88,15 +88,15 @@ html[data-theme="light"] .chip.cDE{background:#e2e6ee;color:#3c4a63}
 html[data-theme="light"] .chip.cRESP,html[data-theme="light"] .chip.cCLO{background:#d9e8f7;color:#14457d}
 .wrap{max-width:none;margin:0 auto;padding:0 14px 40px}
 header.top .in{max-width:none;margin:0 auto;padding:14px 14px}
-.btn{background:linear-gradient(180deg,#D8C49A,#C3A878);color:#101c3d;border:1px solid #A98F63;font-weight:700}
+.btn{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border:1px solid #A98F63;font-weight:700}
 .btn:hover{filter:brightness(1.05)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .hactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hbtn{background:linear-gradient(180deg,#D8C49A,#C3A878);color:#101c3d;border:1px solid #A98F63;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.hbtn{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border:1px solid #A98F63;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .hbtn:hover{filter:brightness(1.06)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
 .chipbtn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:600}
-.chipbtn.on{background:linear-gradient(180deg,#D8C49A,#C3A878);color:#101c3d;border-color:#A98F63;font-weight:800}
+.chipbtn.on{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border-color:#A98F63;font-weight:800}
 .chipbtn.all{border-style:dashed}
 .chipbtn.all.on{border-style:solid}
 .hint{font-size:12px;color:var(--mut);margin:4px 0 0}
@@ -121,14 +121,14 @@ table.data thead th:nth-child(1),table.data thead th:nth-child(2){background:var
 .rankrow .bv{font-size:13px;color:var(--mut)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .tabbtn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:700;font-size:14px}
-.tabbtn.on{background:linear-gradient(180deg,#D8C49A,#C3A878);color:#101c3d;border-color:#A98F63}
-.dialog{position:fixed;inset:0;background:rgba(4,8,20,.62);display:none;align-items:center;justify-content:center;z-index:50}
+.tabbtn.on{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border-color:#A98F63}
+.dialog{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;z-index:50}
 .dialog.open{display:flex}
 .dialog .box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:520px;width:92%;padding:22px;box-shadow:var(--shadow)}
 .dialog h3{margin:0 0 10px;font-family:Georgia,serif}
 .dialog p{font-size:14px;line-height:1.8}
 @media print{.hactions,.tabs{display:none!important}}
-</style></head><body><header class="top"><div class="in"><div class="brand">TRACKING<small>Consultant logs only · New Plan <span class="ar">مشروعات</span> · New Administrative Capital · Midnight Navy · Consultant Logs</small></div><nav><a href="index.html" class="">Home</a><a href="serrano.html" class="">SERRANO</a><a href="eleven.html" class="">ELEVEN</a><a href="atika.html" class="">ATIKA</a><a href="talah.html" class="">TALAH</a><a href="lamborghini.html" class="">LAMBORGHINI</a><a href="data.html" class="on">Data · <span class="ar">البيانات</span></a><a href="sections.html" class="">Sections · <span class="ar">الأقسام</span></a><a href="worklists.html" class="">Work Lists · <span class="ar">قوائم العمل</span></a></nav><div class="hactions"><button class="hbtn" id="themeBtn" onclick="toggleTheme()">فاتح / Light</button><button class="hbtn" id="installBtn" onclick="installApp()">تثبيت التطبيق</button></div></div></header>
+</style></head><body><header class="top"><div class="in"><div class="brand">TRACKING<small>Consultant logs only · New Plan <span class="ar">مشروعات</span> · New Administrative Capital · Charcoal · فحمي · Consultant Logs</small></div><nav><a href="index.html" class="">Home</a><a href="serrano.html" class="">SERRANO</a><a href="eleven.html" class="">ELEVEN</a><a href="atika.html" class="">ATIKA</a><a href="talah.html" class="">TALAH</a><a href="lamborghini.html" class="">LAMBORGHINI</a><a href="data.html" class="on">Data · <span class="ar">البيانات</span></a><a href="sections.html" class="">Sections · <span class="ar">الأقسام</span></a><a href="worklists.html" class="">Work Lists · <span class="ar">قوائم العمل</span></a></nav><div class="hactions"><button class="hbtn" id="themeBtn" onclick="toggleTheme()">فاتح / Light</button><button class="hbtn" id="installBtn" onclick="installApp()">تثبيت التطبيق</button></div></div></header>
 <div class="wrap">
 <p class="topline">This page shows every consultant log row with professional filters, so any item is easy to reach. <span class="ar">كل بيانات لوجات الاستشاري بفلترة احترافية للوصول لأي بند بسهولة</span></p>
 <h1>Data · <span class="ar">البيانات</span></h1>
