@@ -99,6 +99,20 @@ header.top .in{max-width:none;margin:0 auto;padding:14px 14px}
 .chipbtn.on{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border-color:#A98F63;font-weight:800}
 .chipbtn.all{border-style:dashed}
 .chipbtn.all.on{border-style:solid}
+/* Project chips (Eslam 2026-12-15): selected = emerald, unselected = champagne gold outline, All = neutral dark */
+.pchipbtn{border:1.5px solid #A98F63;background:var(--card2);color:#DCC08A;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:700}
+.pchipbtn:hover{border-color:#C9A86A;color:#F2EAD2}
+.pchipbtn.on{background:linear-gradient(180deg,#23A873,#177A52);color:#FFFFFF;border-color:#2FBF8F;font-weight:800;box-shadow:0 0 0 2px rgba(47,191,143,.35),0 0 14px rgba(47,191,143,.35);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.pchipbtn.all{border:1.5px dashed var(--line);background:var(--card2);color:var(--ink)}
+.pchipbtn.all.on{background:linear-gradient(180deg,#23A873,#177A52);color:#FFFFFF;border:1.5px solid #2FBF8F;box-shadow:0 0 0 2px rgba(47,191,143,.35),0 0 14px rgba(47,191,143,.35);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.pchipbtn.multi{border:1.5px solid var(--line);background:transparent;color:var(--mut)}
+.pchipbtn.multi.on{border-color:#2FBF8F;color:#2FBF8F;background:rgba(47,191,143,.12);box-shadow:0 0 0 2px rgba(47,191,143,.25)}
+html[data-theme="light"] .pchipbtn{color:#8A6D35;background:#FFFFFF}
+html[data-theme="light"] .pchipbtn:hover{color:#6D5310}
+html[data-theme="light"] .pchipbtn.on,html[data-theme="light"] .pchipbtn.all.on{background:linear-gradient(180deg,#23A873,#177A52);color:#FFFFFF}
+html[data-theme="light"] .pchipbtn.all{color:var(--ink);background:var(--card2)}
+html[data-theme="light"] .pchipbtn.multi{color:var(--mut);background:transparent}
+html[data-theme="light"] .pchipbtn.multi.on{color:#177A52}
 .hint{font-size:12px;color:var(--mut);margin:4px 0 0}
 .tscroll{max-height:74vh;overflow:auto}
 table.data{width:100%;border-collapse:separate;border-spacing:0}
@@ -128,6 +142,20 @@ table.data thead th:nth-child(1),table.data thead th:nth-child(2){background:var
 .dialog h3{margin:0 0 10px;font-family:Georgia,serif}
 .dialog p{font-size:14px;line-height:1.8}
 @media print{.hactions,.tabs{display:none!important}}
+</style><style>
+.fgrid .datewrap{display:flex;gap:6px;align-items:stretch}
+.fgrid .datewrap input[type=date]{flex:1;min-width:0;cursor:pointer}
+.fgrid .datewrap input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
+html[data-theme="dark"] .fgrid input[type=date]{color-scheme:dark}
+html[data-theme="light"] .fgrid input[type=date]{color-scheme:light}
+.datebtn{flex:0 0 42px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border:1px solid #A98F63;border-radius:8px;cursor:pointer;padding:0}
+.datebtn:hover{filter:brightness(1.06)}
+.datebtn:focus-visible,.fgrid .datewrap input[type=date]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html[data-theme="light"] .datebtn{color:#14264f}
+.datehint{font-size:11.5px;color:var(--mut);margin:4px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.datepicked{font-weight:800;color:var(--acc);white-space:nowrap}
+.datepicked:empty{display:none}
+@media print{.datebtn,.datehint{display:none!important}}
 </style></head><body><header class="top"><div class="in"><div class="brand">TRACKING<small>Consultant logs only · New Plan <span class="ar">مشروعات</span> · New Administrative Capital · Charcoal · فحمي · Consultant Logs</small></div><nav><a href="index.html" class="">Home</a><a href="serrano.html" class="">SERRANO</a><a href="eleven.html" class="">ELEVEN</a><a href="atika.html" class="">ATIKA</a><a href="talah.html" class="">TALAH</a><a href="lamborghini.html" class="">LAMBORGHINI</a><a href="data.html" class="on">Data · <span class="ar">البيانات</span></a><a href="sections.html" class="">Sections · <span class="ar">الأقسام</span></a><a href="worklists.html" class="">Work Lists · <span class="ar">قوائم العمل</span></a></nav><div class="hactions"><button class="hbtn" id="themeBtn" onclick="toggleTheme()">فاتح / Light</button><button class="hbtn" id="installBtn" onclick="installApp()">تثبيت التطبيق</button></div></div></header>
 <div class="wrap">
 <p class="topline">This page shows every consultant log row with professional filters, so any item is easy to reach. <span class="ar">كل بيانات لوجات الاستشاري بفلترة احترافية للوصول لأي بند بسهولة</span></p>
@@ -144,7 +172,7 @@ table.data thead th:nth-child(1),table.data thead th:nth-child(2){background:var
 </div>
 <div><label style="font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px">Projects · المشروعات</label>
 <div class="chips" id="pchips"></div>
-<p class="hint">ضغطة واحدة على مشروع تعزله وحده، وضغطة إضافية تضيف مشروعًا آخر، و«الكل» يعيد الجميع. One click isolates a project; more clicks add projects; All restores every project.</p></div>
+<p class="hint">ضغطة على مشروع تختاره وحده بالأخضر الزمردي، وزر «اختيار أكثر من مشروع» يسمح باختيار أكثر من مشروع، و«الكل» يعيد الجميع. One click selects a single project (emerald); use “Select more than one project” to pick several; All restores every project.</p></div>
 <div style="margin-top:10px"><label style="font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px">Log type · اللوج</label>
 <div class="chips" id="lchips"></div>
 <p class="hint">نفس الأسلوب: ضغطة تعزل لوجًا واحدًا، وضغطات إضافية تضيف لوجات أخرى.</p></div>
@@ -154,10 +182,10 @@ table.data thead th:nth-child(1),table.data thead th:nth-child(2){background:var
 <div><label>Status · الحالة</label><select id="f-status"><option value="">All statuses</option></select></div>
 <div><label>Code · الكود</label><select id="f-code"><option value="">All codes</option></select></div>
 <div><label>REV · المراجعة</label><select id="f-rev"><option value="">All revisions</option></select></div>
-<div><label>Received from · الاستلام من</label><input type="date" id="f-rf"></div>
-<div><label>Received to · الاستلام إلى</label><input type="date" id="f-rt"></div>
-<div><label>Reply from · الرد من</label><input type="date" id="f-pf"></div>
-<div><label>Reply to · الرد إلى</label><input type="date" id="f-pt"></div>
+<div class="datefield"><label for="f-rf">Received from · الاستلام من</label><div class="datewrap"><input type="date" id="f-rf" aria-label="Received from · الاستلام من"><button type="button" class="datebtn" data-datebtn="f-rf" aria-label="اختيار تاريخ الاستلام من" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint"><span class="ar">اضغط لاختيار التاريخ</span><span class="datepicked" id="picked-f-rf" aria-live="polite"></span></p></div>
+<div class="datefield"><label for="f-rt">Received to · الاستلام إلى</label><div class="datewrap"><input type="date" id="f-rt" aria-label="Received to · الاستلام إلى"><button type="button" class="datebtn" data-datebtn="f-rt" aria-label="اختيار تاريخ الاستلام إلى" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint"><span class="ar">اضغط لاختيار التاريخ</span><span class="datepicked" id="picked-f-rt" aria-live="polite"></span></p></div>
+<div class="datefield"><label for="f-pf">Reply from · الرد من</label><div class="datewrap"><input type="date" id="f-pf" aria-label="Reply from · الرد من"><button type="button" class="datebtn" data-datebtn="f-pf" aria-label="اختيار تاريخ الرد من" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint"><span class="ar">اضغط لاختيار التاريخ</span><span class="datepicked" id="picked-f-pf" aria-live="polite"></span></p></div>
+<div class="datefield"><label for="f-pt">Reply to · الرد إلى</label><div class="datewrap"><input type="date" id="f-pt" aria-label="Reply to · الرد إلى"><button type="button" class="datebtn" data-datebtn="f-pt" aria-label="اختيار تاريخ الرد إلى" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint"><span class="ar">اضغط لاختيار التاريخ</span><span class="datepicked" id="picked-f-pt" aria-live="polite"></span></p></div>
 <div><label>Waiting ≥ days · الانتظار لا يقل عن</label><input type="number" id="f-wmin" min="0" placeholder="0"></div>
 <div><label>Search REF / description / activity · بحث</label><input type="search" id="f-q" placeholder="REF or words…"></div>
 </div>
@@ -224,7 +252,7 @@ function buildCSV(rows){
 /*FILTER-LOGIC-END*/
 var META=null, LOADED={}, ALLROWS=[], FILTERED=[], SORTKEY='recv', SORTDIR='desc', PAGE=1, PSIZE=50;
 var ALL_PROJECTS=['SERRANO','ELEVEN','ATIKA','TALAH','LAMBORGHINI'];
-var SEL_P=new Set(ALL_PROJECTS), SEL_L=null; /* null = all logs */
+var SEL_P=new Set(ALL_PROJECTS), SEL_L=null, MULTI=false, LAST_P=null; /* null = all logs; MULTI = multi-project mode */
 var COLS=[['project','Project'],['log','Log'],['disc','Discipline'],['bldg','Building'],['ref','REF (full)'],['rev','REV'],['desc','Description'],['act','Activity'],['recv','Received'],['reply','Reply'],['code','Code'],['days','Reply / Waiting days'],['src','Source']];
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function chip(r){
@@ -244,19 +272,47 @@ function chip(r){
   return h;
 }
 function qs(){ return new URLSearchParams(location.search); }
+var DATE_IDS=['f-rf','f-rt','f-pf','f-pt'];
+function fmtPicked(v){ if(!v) return ''; var p=String(v).split('-'); if(p.length!==3) return v; var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(p[1])-1]||p[1]; return Number(p[2])+'-'+m+'-'+p[0]; }
+function updatePicked(){ DATE_IDS.forEach(function(id){ var el=document.getElementById(id), lab=document.getElementById('picked-'+id); if(!el||!lab) return; lab.textContent=el.value?('✓ '+fmtPicked(el.value)):''; }); }
+function openDatePicker(el){ if(!el) return; try{ if(typeof el.showPicker==='function'){ el.showPicker(); return; } }catch(e){} try{ el.focus(); }catch(e){} }
+function setupDateFields(){
+  DATE_IDS.forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.addEventListener('click',function(){ openDatePicker(el); });
+    el.addEventListener('change',updatePicked);
+    el.addEventListener('input',updatePicked);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-datebtn]'),function(b){
+    b.addEventListener('click',function(){ openDatePicker(document.getElementById(b.getAttribute('data-datebtn'))); });
+  });
+  updatePicked();
+}
 function allLogs(){ var s={}; ALL_PROJECTS.forEach(function(p){ if(META&&META.projects[p]) Object.keys(META.projects[p].logs).forEach(function(l){s[l]=1;}); }); return Object.keys(s).sort(); }
 function availLogs(){ var s={}; SEL_P.forEach(function(p){ if(META&&META.projects[p]) Object.keys(META.projects[p].logs).forEach(function(l){s[l]=1;}); }); return Object.keys(s).sort(); }
 function renderProjectChips(){
   var allOn = SEL_P.size===ALL_PROJECTS.length;
-  var h='<button class="chipbtn all'+(allOn?' on':'')+'" onclick="pickAllProjects()">الكل · All</button>';
-  h+=ALL_PROJECTS.map(function(p){ return '<button class="chipbtn'+(SEL_P.has(p)&&!allOn?' on':'')+(allOn?' on':'')+'" onclick="pickProject(\''+p+'\')">'+p+'</button>'; }).join('');
+  var h='<button class="pchipbtn all'+(allOn?' on':'')+'" aria-pressed="'+allOn+'" onclick="pickAllProjects()">الكل · All</button>';
+  h+=ALL_PROJECTS.map(function(p){ var on=SEL_P.has(p); return '<button class="pchipbtn'+(on?' on':'')+'" data-proj="'+p+'" aria-pressed="'+on+'" onclick="pickProject(\''+p+'\')">'+(on?'✓ ':'')+p+'</button>'; }).join('');
+  h+='<button class="pchipbtn multi'+(MULTI?' on':'')+'" aria-pressed="'+MULTI+'" onclick="toggleMulti()">'+(MULTI?'✓ ':'+ ')+'اختيار أكثر من مشروع</button>';
   document.getElementById('pchips').innerHTML=h;
 }
-function pickAllProjects(){ SEL_P=new Set(ALL_PROJECTS); afterProjectChange(); }
+function pickAllProjects(){ SEL_P=new Set(ALL_PROJECTS); MULTI=false; LAST_P=null; afterProjectChange(); }
 function pickProject(p){
-  if(SEL_P.size===ALL_PROJECTS.length){ SEL_P=new Set([p]); }
-  else if(SEL_P.has(p)){ SEL_P.delete(p); if(!SEL_P.size) SEL_P=new Set(ALL_PROJECTS); }
-  else SEL_P.add(p);
+  if(MULTI){
+    if(SEL_P.has(p)){ SEL_P.delete(p); if(!SEL_P.size){ SEL_P=new Set(ALL_PROJECTS); LAST_P=null; } else if(LAST_P===p){ LAST_P=Array.from(SEL_P).pop(); } }
+    else { SEL_P.add(p); LAST_P=p; }
+  } else { SEL_P=new Set([p]); LAST_P=p; }
+  afterProjectChange();
+}
+function toggleMulti(){
+  MULTI=!MULTI;
+  if(!MULTI){
+    if(LAST_P && SEL_P.has(LAST_P)) SEL_P=new Set([LAST_P]);
+    else if(SEL_P.size && SEL_P.size<ALL_PROJECTS.length) SEL_P=new Set([Array.from(SEL_P)[0]]);
+    else SEL_P=new Set(ALL_PROJECTS);
+    LAST_P = SEL_P.size===1 ? Array.from(SEL_P)[0] : null;
+  }
   afterProjectChange();
 }
 function afterProjectChange(){
@@ -289,6 +345,7 @@ function currentF(){
 function syncURL(){
   var F=currentF(), p=new URLSearchParams();
   if(SEL_P.size<ALL_PROJECTS.length) p.set('p',Array.from(SEL_P).join(','));
+  if(MULTI) p.set('multi','1');
   if(F.logs.length) p.set('log',F.logs.join(','));
   if(F.disc) p.set('disc',F.disc); if(F.bldg) p.set('bldg',F.bldg);
   if(F.status) p.set('st',F.status); if(F.code) p.set('code',F.code);
@@ -358,7 +415,8 @@ function preset(k){
 function resetFilters(){
   ['f-disc','f-bldg','f-status','f-code','f-rev'].forEach(function(id){document.getElementById(id).value='';});
   ['f-rf','f-rt','f-pf','f-pt','f-wmin','f-q'].forEach(function(id){document.getElementById(id).value='';});
-  SEL_P=new Set(ALL_PROJECTS); SEL_L=null;
+  updatePicked();
+  SEL_P=new Set(ALL_PROJECTS); SEL_L=null; MULTI=false; LAST_P=null;
   SORTKEY='recv'; SORTDIR='desc'; PAGE=1;
   renderProjectChips(); renderLogChips(); refreshFilterOptions();
   ensureLoaded().then(function(){apply();});
@@ -407,7 +465,10 @@ function ensureLoaded(){
 function initFromURL(){
   var q=qs();
   var projs=(q.get('p')||'').split(',').filter(function(x){return ALL_PROJECTS.indexOf(x)>=0;});
-  if(projs.length) SEL_P=new Set(projs);
+  if(projs.length){ SEL_P=new Set(projs);
+    if(projs.length>1 && projs.length<ALL_PROJECTS.length){ MULTI=true; LAST_P=projs[projs.length-1]; }
+    else if(projs.length===1){ LAST_P=projs[0]; } }
+  if(q.get('multi')==='1') MULTI=true;
   var logs=(q.get('log')||'').split(',').filter(Boolean);
   if(logs.length) SEL_L=new Set(logs);
   renderProjectChips(); renderLogChips(); refreshFilterOptions();
@@ -417,9 +478,11 @@ function initFromURL(){
   if(q.get('code')) document.getElementById('f-code').value=q.get('code');
   if(q.get('rev')) document.getElementById('f-rev').value=q.get('rev');
   ['rf','rt','pf','pt','wmin','q'].forEach(function(k){ if(q.get(k)) document.getElementById('f-'+k).value=q.get(k); });
+  updatePicked();
   if(q.get('sort')) SORTKEY=q.get('sort'); if(q.get('dir')) SORTDIR=q.get('dir');
   if(q.get('page')) PAGE=Number(q.get('page'))||1; if(q.get('ps')) PSIZE=Number(q.get('ps'))||50;
 }
+setupDateFields();
 fetch('data/meta.json').then(function(r){return r.json();}).then(function(m){
   META=m;
   var st=document.getElementById('f-status');
