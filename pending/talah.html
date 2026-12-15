@@ -20,6 +20,8 @@ body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color
 .wrap{max-width:1960px;margin:0 auto;padding:20px 10px 30px}
 .band{background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--head-ink);border-bottom:3px solid var(--accent);padding:26px 24px;border-radius:14px;box-shadow:var(--shadow)}
 .band h1{font-family:'Playfair Display',serif;font-size:40px;letter-spacing:3px;line-height:1}
+.bandrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.bandbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:2px}
 .band .sub{font-size:16px;font-weight:700;margin-top:8px}
 .band p{color:var(--head-sub);font-size:13px;margin-top:4px}
 .stamp{display:inline-block;margin-top:10px;border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:3px 12px;font-size:12px}
@@ -96,7 +98,7 @@ input.att{display:none}
 .qrbox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .qrbox svg{width:132px;height:132px;background:#fff;padding:8px;border-radius:10px}
 .foot{color:var(--mut);font-size:12px;margin:16px 0;line-height:1.8}
-.back{color:var(--teal);text-decoration:none;font-weight:700}
+.back{display:inline-block;color:var(--teal);text-decoration:none;font-weight:800;font-size:15px;padding:8px 18px;border:1.5px solid var(--accent);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
 a{color:var(--brand2)}
 html[data-style=C] a,html[data-style=F] a{color:#FFFFFF}
 html[data-style=C] .back,html[data-style=F] .back{color:#FFFFFF}
@@ -104,11 +106,11 @@ html[data-style=C] .back,html[data-style=F] .back{color:#FFFFFF}
 @media print{.toolbar,.btn,.btn-send,.btn-mail,.back,.tabs,.replybox{display:none}body{background:#fff}}
 </style></head><body><div class="wrap">
 
-<a class="back" href="index.html">← All projects</a>
-<div class="band" style="margin-top:10px"><h1>PENDING</h1>
+<a class="back" href="index.html">← All projects — كل المشروعات</a>
+<div class="band" style="margin-top:10px"><div class="bandrow"><div><h1>PENDING</h1>
 <div class="sub">TALAH — Consultant × Contractor Reconciliation</div>
-<p>Replies in 2026 · Same revision at both sides in the main lists · Full reference as in the log</p><span class="stamp">Last updated: 15-Dec-2026 · Source: Google Drive — PENDING</span></div>
-<div style="margin-top:14px"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a><a class="drivebtn" href="https://drive.google.com/drive/folders/1syC8GHxJQTv5jLraKsgjCrKjL5uyLNkE" target="_blank" rel="noopener">فتح ملفات لوجات الاستشاري على Drive لتحديثها</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1vAiyihMqrSgBy7HMHG4P1kUT9msPGGHh" target="_blank" rel="noopener">فتح ملفات لوجات المقاول على Drive</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
+<p>Replies in 2026 · Same revision at both sides in the main lists · Full reference as in the log</p><span class="stamp">Last updated: 15-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandbtns"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a></div></div></div>
+<div style="margin-top:14px"><a class="drivebtn" href="https://drive.google.com/drive/folders/1syC8GHxJQTv5jLraKsgjCrKjL5uyLNkE" target="_blank" rel="noopener">فتح ملفات لوجات الاستشاري على Drive لتحديثها</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1vAiyihMqrSgBy7HMHG4P1kUT9msPGGHh" target="_blank" rel="noopener">فتح ملفات لوجات المقاول على Drive</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
 <div class="panel sharepanel">
 <h2>تحميل وشير ملفات بين الفريق — Team File Sharing</h2>
 <p class="rtl" style="color:var(--mut);font-size:13.5px;margin:0 0 10px">كل واحد يدخل على مجلده مباشرة ويرفع ملفاته، ومجلدات المشروعات لملفات كل مشروع. <a href="https://drive.google.com/drive/folders/1RUstIeLUtsEXv6Rj360j7ZyhEs_kjRE0" target="_blank" rel="noopener">فتح مجلد المشاركة الرئيسي</a></p>
