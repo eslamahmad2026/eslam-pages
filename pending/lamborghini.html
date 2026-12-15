@@ -13,6 +13,8 @@
 --brand:#14161A;--brand2:#1E2129;--accent:#A98F63;--accent-ink:#14161A;--teal:#3FBFB6;
 --red:#FF8A7A;--redbg:#3A201C;--amb:#E8C96A;--ambbg:#38301C;--grn:#7BD88F;--grnbg:#1E3324;
 --head-ink:#ECE7DA;--head-sub:#B9B2A0;--shadow:0 8px 28px rgba(0,0,0,.45);}
+html[data-theme=light]{--bg:#F4F1EA;--surface:#FFFFFF;--surface2:#EFEAE0;--ink:#23201A;--mut:#6B6557;--line:#DDD6C6;--red:#B42318;--redbg:#FDECEA;--amb:#8A6D00;--ambbg:#FBF0D3;--grn:#137333;--grnbg:#E6F4EA;--shadow:0 6px 24px rgba(60,50,20,.10)}
+html[data-theme=light] .card b{color:var(--accent)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);text-align:left}
 .wrap{max-width:1960px;margin:0 auto;padding:20px 10px 30px}
@@ -106,7 +108,7 @@ html[data-style=C] .back,html[data-style=F] .back{color:#FFFFFF}
 <div class="band" style="margin-top:10px"><h1>PENDING</h1>
 <div class="sub">LAMBORGHINI — Consultant × Contractor Reconciliation</div>
 <p>Replies in 2026 · Same revision at both sides in the main lists · Full reference as in the log</p><span class="stamp">Last updated: 15-Dec-2026 · Source: Google Drive — PENDING</span></div>
-<div style="margin-top:14px"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit">تثبيت التطبيق</button><a class="drivebtn alt" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a><a class="drivebtn" href="https://drive.google.com/drive/folders/14iHIPEO_pto0J8lfAeYOROx0c2T5Fx3z" target="_blank" rel="noopener">فتح ملفات لوجات الاستشاري على Drive لتحديثها</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1CvfZSnhXdAJnzruq1Fo4zsnOwLpEx5sa" target="_blank" rel="noopener">فتح ملفات لوجات المقاول على Drive</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
+<div style="margin-top:14px"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a><a class="drivebtn" href="https://drive.google.com/drive/folders/14iHIPEO_pto0J8lfAeYOROx0c2T5Fx3z" target="_blank" rel="noopener">فتح ملفات لوجات الاستشاري على Drive لتحديثها</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1CvfZSnhXdAJnzruq1Fo4zsnOwLpEx5sa" target="_blank" rel="noopener">فتح ملفات لوجات المقاول على Drive</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
 <div class="panel sharepanel">
 <h2>تحميل وشير ملفات بين الفريق — Team File Sharing</h2>
 <p class="rtl" style="color:var(--mut);font-size:13.5px;margin:0 0 10px">كل واحد يدخل على مجلده مباشرة ويرفع ملفاته، ومجلدات المشروعات لملفات كل مشروع. <a href="https://drive.google.com/drive/folders/1RUstIeLUtsEXv6Rj360j7ZyhEs_kjRE0" target="_blank" rel="noopener">فتح مجلد المشاركة الرئيسي</a></p>
@@ -307,6 +309,13 @@ renderAll();
   var deferred=null;
   var btn=document.getElementById('installBtn');
   function installed(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
+  window.toggleTheme=function(){
+    var h=document.documentElement;
+    var light=h.getAttribute('data-theme')==='light';
+    if(light){ h.removeAttribute('data-theme'); localStorage.setItem('pending-theme','dark'); document.getElementById('themeBtn').textContent='فاتح'; }
+    else{ h.setAttribute('data-theme','light'); localStorage.setItem('pending-theme','light'); document.getElementById('themeBtn').textContent='غامق'; }
+  };
+  if(localStorage.getItem('pending-theme')==='light'){ document.documentElement.setAttribute('data-theme','light'); document.getElementById('themeBtn').textContent='غامق'; }
   if(installed()){ btn.style.display='none'; return; }
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; });
   window.addEventListener('appinstalled', function(){ btn.style.display='none'; deferred=null; });
