@@ -152,7 +152,7 @@ html[data-theme=light] .back{color:var(--ink)}
 <div class="toolbar">
 <input id="q" type="search" placeholder="ابحث برقم المرجع أو الوصف أو الكود...">
 <select id="logF"><option value="">كل اللوجات</option><option value="IR">IR</option><option value="MIR">MIR</option></select>
-<select id="stateF"><option value="">كل الحالات</option><option value="open">بكود انتظار — نفس المراجعة</option><option value="missing">غير مسجل أصلًا</option><option value="done">أكّد المقاول تقفيله</option><option value="esc">مصعّدة فقط</option></select>
+<select id="stateF"><option value="">كل الحالات</option><option value="open">بكود انتظار — نفس المراجعة</option><option value="missing">غير مسجل</option><option value="done">أكّد المقاول تقفيله</option><option value="esc">مصعّدة فقط</option></select>
 </div>
 <p id="count" style="color:var(--mut);font-size:13px;margin-bottom:8px"></p>
 <div class="tabpane on" id="pane0"><div style="overflow-x:auto"><table>
@@ -172,10 +172,10 @@ html[data-theme=light] .back{color:var(--ink)}
 <div class="panel"><h2>By log — حسب اللوج</h2><div class="bar-row"><span>MIR</span><div class="bar"><div style="width:100%"></div></div><b>3</b></div><div class="bar-row"><span>IR</span><div class="bar"><div style="width:33%"></div></div><b>1</b></div></div>
 <div class="panel"><h2>Monthly trend — اتجاه الردود الساقطة شهريًا</h2><div class="bar-row"><span>2026-12</span><div class="bar"><div style="width:100%"></div></div><b>4</b></div></div>
 </div>
-<div class="panel rtl"><h2>نص رسالة المتابعة</h2><div id="msgText"><p>السادة / فريق المقاول — مشروع ELEVEN</p><p>تحية طيبة وبعد،</p><p>بناءً على مقارنة سجلات الاستشاري والمقاول، نرفق قائمة التقديمات التي تم الرد عليها من الاستشاري خلال عام 2026 ولم يظهر لها رد مسجل في سجل المقاول بنفس المراجعة، وعددها 4 تقديمًا: منها 4 مسجلة عندكم بكود انتظار (W)، و0 غير مسجلة في سجلكم أصلًا.</p><p>التوزيع حسب اللوج: MIR بعدد 3، IR بعدد 1.</p><p>أقدم رد منتظر التسجيل بتاريخ 10-Dec-2026 للمرجع Eleven-NP-KA-ARK-MECH-IR-0419، منذ 6 يومًا حتى تاريخ آخر تحديث.</p><p>نرجو تحديث سجلكم بنتائج الردود الموضحة في القائمة، وتأكيد التقفيل من صفحة المشروع على موقع PENDING مع إرفاق ملف الرد لكل بند، مع إفادتنا بأي اختلاف خلال 3 أيام عمل من تاريخه.</p><p>القائمة الكاملة متاحة في هذه الصفحة وقابلة للبحث والتصفية والطباعة، وتشمل المرجع كاملًا والمراجعة والوصف وتواريخ الاستلام والرد وكود كل جهة.</p><p>وتفضلوا بقبول فائق الاحترام،</p><p>الاستشاري المشرف</p></div>
+<div class="panel rtl"><h2>نص رسالة المتابعة</h2><div id="msgText"><p>السادة / فريق المقاول — مشروع ELEVEN</p><p>تحية طيبة وبعد،</p><p>بناءً على مقارنة سجلات الاستشاري والمقاول، نرفق قائمة التقديمات التي تم الرد عليها من الاستشاري خلال عام 2026 ولم يظهر لها رد مسجل في سجل المقاول بنفس المراجعة، وعددها 4 تقديمًا: منها 4 مسجلة عندكم بكود انتظار (W)، و0 غير مسجلة في سجلكم .</p><p>التوزيع حسب اللوج: MIR بعدد 3، IR بعدد 1.</p><p>أقدم رد منتظر التسجيل بتاريخ 10-Dec-2026 للمرجع Eleven-NP-KA-ARK-MECH-IR-0419، منذ 6 يومًا حتى تاريخ آخر تحديث.</p><p>نرجو تحديث سجلكم بنتائج الردود الموضحة في القائمة، وتأكيد التقفيل من صفحة المشروع على موقع PENDING مع إرفاق ملف الرد لكل بند، مع إفادتنا بأي اختلاف خلال 3 أيام عمل من تاريخه.</p><p>القائمة الكاملة متاحة في هذه الصفحة وقابلة للبحث والتصفية والطباعة، وتشمل المرجع كاملًا والمراجعة والوصف وتواريخ الاستلام والرد وكود كل جهة.</p><p>وتفضلوا بقبول فائق الاحترام،</p><p>الاستشاري المشرف</p></div>
 <button class="btn" onclick="copyMsg()">نسخ نص الرسالة</button></div>
 <div class="panel replybox" style="border:2px solid var(--teal)"><h2>رد المقاول — تأكيد التقفيل</h2>
-<p class="rtl">لكل بند في قائمة «اترد عند الاستشاري» اختر الحالة عندكم: <b>تم التقفيل عندنا</b> بعد تسجيل رد الاستشاري في سجلكم، أو <b>مسجل عندنا أصلًا</b>، أو <b>غير موجود عندنا</b>، أو <b>قيد المراجعة</b>. وارفق ملف الرد نفسه مع البند من عمود «إرفاق الرد» (PDF أو صورة أو Excel، حتى 10 ميجا) ليُحفظ في Google Drive عند الاستشاري مرتبطًا برقم البند. البنود التي تختار لها «مسجل أصلًا» أو «غير موجود» تدخل قائمة تحقق الاستشاري قبل اعتمادها.</p>
+<p class="rtl">لكل بند في قائمة «اترد عند الاستشاري» اختر الحالة عندكم: <b>تم التقفيل عندنا</b> بعد تسجيل رد الاستشاري في سجلكم، أو <b>مسجل عندنا</b>، أو <b>غير موجود عندنا</b>، أو <b>قيد المراجعة</b>. وارفق ملف الرد نفسه مع البند من عمود «إرفاق الرد» (PDF أو صورة أو Excel، حتى 10 ميجا) ليُحفظ في Google Drive عند الاستشاري مرتبطًا برقم البند. البنود التي تختار لها «مسجل » أو «غير موجود» تدخل قائمة تحقق الاستشاري قبل اعتمادها.</p>
 <div class="fgrid">
 <input id="fCompany" placeholder="اسم شركة المقاول *">
 <input id="fName" placeholder="اسم المرسل *">
@@ -197,17 +197,17 @@ const TOKEN="pending-ark-2026-7f3k9";
 const ESC_DAYS=30;
 const SNAPSHOT={"ok": true, "replies": [{"ts": "2026-12-14T14:05:06.215Z", "project": "Eleven", "ref": "TEST-UPLOAD-CHECK", "rev": "", "company": "اختبار نظام — تجاهل", "status": "تم التقفيل عندنا", "link": "https://drive.google.com/file/d/1e7BU3YW98adPF94cZFkvjfufzITB7zr5/view?usp=drivesdk"}, {"ts": "2026-12-14T14:05:19.250Z", "project": "Eleven", "ref": "TEST-UPLOAD-CHECK", "rev": "", "company": "اختبار نظام — تجاهل", "status": "تم التقفيل عندنا", "link": "https://drive.google.com/file/d/1d6CbZEvNEHWm2FoSvdRGxoIE64WR1vRH/view?usp=drivesdk"}, {"ts": "2026-12-14T14:12:59.807Z", "project": "Eleven", "ref": "ELEVEN-NP-KA-ARK-ARCH-IR-0474", "rev": "", "company": "اختبار نظام — تجاهل هذا الرد", "status": "تم التقفيل عندنا", "link": "https://drive.google.com/file/d/1dp9yeYRpcKQIphgWGOgX_Ac3TYoNsTFn/view?usp=drivesdk"}]};
 const DECISIONS={};
-const STATUS_LABELS={closed:'تم التقفيل عندنا',recorded:'مسجل عندنا أصلًا',notfound:'غير موجود عندنا',review:'قيد المراجعة'};
-const STATUS_FROM_SHEET={'تم التقفيل عندنا':'closed','مسجل عندنا أصلًا':'recorded','غير موجود عندنا':'notfound','قيد المراجعة':'review'};
+const STATUS_LABELS={closed:'تم التقفيل عندنا',recorded:'مسجل عندنا',notfound:'غير موجود عندنا',review:'قيد المراجعة'};
+const STATUS_FROM_SHEET={'تم التقفيل عندنا':'closed','مسجل عندنا':'recorded','غير موجود عندنا':'notfound','قيد المراجعة':'review'};
 let liveStatus={};
 let curTab=0;
 function keyOf(r){return r.log+'|'+r.disc+'|'+r.ref;}
 function applyReplies(list){
  liveStatus={};
  (list||[]).forEach(x=>{if(x.ref==='TEST-UPLOAD-CHECK'||(x.company||'').includes('اختبار نظام'))return;
-  if(x.project&&x.project.toLowerCase()!==PROJECT.toLowerCase())return;
-  const st=STATUS_FROM_SHEET[x.status]||x.status; if(!st)return;
-  liveStatus[x.ref]={status:st,company:x.company||'',link:x.link||'',ts:x.ts||''};});
+ if(x.project&&x.project.toLowerCase()!==PROJECT.toLowerCase())return;
+ const st=STATUS_FROM_SHEET[x.status]||x.status; if(!st)return;
+ liveStatus[x.ref]={status:st,company:x.company||'',link:x.link||'',ts:x.ts||''};});
  renderAll();
 }
 const LSKEY='pending-v2-'+PROJECT;
@@ -224,10 +224,10 @@ function setStatus(k,v,sel){if(v)replies[k]=v; else delete replies[k]; localStor
 function badgeState(r){const lv=liveStatus[r.ref];
  if(lv&&lv.status==='closed')return '<span class="badge b-done">أكّد المقاول تقفيله</span>';
  if(lv&&(lv.status==='recorded'||lv.status==='notfound')){const d=DECISIONS[r.ref];
-  if(d&&d.decision==='confirmed')return '<span class="badge b-done">تحقق الاستشاري: مؤكد</span>';
-  if(d&&d.decision==='rejected')return '<span class="badge b-missing">تحقق الاستشاري: مرفوض</span>';
-  return '<span class="badge b-ver">قيد تحقق الاستشاري</span>';}
- return r.state==='open'?'<span class="badge b-open">بكود انتظار — نفس المراجعة</span>':'<span class="badge b-missing">غير مسجل أصلًا</span>';}
+ if(d&&d.decision==='confirmed')return '<span class="badge b-done">تحقق الاستشاري: مؤكد</span>';
+ if(d&&d.decision==='rejected')return '<span class="badge b-missing">تحقق الاستشاري: مرفوض</span>';
+ return '<span class="badge b-ver">قيد تحقق الاستشاري</span>';}
+ return r.state==='open'?'<span class="badge b-open">بكود انتظار — نفس المراجعة</span>':'<span class="badge b-missing">غير مسجل</span>';}
 function isEsc(r){const lv=liveStatus[r.ref]; return (!lv||lv.status!=='closed')&&typeof r.days==='number'&&r.days>ESC_DAYS;}
 function progress(){
  const done=DATA.d1.filter(r=>{const lv=liveStatus[r.ref]; return lv&&lv.status==='closed';}).length;
@@ -241,18 +241,18 @@ function showTab(i,el){curTab=i; document.querySelectorAll('.tab').forEach(t=>t.
 function filt(rows){const term=document.getElementById('q').value.trim().toLowerCase();
  const lf=document.getElementById('logF').value, sf=document.getElementById('stateF').value;
  return rows.filter(r=>{if(lf&&r.log!==lf)return false;
-  if(sf&&curTab===0){const lv=liveStatus[r.ref];
-   if(sf==='done'&&!(lv&&lv.status==='closed'))return false;
-   if(sf==='esc'&&!isEsc(r))return false;
-   if((sf==='open'||sf==='missing')&&r.state!==sf)return false;}
-  if(term&&!(r.ref+' '+r.descr+' '+(r.code_c||'')+' '+(r.code_k||'')+' '+r.disc).toLowerCase().includes(term))return false;
-  return true;});}
+ if(sf&&curTab===0){const lv=liveStatus[r.ref];
+  if(sf==='done'&&!(lv&&lv.status==='closed'))return false;
+  if(sf==='esc'&&!isEsc(r))return false;
+  if((sf==='open'||sf==='missing')&&r.state!==sf)return false;}
+ if(term&&!(r.ref+' '+r.descr+' '+(r.code_c||'')+' '+(r.code_k||'')+' '+r.disc).toLowerCase().includes(term))return false;
+ return true;});}
 function renderAll(){
  const d1=filt(DATA.d1);
  document.getElementById('tb0').innerHTML=d1.map((r,i)=>{const k=keyOf(r);const v=replies[k]||'';const lv=liveStatus[r.ref];
-  return `<tr class="${lv&&lv.status==='closed'?'done':(isEsc(r)?'esc':'')}"><td>${i+1}</td><td>${r.proj}</td><td><b>${r.log}</b></td><td>${r.dname}</td><td>${r.bld}</td><td class="ref">${r.ref}</td><td>${r.rev_c} / ${r.rev_k}</td><td class="descr">${r.descr}</td><td class="cd"><b>${r.code_c}</b></td><td class="dt">${r.recv_c}</td><td class="dt"><b>${r.reply_c}</b></td><td class="cd"><b>${r.code_k}</b></td><td class="dt">${r.recv_k}</td><td>${badgeState(r)}${lv&&lv.link?'<br><a href="'+lv.link+'" target="_blank">مرفق الرد</a>':''}</td><td><b>${r.days}</b></td><td><select class="st" onchange="setStatus('${k.replace(/'/g,"\'")}',this.value,this)"><option value="">— اختر —</option><option value="closed" ${v==='closed'?'selected':''}>تم التقفيل عندنا</option><option value="recorded" ${v==='recorded'?'selected':''}>مسجل عندنا أصلًا</option><option value="notfound" ${v==='notfound'?'selected':''}>غير موجود عندنا</option><option value="review" ${v==='review'?'selected':''}>قيد المراجعة</option></select></td><td><label class="attbtn">تحميل ملف الرد<input type="file" class="att" accept=".pdf,.png,.jpg,.jpeg,.gif,.xlsx,.xls,.docx,.doc,.zip,.dwg" onchange="setFile('${k.replace(/'/g,"\'")}',this)"></label><span class="attname">${attachments[k]?attachments[k].name:''}</span><span class="attnone">${attachments[k]?'':'لم يُختر ملف بعد'}</span></td></tr>`;}).join('');
+ return `<tr class="${lv&&lv.status==='closed'?'done':(isEsc(r)?'esc':'')}"><td>${i+1}</td><td>${r.proj}</td><td><b>${r.log}</b></td><td>${r.dname}</td><td>${r.bld}</td><td class="ref">${r.ref}</td><td>${r.rev_c} / ${r.rev_k}</td><td class="descr">${r.descr}</td><td class="cd"><b>${r.code_c}</b></td><td class="dt">${r.recv_c}</td><td class="dt"><b>${r.reply_c}</b></td><td class="cd"><b>${r.code_k}</b></td><td class="dt">${r.recv_k}</td><td>${badgeState(r)}${lv&&lv.link?'<br><a href="'+lv.link+'" target="_blank">مرفق الرد</a>':''}</td><td><b>${r.days}</b></td><td><select class="st" onchange="setStatus('${k.replace(/'/g,"\'")}',this.value,this)"><option value="">— اختر —</option><option value="closed" ${v==='closed'?'selected':''}>تم التقفيل عندنا</option><option value="recorded" ${v==='recorded'?'selected':''}>مسجل عندنا</option><option value="notfound" ${v==='notfound'?'selected':''}>غير موجود عندنا</option><option value="review" ${v==='review'?'selected':''}>قيد المراجعة</option></select></td><td><label class="attbtn">تحميل ملف الرد<input type="file" class="att" accept=".pdf,.png,.jpg,.jpeg,.gif,.xlsx,.xls,.docx,.doc,.zip,.dwg" onchange="setFile('${k.replace(/'/g,"\'")}',this)"></label><span class="attname">${attachments[k]?attachments[k].name:''}</span><span class="attnone">${attachments[k]?'':'لم يُختر ملف بعد'}</span></td></tr>`;}).join('');
  const d2=filt(DATA.d2);
- document.getElementById('tb1').innerHTML=d2.map((r,i)=>`<tr><td>${i+1}</td><td>${r.proj}</td><td><b>${r.log}</b></td><td>${r.dname}</td><td>${r.bld}</td><td class="ref">${r.ref}</td><td>${r.rev_c} / ${r.rev_k}</td><td class="descr">${r.descr}</td><td class="cd"><b>${r.code_k}</b></td><td class="dt">${r.recv_k}</td><td class="dt"><b>${r.reply_k}</b></td><td class="cd"><b>${r.code_c}</b></td><td class="dt">${r.recv_c}</td><td>${r.state==='open'?'<span class="badge b-open">بكود انتظار — نفس المراجعة</span>':'<span class="badge b-missing">غير مسجل أصلًا</span>'}</td><td><b>${r.days}</b></td></tr>`).join('');
+ document.getElementById('tb1').innerHTML=d2.map((r,i)=>`<tr><td>${i+1}</td><td>${r.proj}</td><td><b>${r.log}</b></td><td>${r.dname}</td><td>${r.bld}</td><td class="ref">${r.ref}</td><td>${r.rev_c} / ${r.rev_k}</td><td class="descr">${r.descr}</td><td class="cd"><b>${r.code_k}</b></td><td class="dt">${r.recv_k}</td><td class="dt"><b>${r.reply_k}</b></td><td class="cd"><b>${r.code_c}</b></td><td class="dt">${r.recv_c}</td><td>${r.state==='open'?'<span class="badge b-open">بكود انتظار — نفس المراجعة</span>':'<span class="badge b-missing">غير مسجل</span>'}</td><td><b>${r.days}</b></td></tr>`).join('');
  const an=filt(DATA.anoms);
  document.getElementById('tb2').innerHTML=an.map((r,i)=>`<tr><td>${i+1}</td><td>${r.dir}</td><td>${r.proj}</td><td><b>${r.log}</b></td><td>${r.dname}</td><td>${r.bld}</td><td class="ref">${r.ref}</td><td>${r.rev_r} / ${r.rev_o}</td><td class="descr">${r.descr}</td><td class="cd"><b>${r.code_c}</b></td><td class="dt">${r.reply_c}</td><td class="cd"><b>${r.code_k}</b></td><td class="dt">${r.reply_k}</td><td class="reason">${r.reason}</td></tr>`).join('');
  const pa=filt(DATA.partial);
@@ -277,16 +277,16 @@ function buildText(c,links){links=links||{}; const groups={closed:[],recorded:[]
  c.chosen.forEach(r=>groups[replies[keyOf(r)]].push(r));
  let t='رد المقاول على متابعة PENDING — مشروع '+PROJECT+'\nالشركة: '+c.company+'\nالمرسل: '+c.name+'\nالتواصل: '+c.contact+'\nالتاريخ: '+new Date().toLocaleString('ar-EG')+'\n';
  for(const s of ['closed','recorded','notfound','review']){t+='\n'+STATUS_LABELS[s]+' — عدد '+groups[s].length+':\n';
-  groups[s].forEach(r=>{const k=keyOf(r);t+='- '+r.ref+' | REV '+r.rev_c+' | رد الاستشاري '+r.reply_c+' ('+r.code_c+')'+(links[k]?' | المرفق على Drive: '+links[k]:'')+'\n';});}
+ groups[s].forEach(r=>{const k=keyOf(r);t+='- '+r.ref+' | REV '+r.rev_c+' | رد الاستشاري '+r.reply_c+' ('+r.code_c+')'+(links[k]?' | المرفق على Drive: '+links[k]:'')+'\n';});}
  if(c.notes)t+='\nملاحظات: '+c.notes+'\n'; return t;}
 function fileToBase64(f){return new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result.split(',')[1]);rd.onerror=rej;rd.readAsDataURL(f);});}
 async function uploadAttachments(c){const links={};const fails=[]; if(!ENDPOINT)return {links,fails};
  for(const r of c.chosen){const k=keyOf(r);const f=attachments[k];if(!f)continue;
-  if(f.size>10*1024*1024){fails.push(r.ref+' (الملف أكبر من 10 ميجا)');continue;}
-  try{const b64=await fileToBase64(f);
-   const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:TOKEN,project:PROJECT,ref:r.ref,rev:r.rev_c,company:c.company,sender:c.name,contact:c.contact,status:STATUS_LABELS[replies[k]]||'',fileName:f.name,mimeType:f.type,dataBase64:b64})});
-   const j=await res.json(); if(j.ok&&j.url)links[k]=j.url; else fails.push(r.ref+' ('+(j.error||'رفع فاشل')+')');
-  }catch(e){fails.push(r.ref+' (تعذر الاتصال)');}} return {links,fails};}
+ if(f.size>10*1024*1024){fails.push(r.ref+' (الملف أكبر من 10 ميجا)');continue;}
+ try{const b64=await fileToBase64(f);
+  const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:TOKEN,project:PROJECT,ref:r.ref,rev:r.rev_c,company:c.company,sender:c.name,contact:c.contact,status:STATUS_LABELS[replies[k]]||'',fileName:f.name,mimeType:f.type,dataBase64:b64})});
+  const j=await res.json(); if(j.ok&&j.url)links[k]=j.url; else fails.push(r.ref+' ('+(j.error||'رفع فاشل')+')');
+ }catch(e){fails.push(r.ref+' (تعذر الاتصال)');}} return {links,fails};}
 async function sendReply(){const st=document.getElementById('sendStatus');const c=collect();
  if(!c.company||!c.name||!c.contact){st.textContent='من فضلك أكمل اسم الشركة واسم المرسل وبيانات التواصل أولًا.';st.style.color='var(--red)';return;}
  if(!c.chosen.length){st.textContent='اختر حالة لبند واحد على الأقل قبل الإرسال.';st.style.color='var(--red)';return;}
@@ -294,10 +294,10 @@ async function sendReply(){const st=document.getElementById('sendStatus');const 
  const counts={};c.chosen.forEach(r=>{const s=replies[keyOf(r)];counts[s]=(counts[s]||0)+1;});
  const up=await uploadAttachments(c);
  try{const res=await fetch('https://formsubmit.co/ajax/eslamahmad.muze@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'PENDING Follow-up — '+PROJECT+' — رد المقاول ('+c.chosen.length+' بندًا)',_template:'table',project:PROJECT,company:c.company,sender:c.name,contact:c.contact,closed_count:counts.closed||0,recorded_count:counts.recorded||0,notfound_count:counts.notfound||0,review_count:counts.review||0,attachments_uploaded:Object.keys(up.links).length,details:buildText(c,up.links),notes:c.notes||'-'})});
-  const j=await res.json();
-  if(res.ok&&(j.success==='true'||j.success===true)){st.textContent='تم إرسال ردك بنجاح إلى الاستشاري'+(Object.keys(up.links).length?' مع '+Object.keys(up.links).length+' مرفقًا على Drive':'')+'. شكرًا لكم.'+(up.fails.length?' تنبيه: تعذر رفع مرفقات: '+up.fails.join('، '):'');st.style.color=up.fails.length?'var(--amb)':'var(--teal)';
-   setTimeout(()=>{if(ENDPOINT)fetch(ENDPOINT).then(r=>r.json()).then(j2=>{if(j2&&j2.ok)applyReplies(j2.replies);}).catch(()=>{});},4000);}
-  else throw new Error('send failed');
+ const j=await res.json();
+ if(res.ok&&(j.success==='true'||j.success===true)){st.textContent='تم إرسال ردك بنجاح إلى الاستشاري'+(Object.keys(up.links).length?' مع '+Object.keys(up.links).length+' مرفقًا على Drive':'')+'. شكرًا لكم.'+(up.fails.length?' تنبيه: تعذر رفع مرفقات: '+up.fails.join('، '):'');st.style.color=up.fails.length?'var(--amb)':'var(--teal)';
+  setTimeout(()=>{if(ENDPOINT)fetch(ENDPOINT).then(r=>r.json()).then(j2=>{if(j2&&j2.ok)applyReplies(j2.replies);}).catch(()=>{});},4000);}
+ else throw new Error('send failed');
  }catch(e){st.textContent='تعذر الإرسال المباشر — استخدم زر «إرسال عبر البريد» بدلًا من ذلك.'+(Object.keys(up.links).length?' المرفقات رُفعت على Drive بنجاح.':'');st.style.color='var(--red)';}}
 function mailReply(){const c=collect(); if(!c.chosen.length){alert('اختر حالة لبند واحد على الأقل قبل الإرسال.');return;}
  let body=buildText(c); const att=c.chosen.filter(r=>attachments[keyOf(r)]).map(r=>r.ref+': '+attachments[keyOf(r)].name);
@@ -316,24 +316,24 @@ renderAll();
 </div></div>
 <script>
 (function(){
-  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
-  var deferred=null;
-  var btn=document.getElementById('installBtn');
-  function installed(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
-  window.toggleTheme=function(){
-    var h=document.documentElement;
-    var light=h.getAttribute('data-theme')==='light';
-    if(light){ h.removeAttribute('data-theme'); localStorage.setItem('pending-theme','dark'); document.getElementById('themeBtn').textContent='فاتح'; }
-    else{ h.setAttribute('data-theme','light'); localStorage.setItem('pending-theme','light'); document.getElementById('themeBtn').textContent='غامق'; }
-  };
-  if(localStorage.getItem('pending-theme')==='light'){ document.documentElement.setAttribute('data-theme','light'); document.getElementById('themeBtn').textContent='غامق'; }
-  if(installed()){ btn.style.display='none'; return; }
-  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; });
-  window.addEventListener('appinstalled', function(){ btn.style.display='none'; deferred=null; });
-  btn.addEventListener('click', function(){
-    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; }); }
-    else { document.getElementById('installHelp').style.display='flex'; }
-  });
+ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+ var deferred=null;
+ var btn=document.getElementById('installBtn');
+ function installed(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true; }
+ window.toggleTheme=function(){
+  var h=document.documentElement;
+  var light=h.getAttribute('data-theme')==='light';
+  if(light){ h.removeAttribute('data-theme'); localStorage.setItem('pending-theme','dark'); document.getElementById('themeBtn').textContent='فاتح'; }
+  else{ h.setAttribute('data-theme','light'); localStorage.setItem('pending-theme','light'); document.getElementById('themeBtn').textContent='غامق'; }
+ };
+ if(localStorage.getItem('pending-theme')==='light'){ document.documentElement.setAttribute('data-theme','light'); document.getElementById('themeBtn').textContent='غامق'; }
+ if(installed()){ btn.style.display='none'; return; }
+ window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; });
+ window.addEventListener('appinstalled', function(){ btn.style.display='none'; deferred=null; });
+ btn.addEventListener('click', function(){
+  if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; }); }
+  else { document.getElementById('installHelp').style.display='flex'; }
+ });
 })();
 </script>
 </body></html>
