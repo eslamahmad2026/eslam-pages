@@ -66,7 +66,16 @@ tr.clickable{cursor:pointer}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
 .kv .stat .v{font-size:19px}
 #printarea{display:none}
-@media print{#printarea{display:block} .noprint{display:none!important} table.data td{font-size:10px}}
+.fgrid .datewrap{display:flex;gap:6px;align-items:stretch}
+.fgrid .datewrap input[type=date]{flex:1;min-width:0;cursor:pointer}
+.fgrid .datewrap input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
+.datebtn{flex:0 0 42px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border:1px solid #A98F63;border-radius:8px;cursor:pointer;padding:0}
+.datebtn:hover{filter:brightness(1.06)}
+.datebtn:focus-visible,.fgrid .datewrap input[type=date]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.datehint{font-size:11.5px;color:var(--mut);margin:4px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.datepicked{font-weight:800;color:var(--acc);white-space:nowrap}
+.datepicked:empty{display:none}
+@media print{#printarea{display:block} .noprint{display:none!important} table.data td{font-size:10px} .datebtn,.datehint{display:none!important}}
 </style>
 <style>
 :root{--acc:#C9A86A;--acc2:#DCC08A;--mid:#C9A86A;--accdark:#A98F63}
@@ -165,7 +174,6 @@ html[data-theme="light"] .datebtn{color:#14264f}
 <div class="presets">
 <button class="btn" onclick="preset('open')">المفتوح UR</button>
 <button class="btn" onclick="preset('esc')">المصعّد (أكثر من 30 يومًا)</button>
-<button class="btn" onclick="preset('unc')">غير المؤكد</button>
 <button class="btn" onclick="preset('bc')">اعتماد جزئي B/C</button>
 <button class="btn" onclick="preset('dew')">أكواد D/E/W</button>
 <button class="btn ghost" onclick="resetFilters()">مسح الفلاتر · Reset</button>
@@ -198,14 +206,14 @@ html[data-theme="light"] .datebtn{color:#14264f}
 <div class="pager noprint" id="pager1"></div>
 <div class="panel tscroll"><table class="data" id="tbl"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
 <div class="pager noprint" id="pager2"></div>
-<p class="note noprint">Blank codes are never guessed: <span class="ar">تم الرد — الكود غير مسجل</span> 410 rows carry a reply date, and <span class="ar">حالة غير مؤكدة</span> 55 rows do not. Codes D 94 · E 212 · W 4 stand by their recorded letter outside approval. Waiting days count to 15 December 2026; over 30 days is flagged <span class="ar">مصعّد</span>. The filtered view lives in the page address, so it can be bookmarked and shared.</p>
+<p class="note noprint">Blank codes are never guessed: <span class="ar">تم الرد — الكود غير مسجل</span> 410 rows carry a reply date, and 55 rows carry neither a reply nor a code <span class="ar">بلا رد وبلا كود</span>. Codes D 94 · E 212 · W 4 stand by their recorded letter outside approval. Waiting days count to 15 December 2026; over 30 days is flagged <span class="ar">مصعّد</span>. The filtered view lives in the page address, so it can be bookmarked and shared.</p>
 <div id="printarea"></div>
 <footer>Programming &amp; Development — Eslam Ahmad · eslamahmadismail@gmail.com · +20 100 020 6396<br><span class="note">Data as of 15 December 2026 · 74 consultant log files · Every figure traces to its log file, sheet and row.</span></footer></div><script>
 /*FILTER-LOGIC-START*/
+function discLabel(d){return (!d||d==='Unknown')?'—':d;}
 function statusMatch(r, st){
   if(!st) return true;
   if(st==='escalated') return r.status==='open_UR' && r.esc===1;
-  if(st==='uncertain_all') return r.status==='uncertain_blank_replied' || r.status==='uncertain_blank';
   return r.status===st;
 }
 function applyFilters(rows, F){
@@ -245,7 +253,7 @@ function buildCSV(rows){
   var head=['Project','Log','Discipline','Building','REF','REV','Description','Activity','Received','Reply','Code','Code raw','Status class','Reply days','Waiting days','Escalated','Source file','Sheet','Row'];
   var lines=[head.join(',')];
   rows.forEach(function(r){
-    lines.push([r.project,r.log,r.disc,r.bldg,r.ref,r.rev,r.desc,r.act,r.recv||'',r.reply||'',r.code||'',r.code_raw||r.code||'',r.status,r.rdays==null?'':r.rdays,r.wdays==null?'':r.wdays,r.esc?'مصعّد':'',r.file,r.sheet,r.srow].map(csvCell).join(','));
+    lines.push([r.project,r.log,discLabel(r.disc),r.bldg,r.ref,r.rev,r.desc,r.act,r.recv||'',r.reply||'',r.code||'',r.code_raw||r.code||'',r.status,r.rdays==null?'':r.rdays,r.wdays==null?'':r.wdays,r.esc?'مصعّد':'',r.file,r.sheet,r.srow].map(csvCell).join(','));
   });
   return lines.join('\n');
 }
@@ -265,8 +273,8 @@ function chip(r){
   else if(r.status==='responded') cls='cRESP';
   else if(r.status==='closed') cls='cCLO';
   else if(r.status==='code_undefined_DEW') cls='cDE';
-  else if(r.status==='uncertain_blank_replied'){cls='cBL';label='تم الرد — الكود غير مسجل';}
-  else if(r.status==='uncertain_blank'){cls='cBL';label='حالة غير مؤكدة';}
+  else if(r.status==='blank_replied'){cls='cBL';label='تم الرد — الكود غير مسجل';}
+  else if(r.status==='blank_noreply'){cls='cBL';label='—';}
   if(r.code_raw && r.code_raw!==c) label=c+' ('+r.code_raw+')';
   var h='<span class="chip '+cls+'">'+esc(label||'—')+'</span>';
   if(r.esc) h+=' <span class="chip cESC">مصعّد</span>';
@@ -409,7 +417,7 @@ function printAll(){
 function preset(k){
   var st=document.getElementById('f-status');
   if(k==='open') st.value='open_UR'; else if(k==='esc') st.value='escalated';
-  else if(k==='unc') st.value='uncertain_all'; else if(k==='bc') st.value='partial_BC';
+  else if(k==='bc') st.value='partial_BC';
   else if(k==='dew') st.value='code_undefined_DEW';
   PAGE=1; apply();
 }
@@ -487,7 +495,7 @@ setupDateFields();
 fetch('data/meta.json').then(function(r){return r.json();}).then(function(m){
   META=m;
   var st=document.getElementById('f-status');
-  st.innerHTML='<option value="">All statuses</option>'+Object.keys(m.status_labels).map(function(k){return '<option value="'+k+'">'+esc(m.status_labels[k])+'</option>';}).join('')+'<option value="escalated">Escalated over 30 days · مصعّد</option><option value="uncertain_all">All uncertain · كل غير المؤكد</option>';
+  st.innerHTML='<option value="">All statuses</option>'+Object.keys(m.status_labels).map(function(k){return '<option value="'+k+'">'+esc(m.status_labels[k])+'</option>';}).join('')+'<option value="escalated">Escalated over 30 days · مصعّد</option>';
   initFromURL();
   ['f-disc','f-bldg','f-status','f-code','f-rev','f-rf','f-rt','f-pf','f-pt','f-wmin'].forEach(function(id){ document.getElementById(id).addEventListener('change',function(){PAGE=1;apply();}); });
   document.getElementById('f-q').addEventListener('input',function(){PAGE=1;apply();});
