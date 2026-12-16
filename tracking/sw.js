@@ -1,9 +1,9 @@
 /* TRACKING service worker — cache-first data, network-first pages. */
-var VERSION = 'tracking-v9';
+var VERSION = 'tracking-v10';
 var SHELL = ['index.html','data.html','item.html','sections.html','worklists.html',
   'serrano.html','eleven.html','atika.html','talah.html','lamborghini.html',
   'item-serrano.html','item-eleven.html','item-atika.html','item-talah.html','item-lamborghini.html',
-  'manifest.webmanifest','icon-192.png','icon-512.png','data/meta.json'];
+  'manifest.webmanifest','icon-192.png','icon-512.png','qr-tracking.png','data/meta.json'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); }));
 });
