@@ -165,6 +165,21 @@ html[data-theme="light"] .datebtn{color:#14264f}
 .datepicked{font-weight:800;color:var(--acc);white-space:nowrap}
 .datepicked:empty{display:none}
 @media print{.datebtn,.datehint{display:none!important}}
+.lvlrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}
+.lvllabel{font-weight:800;font-size:14px}
+.lvlseg{display:inline-flex;border:1px solid var(--line);border-radius:999px}
+.lvlseg button{background:var(--card2);color:var(--ink);border:0;padding:7px 20px;font-size:13px;font-weight:700;cursor:pointer}
+.lvlseg .tt:first-child button{border-radius:999px 0 0 999px}
+.lvlseg .tt:last-child button{border-radius:0 999px 999px 0}
+.lvlseg button.on{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;font-weight:800}
+.lvlseg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html[data-theme="light"] .lvlseg button.on{color:#14264f}
+.tt{position:relative;display:inline-flex}
+.tt::after{content:attr(data-tip);direction:rtl;position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(3px);background:var(--card);color:var(--ink);border:1px solid var(--acc);padding:8px 11px;border-radius:9px;font-size:12.5px;font-weight:600;line-height:1.6;width:max-content;max-width:270px;white-space:normal;text-align:center;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:60;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.tt::before{content:"";position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--acc);opacity:0;pointer-events:none;transition:opacity .15s ease;z-index:60}
+.tt:hover::after,.tt:focus-within::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.tt:hover::before,.tt:focus-within::before{opacity:1}
+@media print{.tt::after,.tt::before{display:none!important}}
 </style></head><body><header class="top"><div class="in"><div class="brand">TRACKING<small>Consultant logs only · New Plan <span class="ar">مشروعات</span> · New Administrative Capital · Charcoal · فحمي · Consultant Logs</small></div><nav><a href="index.html" class="">Home</a><a href="serrano.html" class="">SERRANO</a><a href="eleven.html" class="">ELEVEN</a><a href="atika.html" class="">ATIKA</a><a href="talah.html" class="">TALAH</a><a href="lamborghini.html" class="">LAMBORGHINI</a><a href="data.html" class="on">Data · <span class="ar">البيانات</span></a><a href="sections.html" class="">Sections · <span class="ar">الأقسام</span></a><a href="worklists.html" class="">Work Lists · <span class="ar">قوائم العمل</span></a></nav><div class="hactions"><button class="hbtn" id="themeBtn" onclick="toggleTheme()">فاتح / Light</button><button class="hbtn" id="installBtn" onclick="installApp()">تثبيت التطبيق</button></div></div></header>
 <div class="wrap">
 <p class="topline">This page shows every consultant log row with professional filters, so any item is easy to reach. <span class="ar">كل بيانات لوجات الاستشاري بفلترة احترافية للوصول لأي بند بسهولة</span></p>
@@ -178,6 +193,8 @@ html[data-theme="light"] .datebtn{color:#14264f}
 <button class="btn" onclick="preset('dew')">أكواد D/E/W</button>
 <button class="btn ghost" onclick="resetFilters()">مسح الفلاتر · Reset</button>
 </div>
+<div class="lvlrow"><span class="lvllabel">بنود/صفوف</span><div class="lvlseg" role="group" aria-label="بنود/صفوف"><span class="tt" data-tip="كل بند مرة واحدة، ومراجعاته كلها جواه — اضغط على البند يفتح خطه الزمني"><button type="button" id="lvl-items" aria-pressed="false" title="كل بند مرة واحدة، ومراجعاته كلها جواه — اضغط على البند يفتح خطه الزمني" onclick="setLevel('items')">بنود</button></span><span class="tt" data-tip="كل تقديم وكل مراجعة في صف لوحده — 85,092 صفًا"><button type="button" id="lvl-rows" class="on" aria-pressed="true" title="كل تقديم وكل مراجعة في صف لوحده — 85,092 صفًا" onclick="setLevel('rows')">صفوف</button></span></div><span class="hint" style="margin:0">بنود: كل بند مرة واحدة · صفوف: كل مراجعة لوحدها</span></div>
+<p class="hint" id="lvlhint" style="display:none">في وضع البنود: الحالة والكود هما آخر حالة للبند، والتاريخ يطابق البند لو أي مراجعة منه في النطاق.</p>
 <div><label style="font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px">Projects · المشروعات</label>
 <div class="chips" id="pchips"></div>
 <p class="hint">ضغطة على مشروع تختاره وحده بالأخضر الزمردي، وزر «اختيار أكثر من مشروع» يسمح باختيار أكثر من مشروع، و«الكل» يعيد الجميع. One click selects a single project (emerald); use “Select more than one project” to pick several; All restores every project.</p></div>
@@ -257,11 +274,71 @@ function buildCSV(rows){
   });
   return lines.join('\n');
 }
+/* Items mode (بنود): status/code are the item's current (final) status and code.
+   REV and date filters match an item when ANY of its revisions matches. */
+function itemStatusMatch(it, st){
+  if(!st) return true;
+  if(st==='escalated') return it.esc===1 || it.esc===true;
+  return it.status===st;
+}
+function applyItemFilters(items, F){
+  var q=(F.q||'').toLowerCase();
+  return items.filter(function(it){
+    if(F.logs && F.logs.length && F.logs.indexOf(it.log)<0) return false;
+    if(F.disc && it.disc!==F.disc) return false;
+    if(F.bldg && it.bldg!==F.bldg) return false;
+    if(!itemStatusMatch(it, F.status)) return false;
+    if(F.code && (it.code||'(blank)')!==F.code) return false;
+    var revs=it.revisions||[];
+    if(F.rev!=='' && F.rev!=null && !revs.some(function(rv){return String(rv.rev)===String(F.rev);})) return false;
+    if(F.rf && !revs.some(function(rv){return rv.recv && rv.recv>=F.rf;})) return false;
+    if(F.rt && !revs.some(function(rv){return rv.recv && rv.recv<=F.rt;})) return false;
+    if(F.pf && !revs.some(function(rv){return rv.reply && rv.reply>=F.pf;})) return false;
+    if(F.pt && !revs.some(function(rv){return rv.reply && rv.reply<=F.pt;})) return false;
+    if(F.wmin!=='' && F.wmin!=null && (it.wdays==null || it.wdays<Number(F.wmin))) return false;
+    if(q && (it._hay||'').indexOf(q)<0) return false;
+    return true;
+  });
+}
+function sortItems(items, key, dir){
+  var sgn = dir==='asc'?1:-1;
+  function val(it){
+    if(key==='revs') return it.revs==null?0:it.revs;
+    if(key==='wdays') return it.wdays==null?-1e9:it.wdays;
+    return it[key]==null?'':it[key];
+  }
+  return items.slice().sort(function(a,b){
+    var va=val(a), vb=val(b);
+    if(va<vb) return -1*sgn; if(va>vb) return 1*sgn;
+    return a.ref<b.ref?-1:(a.ref>b.ref?1:0);
+  });
+}
+function buildItemCSV(items){
+  var head=['Project','Log','Discipline','Building','REF','Revisions','Last REV','Description','First received','Last reply','Final code','Code raw','Status class','Waiting days','Escalated','Source files','Sheets'];
+  var lines=[head.join(',')];
+  items.forEach(function(it){
+    lines.push([it.project,it.log,discLabel(it.disc),it.bldg,it.ref,it.revs,it.rev,it.desc,it.frecv||'',it.lreply||'',it.code||'',it.code_raw||it.code||'',it.status,it.wdays==null?'':it.wdays,it.esc?'مصعّد':'',(it.files||[]).join(' | '),(it.sheets||[]).join(' | ')].map(csvCell).join(','));
+  });
+  return lines.join('\n');
+}
 /*FILTER-LOGIC-END*/
 var META=null, LOADED={}, ALLROWS=[], FILTERED=[], SORTKEY='recv', SORTDIR='desc', PAGE=1, PSIZE=50;
+var LVL='rows', LOADED_I={}, ALLITEMS=[], ISORTKEY='lreply', ISORTDIR='desc';
 var ALL_PROJECTS=['SERRANO','ELEVEN','ATIKA','TALAH','LAMBORGHINI'];
 var SEL_P=new Set(ALL_PROJECTS), SEL_L=null, MULTI=false, LAST_P=null; /* null = all logs; MULTI = multi-project mode */
 var COLS=[['project','Project'],['log','Log'],['disc','Discipline'],['bldg','Building'],['ref','REF (full)'],['rev','REV'],['desc','Description'],['act','Activity'],['recv','Received'],['reply','Reply'],['code','Code'],['days','Reply / Waiting days'],['src','Source']];
+var ICOLS=[['project','Project'],['log','Log'],['disc','Discipline'],['bldg','Building'],['ref','REF (full)'],['revs','Revisions'],['desc','Description'],['frecv','First received'],['lreply','Last reply'],['code','Final code'],['wdays','Waiting days'],['src','Source']];
+function renderLevel(){
+  var bi=document.getElementById('lvl-items'), br=document.getElementById('lvl-rows'), hint=document.getElementById('lvlhint');
+  if(bi){ bi.className=(LVL==='items'?'on':''); bi.setAttribute('aria-pressed', LVL==='items'); }
+  if(br){ br.className=(LVL==='rows'?'on':''); br.setAttribute('aria-pressed', LVL==='rows'); }
+  if(hint) hint.style.display=(LVL==='items'?'':'none');
+}
+function setLevel(l){
+  if(LVL===l) return;
+  LVL=l; PAGE=1; renderLevel();
+  ensureLoaded().then(function(){ apply(); });
+}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function discLabel(d){return (!d||d==='Unknown')?'—':d;}
 function chip(r){
@@ -353,6 +430,7 @@ function currentF(){
 }
 function syncURL(){
   var F=currentF(), p=new URLSearchParams();
+  if(LVL==='items') p.set('lvl','items');
   if(SEL_P.size<ALL_PROJECTS.length) p.set('p',Array.from(SEL_P).join(','));
   if(MULTI) p.set('multi','1');
   if(F.logs.length) p.set('log',F.logs.join(','));
@@ -361,20 +439,32 @@ function syncURL(){
   if(F.rev!=='') p.set('rev',F.rev);
   if(F.rf) p.set('rf',F.rf); if(F.rt) p.set('rt',F.rt); if(F.pf) p.set('pf',F.pf); if(F.pt) p.set('pt',F.pt);
   if(F.wmin!=='') p.set('wmin',F.wmin); if(F.q) p.set('q',F.q);
-  if(SORTKEY!=='recv'||SORTDIR!=='desc'){p.set('sort',SORTKEY);p.set('dir',SORTDIR);}
+  if(LVL==='items'){ if(ISORTKEY!=='lreply'||ISORTDIR!=='desc'){p.set('sort',ISORTKEY);p.set('dir',ISORTDIR);} }
+  else if(SORTKEY!=='recv'||SORTDIR!=='desc'){p.set('sort',SORTKEY);p.set('dir',SORTDIR);}
   if(PAGE>1) p.set('page',PAGE); if(PSIZE!==50) p.set('ps',PSIZE);
   history.replaceState(null,'',location.pathname+(p.toString()?'?'+p.toString():''));
 }
 function renderHead(){
-  document.getElementById('thead').innerHTML=COLS.map(function(c){
-    var sortable=['ref','rev','disc','bldg','recv','reply','code','rdays','wdays'].indexOf(c[0])>=0 || c[0]==='days';
-    var arr=(SORTKEY===c[0]||(c[0]==='days'&&(SORTKEY==='rdays'||SORTKEY==='wdays')))?' <span class="arr">'+(SORTDIR==='asc'?'▲':'▼')+'</span>':'';
+  var cols=(LVL==='items'?ICOLS:COLS);
+  document.getElementById('thead').innerHTML=cols.map(function(c){
+    var sortable, arr='';
+    if(LVL==='items'){
+      sortable=['ref','revs','disc','bldg','frecv','lreply','code','wdays'].indexOf(c[0])>=0;
+      if(ISORTKEY===c[0]) arr=' <span class="arr">'+(ISORTDIR==='asc'?'▲':'▼')+'</span>';
+    } else {
+      sortable=['ref','rev','disc','bldg','recv','reply','code','rdays','wdays'].indexOf(c[0])>=0 || c[0]==='days';
+      if(SORTKEY===c[0]||(c[0]==='days'&&(SORTKEY==='rdays'||SORTKEY==='wdays'))) arr=' <span class="arr">'+(SORTDIR==='asc'?'▲':'▼')+'</span>';
+    }
     return '<th '+(sortable?'onclick="setSort(\''+c[0]+'\')"':'')+'>'+c[1]+arr+'</th>';
   }).join('');
 }
 function setSort(k){
-  if(k==='days') k=(SORTKEY==='rdays'?'wdays':'rdays');
-  if(SORTKEY===k) SORTDIR=(SORTDIR==='asc'?'desc':'asc'); else {SORTKEY=k;SORTDIR=(k==='ref'||k==='disc'||k==='bldg')?'asc':'desc';}
+  if(LVL==='items'){
+    if(ISORTKEY===k) ISORTDIR=(ISORTDIR==='asc'?'desc':'asc'); else {ISORTKEY=k;ISORTDIR=(k==='ref'||k==='disc'||k==='bldg')?'asc':'desc';}
+  } else {
+    if(k==='days') k=(SORTKEY==='rdays'?'wdays':'rdays');
+    if(SORTKEY===k) SORTDIR=(SORTDIR==='asc'?'desc':'asc'); else {SORTKEY=k;SORTDIR=(k==='ref'||k==='disc'||k==='bldg')?'asc':'desc';}
+  }
   PAGE=1; apply();
 }
 function shortFile(f){ return f.replace(/\.xlsx$/,'').replace(/^Serrano\s+/,'').replace(/^Talah\s+/i,'').replace(/^ELEVEN\s*-?\s*/i,'').replace(/^ATIKA\s+/i,'').replace(/^\d+-\s*/,''); }
@@ -385,16 +475,35 @@ function rowHTML(r){
   return '<tr class="clickable" onclick="openItem(\''+encodeURIComponent(r.key)+'\')"><td>'+esc(r.project)+'</td><td>'+esc(r.log)+'</td><td>'+esc(r.disc)+'</td><td>'+esc(r.bldg)+'</td><td class="refcell"><span class="ref">'+esc(r.ref)+'</span></td><td>'+esc(r.rev)+'</td><td class="desc">'+esc(r.desc)+'</td><td class="act" title="'+esc(r.act)+'">'+esc(r.act)+'</td><td><span class="nw">'+esc(r.recv||'—')+'</span></td><td><span class="nw">'+esc(r.reply||'—')+'</span></td><td>'+chip(r)+'</td><td>'+days+'</td><td class="src" title="'+esc(r.file)+'">'+src+'</td></tr>';
 }
 function openItem(k){ location.href='item.html?key='+k; }
+function itemHTML(it){
+  var wait = it.open ? ('<span class="nw">Waiting '+(it.wdays==null?'—':it.wdays+' days')+'</span>') : '<span class="nw">—</span>';
+  var revsTxt = esc(it.revs)+' <span class="nw">(last REV '+esc(it.rev)+')</span>';
+  var src=(it.files||[]).map(function(f){ var link=META.files[f]; return esc(shortFile(f))+(link?' · <a href="'+esc(link)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">Drive ↗</a>':''); }).join('<br>')+' · '+esc((it.sheets||[]).join(', '));
+  return '<tr class="clickable" onclick="openItem(\''+encodeURIComponent(it.key)+'\')"><td>'+esc(it.project)+'</td><td>'+esc(it.log)+'</td><td>'+esc(it.disc)+'</td><td>'+esc(it.bldg)+'</td><td class="refcell"><span class="ref">'+esc(it.ref)+'</span></td><td>'+revsTxt+'</td><td class="desc">'+esc(it.desc)+'</td><td><span class="nw">'+esc(it.frecv||'—')+'</span></td><td><span class="nw">'+esc(it.lreply||'—')+'</span></td><td>'+chip(it)+'</td><td>'+wait+'</td><td class="src">'+src+'</td></tr>';
+}
 function renderPager(){
   var pages=Math.max(1,Math.ceil(FILTERED.length/PSIZE));
   if(PAGE>pages) PAGE=pages;
-  var h='<button '+(PAGE<=1?'disabled':'')+' onclick="goPage('+(PAGE-1)+')">‹ Prev</button><span>Page '+PAGE+' of '+pages+'</span><button '+(PAGE>=pages?'disabled':'')+' onclick="goPage('+(PAGE+1)+')">Next ›</button><label>Rows per page <select onchange="setPS(this.value)">'+[25,50,100,250].map(function(n){return '<option '+(n===PSIZE?'selected':'')+'>'+n+'</option>';}).join('')+'</select></label>';
+  var h='<button '+(PAGE<=1?'disabled':'')+' onclick="goPage('+(PAGE-1)+')">‹ Prev</button><span>Page '+PAGE+' of '+pages+'</span><button '+(PAGE>=pages?'disabled':'')+' onclick="goPage('+(PAGE+1)+')">Next ›</button><label>'+(LVL==='items'?'Items per page':'Rows per page')+' <select onchange="setPS(this.value)">'+[25,50,100,250].map(function(n){return '<option '+(n===PSIZE?'selected':'')+'>'+n+'</option>';}).join('')+'</select></label>';
   document.getElementById('pager1').innerHTML=h; document.getElementById('pager2').innerHTML=h;
 }
 function goPage(p){ PAGE=p; apply(false); }
 function setPS(v){ PSIZE=Number(v); PAGE=1; apply(false); }
 function baseRows(){ return ALLROWS.filter(function(r){ return SEL_P.has(r.project); }); }
+function baseItems(){ return ALLITEMS.filter(function(it){ return SEL_P.has(it.project); }); }
 function apply(refilter){
+  if(LVL==='items'){
+    var ibase=baseItems();
+    if(refilter!==false){ FILTERED=sortItems(applyItemFilters(ibase,currentF()),ISORTKEY,ISORTDIR); }
+    else { FILTERED=sortItems(FILTERED,ISORTKEY,ISORTDIR); }
+    var itotal=ibase.length;
+    document.getElementById('count').innerHTML='<span style="direction:rtl;unicode-bidi:isolate">عدد النتائج '+FILTERED.length.toLocaleString('en-US')+' من '+itotal.toLocaleString('en-US')+'</span> · '+FILTERED.length.toLocaleString('en-US')+' results of '+itotal.toLocaleString('en-US')+' items';
+    renderHead(); renderPager();
+    var istart=(PAGE-1)*PSIZE;
+    document.getElementById('tbody').innerHTML=FILTERED.slice(istart,istart+PSIZE).map(itemHTML).join('')||'<tr><td colspan="12">No items match these filters · <span class="ar">لا نتائج مطابقة</span></td></tr>';
+    syncURL();
+    return;
+  }
   var base=baseRows();
   if(refilter!==false){ FILTERED=sortRows(applyFilters(base,currentF()),SORTKEY,SORTDIR); }
   else { FILTERED=sortRows(FILTERED,SORTKEY,SORTDIR); }
@@ -406,12 +515,14 @@ function apply(refilter){
   syncURL();
 }
 function exportCSV(){
-  var blob=new Blob(['\ufeff'+buildCSV(FILTERED)],{type:'text/csv;charset=utf-8'});
-  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='tracking-filtered-'+FILTERED.length+'.csv'; a.click(); URL.revokeObjectURL(a.href);
+  var isItems=(LVL==='items');
+  var blob=new Blob(['\ufeff'+(isItems?buildItemCSV(FILTERED):buildCSV(FILTERED))],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='tracking-'+(isItems?'items':'filtered')+'-'+FILTERED.length+'.csv'; a.click(); URL.revokeObjectURL(a.href);
 }
 function printAll(){
-  var cap=3000, rows=FILTERED.slice(0,cap);
-  document.getElementById('printarea').innerHTML='<h2>TRACKING — filtered rows '+FILTERED.length.toLocaleString('en-US')+(FILTERED.length>cap?' (printing first '+cap.toLocaleString('en-US')+')':'')+'</h2><table class="data"><thead><tr>'+COLS.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(rowHTML).join('')+'</tbody></table>';
+  var cap=3000, rows=FILTERED.slice(0,cap), isItems=(LVL==='items');
+  var cols=isItems?ICOLS:COLS, render=isItems?itemHTML:rowHTML;
+  document.getElementById('printarea').innerHTML='<h2>TRACKING — filtered '+(isItems?'items':'rows')+' '+FILTERED.length.toLocaleString('en-US')+(FILTERED.length>cap?' (printing first '+cap.toLocaleString('en-US')+')':'')+'</h2><table class="data"><thead><tr>'+cols.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(render).join('')+'</tbody></table>';
   window.print();
 }
 function preset(k){
@@ -426,7 +537,7 @@ function resetFilters(){
   ['f-rf','f-rt','f-pf','f-pt','f-wmin','f-q'].forEach(function(id){document.getElementById(id).value='';});
   updatePicked();
   SEL_P=new Set(ALL_PROJECTS); SEL_L=null; MULTI=false; LAST_P=null;
-  SORTKEY='recv'; SORTDIR='desc'; PAGE=1;
+  SORTKEY='recv'; SORTDIR='desc'; ISORTKEY='lreply'; ISORTDIR='desc'; PAGE=1;
   renderProjectChips(); renderLogChips(); refreshFilterOptions();
   ensureLoaded().then(function(){apply();});
 }
@@ -458,21 +569,38 @@ function loadProject(p){
     });});
   }, Promise.resolve()).then(function(){ LOADED[p]=true; });
 }
+function loadItemsProject(p){
+  if(LOADED_I[p]) return Promise.resolve();
+  var m=META.projects[p], files=Object.values(m.items_chunks);
+  return files.reduce(function(chain,fn){
+    return chain.then(function(){ return fetch('data/'+fn).then(function(r){return r.json();}).then(function(d){
+      Object.keys(d.items).forEach(function(k){
+        var it=d.items[k];
+        var hay=(it.ref+' '+(it.desc||'')+' '+(it.act||''));
+        (it.revisions||[]).forEach(function(rv){ (rv.lines||[]).forEach(function(ln){ hay+=' '+(ln.desc||'')+' '+(ln.act||''); }); });
+        ALLITEMS.push({key:k,project:p,log:it.log,disc:discLabel(it.disc),bldg:it.bldg,ref:it.ref,desc:it.desc,act:it.act,status:it.status,code:it.code,code_raw:it.code_raw,rev:it.rev,revs:it.revs,open:it.open,wdays:it.wdays,esc:it.esc?1:0,frecv:it.first_recv,lreply:it.last_reply,files:it.files,sheets:it.sheets,revisions:it.revisions,_hay:hay.toLowerCase()});
+      });
+    });});
+  }, Promise.resolve()).then(function(){ LOADED_I[p]=true; });
+}
+function loadedMsg(){
+  document.getElementById('loadmsg').textContent='Data loaded · '+(LVL==='items'?baseItems().length.toLocaleString('en-US')+' items':baseRows().length.toLocaleString('en-US')+' rows');
+}
 function ensureLoaded(){
   var projs=Array.from(SEL_P), done=0;
-  var need=projs.filter(function(p){return !LOADED[p];});
-  if(!need.length){ document.getElementById('loadmsg').textContent='Data loaded · '+baseRows().length.toLocaleString('en-US')+' rows'; document.getElementById('prog').style.width='100%'; return Promise.resolve(); }
+  var need=projs.filter(function(p){return LVL==='items'?!LOADED_I[p]:!LOADED[p];});
+  if(!need.length){ loadedMsg(); document.getElementById('prog').style.width='100%'; return Promise.resolve(); }
   return need.reduce(function(chain,p){
     return chain.then(function(){
       document.getElementById('loadmsg').textContent='Loading '+p+' data… · جاري تحميل بيانات '+p;
-      return loadProject(p).then(function(){ done++; document.getElementById('prog').style.width=Math.round(done/need.length*100)+'%'; });
+      return (LVL==='items'?loadItemsProject(p):loadProject(p)).then(function(){ done++; document.getElementById('prog').style.width=Math.round(done/need.length*100)+'%'; });
     });
-  }, Promise.resolve()).then(function(){
-    document.getElementById('loadmsg').textContent='Data loaded · '+baseRows().length.toLocaleString('en-US')+' rows';
-  });
+  }, Promise.resolve()).then(function(){ loadedMsg(); });
 }
 function initFromURL(){
   var q=qs();
+  if(q.get('lvl')==='items') LVL='items';
+  renderLevel();
   var projs=(q.get('p')||'').split(',').filter(function(x){return ALL_PROJECTS.indexOf(x)>=0;});
   if(projs.length){ SEL_P=new Set(projs);
     if(projs.length>1 && projs.length<ALL_PROJECTS.length){ MULTI=true; LAST_P=projs[projs.length-1]; }
@@ -488,7 +616,8 @@ function initFromURL(){
   if(q.get('rev')) document.getElementById('f-rev').value=q.get('rev');
   ['rf','rt','pf','pt','wmin','q'].forEach(function(k){ if(q.get(k)) document.getElementById('f-'+k).value=q.get(k); });
   updatePicked();
-  if(q.get('sort')) SORTKEY=q.get('sort'); if(q.get('dir')) SORTDIR=q.get('dir');
+  if(q.get('sort')){ if(LVL==='items') ISORTKEY=q.get('sort'); else SORTKEY=q.get('sort'); }
+  if(q.get('dir')){ if(LVL==='items') ISORTDIR=q.get('dir'); else SORTDIR=q.get('dir'); }
   if(q.get('page')) PAGE=Number(q.get('page'))||1; if(q.get('ps')) PSIZE=Number(q.get('ps'))||50;
 }
 setupDateFields();

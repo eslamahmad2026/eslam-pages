@@ -205,6 +205,53 @@ function buildCSV(rows){
   });
   return lines.join('\n');
 }
+/* Items mode (بنود): status/code are the item's current (final) status and code.
+   REV and date filters match an item when ANY of its revisions matches. */
+function itemStatusMatch(it, st){
+  if(!st) return true;
+  if(st==='escalated') return it.esc===1 || it.esc===true;
+  return it.status===st;
+}
+function applyItemFilters(items, F){
+  var q=(F.q||'').toLowerCase();
+  return items.filter(function(it){
+    if(F.logs && F.logs.length && F.logs.indexOf(it.log)<0) return false;
+    if(F.disc && it.disc!==F.disc) return false;
+    if(F.bldg && it.bldg!==F.bldg) return false;
+    if(!itemStatusMatch(it, F.status)) return false;
+    if(F.code && (it.code||'(blank)')!==F.code) return false;
+    var revs=it.revisions||[];
+    if(F.rev!=='' && F.rev!=null && !revs.some(function(rv){return String(rv.rev)===String(F.rev);})) return false;
+    if(F.rf && !revs.some(function(rv){return rv.recv && rv.recv>=F.rf;})) return false;
+    if(F.rt && !revs.some(function(rv){return rv.recv && rv.recv<=F.rt;})) return false;
+    if(F.pf && !revs.some(function(rv){return rv.reply && rv.reply>=F.pf;})) return false;
+    if(F.pt && !revs.some(function(rv){return rv.reply && rv.reply<=F.pt;})) return false;
+    if(F.wmin!=='' && F.wmin!=null && (it.wdays==null || it.wdays<Number(F.wmin))) return false;
+    if(q && (it._hay||'').indexOf(q)<0) return false;
+    return true;
+  });
+}
+function sortItems(items, key, dir){
+  var sgn = dir==='asc'?1:-1;
+  function val(it){
+    if(key==='revs') return it.revs==null?0:it.revs;
+    if(key==='wdays') return it.wdays==null?-1e9:it.wdays;
+    return it[key]==null?'':it[key];
+  }
+  return items.slice().sort(function(a,b){
+    var va=val(a), vb=val(b);
+    if(va<vb) return -1*sgn; if(va>vb) return 1*sgn;
+    return a.ref<b.ref?-1:(a.ref>b.ref?1:0);
+  });
+}
+function buildItemCSV(items){
+  var head=['Project','Log','Discipline','Building','REF','Revisions','Last REV','Description','First received','Last reply','Final code','Code raw','Status class','Waiting days','Escalated','Source files','Sheets'];
+  var lines=[head.join(',')];
+  items.forEach(function(it){
+    lines.push([it.project,it.log,discLabel(it.disc),it.bldg,it.ref,it.revs,it.rev,it.desc,it.frecv||'',it.lreply||'',it.code||'',it.code_raw||it.code||'',it.status,it.wdays==null?'':it.wdays,it.esc?'مصعّد':'',(it.files||[]).join(' | '),(it.sheets||[]).join(' | ')].map(csvCell).join(','));
+  });
+  return lines.join('\n');
+}
 /*FILTER-LOGIC-END*/
 
 var META=null; function discLabel(d){return (!d||d==='Unknown')?'—':d;}
