@@ -255,6 +255,7 @@ var ALL_PROJECTS=['SERRANO','ELEVEN','ATIKA','TALAH','LAMBORGHINI'];
 var SEL_P=new Set(ALL_PROJECTS), SEL_L=null, MULTI=false, LAST_P=null; /* null = all logs; MULTI = multi-project mode */
 var COLS=[['project','Project'],['log','Log'],['disc','Discipline'],['bldg','Building'],['ref','REF (full)'],['rev','REV'],['desc','Description'],['act','Activity'],['recv','Received'],['reply','Reply'],['code','Code'],['days','Reply / Waiting days'],['src','Source']];
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function discLabel(d){return (!d||d==='Unknown')?'—':d;}
 function chip(r){
   var c=r.code||'', cls='cOTH', label=c;
   if(r.status==='approved') cls=(c==='A'?'cA':'cB');
@@ -430,7 +431,7 @@ function fillSelect(id, vals, keep){
 function refreshFilterOptions(){
   var discs={}, bldgs={}, codes={}, revs={};
   SEL_P.forEach(function(p){ var m=META.projects[p]; if(!m) return;
-    Object.keys(m.disciplines).forEach(function(x){discs[x]=1;});
+    Object.keys(m.disciplines).forEach(function(x){ if(x && x!=='Unknown') discs[x]=1; });
     m.buildings.forEach(function(x){bldgs[x]=1;}); Object.keys(m.codes).forEach(function(x){codes[x]=1;});
     m.revs.forEach(function(x){revs[x]=1;}); });
   fillSelect('f-disc',Object.keys(discs).sort(),true);
@@ -444,7 +445,7 @@ function loadProject(p){
   return files.reduce(function(chain,fn){
     return chain.then(function(){ return fetch('data/'+fn).then(function(r){return r.json();}).then(function(d){
       d.rows.forEach(function(a){
-        ALLROWS.push({project:p,log:a[0],disc:a[1],bldg:a[2],ref:a[3],rev:a[4],desc:a[5],act:a[6],recv:a[7],reply:a[8],code:a[9],code_raw:a[10],status:a[11],rdays:a[12],wdays:a[13],esc:a[14],file:d.files[a[15]],sheet:a[16],srow:a[17],key:a[18]});
+        ALLROWS.push({project:p,log:a[0],disc:discLabel(a[1]),bldg:a[2],ref:a[3],rev:a[4],desc:a[5],act:a[6],recv:a[7],reply:a[8],code:a[9],code_raw:a[10],status:a[11],rdays:a[12],wdays:a[13],esc:a[14],file:d.files[a[15]],sheet:a[16],srow:a[17],key:a[18]});
       });
     });});
   }, Promise.resolve()).then(function(){ LOADED[p]=true; });
@@ -472,7 +473,7 @@ function initFromURL(){
   var logs=(q.get('log')||'').split(',').filter(Boolean);
   if(logs.length) SEL_L=new Set(logs);
   renderProjectChips(); renderLogChips(); refreshFilterOptions();
-  if(q.get('disc')) document.getElementById('f-disc').value=q.get('disc');
+  if(q.get('disc') && q.get('disc')!=='Unknown') document.getElementById('f-disc').value=q.get('disc');
   if(q.get('bldg')) document.getElementById('f-bldg').value=q.get('bldg');
   if(q.get('st')) document.getElementById('f-status').value=q.get('st');
   if(q.get('code')) document.getElementById('f-code').value=q.get('code');

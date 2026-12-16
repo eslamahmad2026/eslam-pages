@@ -117,6 +117,7 @@ var META=null, LOADED={}, ROWS=[], ITEMS=[], TAB='open', LEVEL='items', PAGE=1, 
 var ALL_PROJECTS=['SERRANO','ELEVEN','ATIKA','TALAH','LAMBORGHINI'];
 var SEL_P=new Set(ALL_PROJECTS), MULTI=false, LAST_P=null;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function discLabel(d){return (!d||d==='Unknown')?'—':d;}
 function renderChips(){ var all=SEL_P.size===5;
  document.getElementById('pchips').innerHTML='<button class="pchipbtn all'+(all?' on':'')+'" aria-pressed="'+all+'" onclick="pickAll()">الكل · All</button>'+ALL_PROJECTS.map(function(p){var on=SEL_P.has(p);return '<button class="pchipbtn'+(on?' on':'')+'" data-proj="'+p+'" aria-pressed="'+on+'" onclick="pickP(\''+p+'\')">'+(on?'✓ ':'')+p+'</button>';}).join('')+'<button class="pchipbtn multi'+(MULTI?' on':'')+'" aria-pressed="'+MULTI+'" onclick="toggleMultiP()">'+(MULTI?'✓ ':'+ ')+'اختيار أكثر من مشروع</button>'; }
 function pickAll(){ SEL_P=new Set(ALL_PROJECTS); MULTI=false; LAST_P=null; renderChips(); ensure().then(apply); }
@@ -134,9 +135,9 @@ function loadProject(p){
  if(LOADED[p]) return Promise.resolve();
  var m=META.projects[p];
  var jobs=Object.values(m.rows_chunks).map(function(fn){ return fetch('data/'+fn).then(function(r){return r.json();}).then(function(d){
-   d.rows.forEach(function(a){ ROWS.push({project:p,log:a[0],disc:a[1],bldg:a[2],ref:a[3],rev:a[4],desc:a[5],act:a[6],recv:a[7],reply:a[8],code:a[9],code_raw:a[10],status:a[11],rdays:a[12],wdays:a[13],esc:a[14],file:d.files[a[15]],sheet:a[16],srow:a[17],key:a[18]}); }); }); });
+   d.rows.forEach(function(a){ ROWS.push({project:p,log:a[0],disc:discLabel(a[1]),bldg:a[2],ref:a[3],rev:a[4],desc:a[5],act:a[6],recv:a[7],reply:a[8],code:a[9],code_raw:a[10],status:a[11],rdays:a[12],wdays:a[13],esc:a[14],file:d.files[a[15]],sheet:a[16],srow:a[17],key:a[18]}); }); }); });
  jobs=jobs.concat(Object.values(m.items_chunks).map(function(fn){ return fetch('data/'+fn).then(function(r){return r.json();}).then(function(d){
-   Object.keys(d.items).forEach(function(k){ var it=d.items[k]; it.key=k; ITEMS.push(it); }); }); }));
+   Object.keys(d.items).forEach(function(k){ var it=d.items[k]; it.key=k; it.disc=discLabel(it.disc); it.discs=(it.discs||[]).map(discLabel); ITEMS.push(it); }); }); }));
  return Promise.all(jobs).then(function(){ LOADED[p]=true; });
 }
 function ensure(){ var need=Array.from(SEL_P).filter(function(p){return !LOADED[p];});

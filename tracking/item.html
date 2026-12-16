@@ -198,7 +198,7 @@ function buildCSV(rows){
 }
 /*FILTER-LOGIC-END*/
 
-var META=null;
+var META=null; function discLabel(d){return (!d||d==='Unknown')?'—':d;}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function chip(code, raw, status){
   var cls='cOTH', label=code||'';
@@ -229,7 +229,7 @@ function render(it, all){
   var wait = it.open ? (' · <span class="nw">Waiting '+(it.wdays==null?'—':it.wdays+' days')+'</span>'+(it.esc?' <span class="chip cESC">مصعّد</span>':'')) : '';
   var filesHtml=it.files.map(function(f){ return esc(f)+driveLink(f); }).join(' · ');
   var h='<h1><span class="ref" style="font-size:22px">'+esc(it.ref)+'</span></h1>';
-  h+='<p class="sub">'+esc(it.project)+' · '+esc(it.log)+' · '+esc(it.disc)+(it.bldg?' · Building '+esc(it.bldg):'')+' · <span class="nw">Revisions '+it.revs+'</span></p>';
+  h+='<p class="sub">'+esc(it.project)+' · '+esc(it.log)+' · '+esc(discLabel(it.disc))+(it.bldg?' · Building '+esc(it.bldg):'')+' · <span class="nw">Revisions '+it.revs+'</span></p>';
   h+='<div class="banner"><b>'+openTxt+'</b> · '+chip(it.code,it.code_raw,it.status)+' <span class="nw">'+esc(statusLabel(it.status))+'</span>'+wait+'<br><span style="font-size:13px">Current REV '+esc(it.rev)+' · First received '+esc(it.first_recv||'—')+' · Last reply '+esc(it.last_reply||'—')+'</span></div>';
   h+='<div class="kv"><div class="stat"><div class="k">Description · الوصف</div><div class="d" style="font-size:14px;color:var(--ink)">'+esc(it.desc||'—')+'</div></div>';
   h+='<div class="stat"><div class="k">Activity · النشاط</div><div class="d" style="font-size:14px;color:var(--ink)">'+esc(it.act||'—')+'</div></div>';
@@ -263,7 +263,7 @@ function render(it, all){
   h+='<h2>Related items · <span class="ar">بنود ذات صلة</span></h2>';
   if(rel.length){
     h+='<div class="panel"><table><thead><tr><th>REF (full)</th><th>Log · Discipline · Building</th><th>Status</th><th>Why related</th></tr></thead><tbody>';
-    rel.slice(0,12).forEach(function(x){ h+='<tr><td><a href="item.html?key='+encodeURIComponent(x.k)+'"><span class="ref">'+esc(x.o.ref)+'</span></a><br><span class="note">'+esc(x.o.desc)+'</span></td><td>'+esc(x.o.log)+' · '+esc(x.o.disc)+' · '+esc(x.o.bldg||'—')+'</td><td>'+chip(x.o.code,x.o.code_raw,x.o.status)+'</td><td class="note">'+esc(x.why)+'</td></tr>'; });
+    rel.slice(0,12).forEach(function(x){ h+='<tr><td><a href="item.html?key='+encodeURIComponent(x.k)+'"><span class="ref">'+esc(x.o.ref)+'</span></a><br><span class="note">'+esc(x.o.desc)+'</span></td><td>'+esc(x.o.log)+' · '+esc(discLabel(x.o.disc))+' · '+esc(x.o.bldg||'—')+'</td><td>'+chip(x.o.code,x.o.code_raw,x.o.status)+'</td><td class="note">'+esc(x.why)+'</td></tr>'; });
     h+='</tbody></table><p class="note">Related items match on building, discipline and activity text, because direct REF links between logs stand at 2 REFs in the source. Same-REF items across disciplines (ATIKA Civil and Survey IR) are real cross-discipline links.</p></div>';
   } else {
     h+='<div class="panel"><p class="note">No related item shares this REF, or the same building and activity, in '+esc(it.project)+'. Cross-discipline matching runs on building, discipline and activity text, because direct REF links between logs stand at 2 REFs in the source.</p></div>';
