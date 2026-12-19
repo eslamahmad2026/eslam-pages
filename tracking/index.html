@@ -1,195 +1,356 @@
-<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D0E11"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>(function(){try{var t=localStorage.getItem("tracking-theme");if(!t){t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();</script><title>TRACKING — Home</title><style>:root{--bg:#0D0E11;--card:#16181D;--card2:#1A1C21;--ink:#f2ead2;--mut:#A9A49A;--acc:#c9a227;--acc2:#e8c85a;--line:#26292F;--good:#3ecf8e;--mid:#e8c85a;--bad:#ff7a7a;--open:#ffb35c;--barbg:#23262D;--head:#101216;--tablehead:#1E2026;--shadow:0 10px 30px rgba(0,0,0,.45);}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 80% -10%,#1C1E24 0%,transparent 60%),linear-gradient(180deg,#0D0E11,#101216);;min-height:100vh}
-a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1240px;margin:0 auto;padding:0 22px 40px}
-header.top{background:var(--head);color:#fff;border-bottom:3px solid var(--acc)}
-header.top .in{max-width:1240px;margin:0 auto;padding:16px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:4px;font-weight:700}
-.brand small{display:block;font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;font-size:12px;letter-spacing:1px;font-weight:400;opacity:.85;margin-top:2px}
-nav a{color:#fff;opacity:.88;margin-left:14px;font-size:13.5px}nav a.on{opacity:1;border-bottom:2px solid var(--acc2);padding-bottom:2px;font-weight:700}
-.topline{font-size:15px;margin:18px 2px 4px}.topline .ar{color:var(--mut)}
-h1{font-family:Georgia,serif;font-size:30px;margin:6px 2px 4px}h2{font-family:Georgia,serif;font-size:21px;margin:26px 2px 10px;border-bottom:2px solid var(--acc);padding-bottom:6px}
-.sub{color:var(--mut);font-size:13px;margin:2px}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:14px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:10px;padding:14px;box-shadow:var(--shadow)}
-.stat .k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}.stat .v{font-size:25px;font-weight:800;margin:4px 0 2px}.stat .d{font-size:12.5px;color:var(--mut);line-height:1.6}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
-.pcard h3{margin:0 0 2px;font-family:Georgia,serif;font-size:19px;letter-spacing:1px}
-.rank{display:inline-block;background:var(--acc);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:2px 9px;margin-bottom:8px}
-.big{font-size:23px;font-weight:800}.frac{font-size:12.5px;color:var(--mut)}.rows{font-size:13.5px;line-height:1.9;margin-top:8px}.nw{white-space:nowrap}
-.bar{height:10px;background:var(--barbg);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--tablehead);text-align:left;padding:9px 10px;border-bottom:2px solid var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
-td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}tr:hover td{background:var(--card2)}
-.ref{font-family:'Courier New',monospace;font-weight:700;font-size:12.5px;word-break:break-all}
-.chip{display:inline-block;border-radius:14px;padding:2px 10px;font-weight:800;font-size:12px;color:#fff;white-space:nowrap}
-.cA{background:var(--good)}.cB{background:#1f9d7a}.cBC{background:var(--mid)}.cC{background:var(--bad)}.cUR{background:var(--open)}.cBL{background:#8a8a8a}.cDE{background:#6b5ca5}.cESC{background:var(--bad)}
-.note{font-size:12.5px;color:var(--mut);line-height:1.7}
-.searchbox{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.searchbox input{flex:1;min-width:260px;padding:12px 14px;border:1.5px solid var(--acc);border-radius:9px;font-size:15px;background:var(--card);color:var(--ink)}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:13.5px}.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
-.rankrow{display:grid;grid-template-columns:150px 1fr 190px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}.rankrow .bar{margin:0}
-.tl{position:relative;margin:10px 0 0 14px;padding-left:26px;border-left:3px solid var(--acc)}
-.tl .ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:0 0 12px;box-shadow:var(--shadow)}
-.tl .ev:before{content:'';position:absolute;left:-35px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
-.banner{border-radius:12px;padding:16px 18px;color:#fff;background:linear-gradient(90deg,var(--acc2),var(--acc));box-shadow:var(--shadow);margin:12px 0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:820px){.grid2{grid-template-columns:1fr}.rankrow{grid-template-columns:110px 1fr 140px}}
-footer{border-top:2px solid var(--acc);margin-top:30px;padding:16px 4px;font-size:13px;color:var(--mut);text-align:center}
-.ar{direction:rtl;unicode-bidi:embed}
-@media print{header.top nav,.searchbox,.btn{display:none}body{background:#fff}.panel,.pcard,.stat{box-shadow:none;break-inside:avoid}}
-</style>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="navy"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACKING — Items</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A101F">
+<link rel="icon" href="icon-192.png">
 <style>
-:root{--acc:#C9A86A;--acc2:#DCC08A;--mid:#C9A86A;--accdark:#A98F63}
-/* Dark theme: charcoal black + champagne (PENDING look, slightly darker; Eslam 2026-12-15: «اجعله بهذا التصميم ولكن اغمق قليلا») */
-:root,html[data-theme="dark"]{--bg:#0D0E11;--card:#16181D;--card2:#1A1C21;--ink:#F2EAD2;--mut:#A9A49A;--line:#26292F;--good:#3ECF8E;--bad:#FF7A7A;--open:#FFB35C;--barbg:#23262D;--head:#101216;--tablehead:#1E2026;--shadow:0 10px 30px rgba(0,0,0,.5)}
-html[data-theme="dark"] body{background:radial-gradient(1200px 600px at 80% -10%,#1C1E24 0%,transparent 60%),linear-gradient(180deg,#0D0E11,#101216)}
-html[data-theme="dark"] .dialog{background:rgba(0,0,0,.62)}
-html[data-theme="light"]{--bg:#f4f6fb;--card:#ffffff;--card2:#eef2fa;--ink:#14264f;--mut:#5a6b8c;--acc:#A98F63;--acc2:#1d4e9e;--mid:#A98F63;--line:#d5deee;--good:#1c8a5a;--bad:#c0392b;--open:#b96a00;--barbg:#e3eaf6;--head:#123a7d;--tablehead:#e8eef9;--shadow:0 8px 24px rgba(20,38,79,.12)}
+:root{--sel1:#23A873;--sel2:#177A52;--selb:#2FD08F}
+html[data-theme="charcoal"]{--bg:#0D0E11;--bg2:#14151A;--panel:#16181D;--panel2:#1E2026;--line:#2A2C33;--line2:#3A3D47;--ink:#EDE9DF;--mut:#B8B2A4;--faint:#8F897B;--acc:#C9A86A;--accink:#14151A;--input:#1E2026}
+html[data-theme="navy"]{--bg:#0A101F;--bg2:#0D1730;--panel:#101A30;--panel2:#16223D;--line:#22325A;--line2:#2E4472;--ink:#EAF0FF;--mut:#A9B8D8;--faint:#7E8FB5;--acc:#D9B45C;--accink:#101A30;--input:#16223D}
+html[data-theme="teal"]{--bg:#0C1417;--bg2:#0F1D21;--panel:#122027;--panel2:#182B33;--line:#23404A;--line2:#2F5561;--ink:#E6F2F0;--mut:#A7C4BE;--faint:#7FA39B;--acc:#2EC4B6;--accink:#0C1417;--input:#182B33}
+html[data-theme="copper"]{--bg:#131110;--bg2:#1A1614;--panel:#1C1917;--panel2:#26211E;--line:#38302B;--line2:#4A3F37;--ink:#F3EDE6;--mut:#C9BBA9;--faint:#A08E7B;--acc:#E08A4C;--accink:#1C1917;--input:#26211E}
+html[data-theme="light"]{--bg:#eef2fa;--bg2:#f7f9fd;--panel:#ffffff;--panel2:#eef2fa;--line:#d5deee;--line2:#b9c8e4;--ink:#14264f;--mut:#5a6b8c;--faint:#7d8dab;--acc:#A98F63;--accink:#14264f;--input:#ffffff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:15px}
 html[data-theme="light"] body{background:linear-gradient(180deg,#f7f9fd,#eef2fa)}
-html[data-theme="light"] .btn{color:#14264f}
-html[data-theme="light"] .chip.cUR{background:#f7e3c3;color:#7a4b00}
-html[data-theme="light"] .chip.cESC{background:#f6cfcf;color:#8c1d1d}
-html[data-theme="light"] .chip.cA{background:#cdeedd;color:#0d5c39}
-html[data-theme="light"] .chip.cB{background:#d7ecd9;color:#1c5c2e}
-html[data-theme="light"] .chip.cC{background:#f6d5d5;color:#8c1d1d}
-html[data-theme="light"] .chip.cBC{background:#f3e6c8;color:#6d5310}
-html[data-theme="light"] .chip.cBL{background:#e6e2f5;color:#4a3f8f}
-html[data-theme="light"] .chip.cDE{background:#e2e6ee;color:#3c4a63}
-html[data-theme="light"] .chip.cRESP,html[data-theme="light"] .chip.cCLO{background:#d9e8f7;color:#14457d}
-.wrap{max-width:none;margin:0 auto;padding:0 14px 40px}
-header.top .in{max-width:none;margin:0 auto;padding:14px 14px}
-.btn{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border:1px solid #A98F63;font-weight:700}
-.btn:hover{filter:brightness(1.05)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.hactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hbtn{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border:1px solid #A98F63;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
-.hbtn:hover{filter:brightness(1.06)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
-.chipbtn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:600}
-.chipbtn.on{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border-color:#A98F63;font-weight:800}
-.chipbtn.all{border-style:dashed}
-.chipbtn.all.on{border-style:solid}
-/* Project chips (Eslam 2026-12-15): selected = emerald, unselected = champagne gold outline, All = neutral dark */
-.pchipbtn{border:1.5px solid #A98F63;background:var(--card2);color:#DCC08A;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:700}
-.pchipbtn:hover{border-color:#C9A86A;color:#F2EAD2}
-.pchipbtn.on{background:linear-gradient(180deg,#23A873,#177A52);color:#FFFFFF;border-color:#2FBF8F;font-weight:800;box-shadow:0 0 0 2px rgba(47,191,143,.35),0 0 14px rgba(47,191,143,.35);text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.pchipbtn.all{border:1.5px dashed var(--line);background:var(--card2);color:var(--ink)}
-.pchipbtn.all.on{background:linear-gradient(180deg,#23A873,#177A52);color:#FFFFFF;border:1.5px solid #2FBF8F;box-shadow:0 0 0 2px rgba(47,191,143,.35),0 0 14px rgba(47,191,143,.35);text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.pchipbtn.multi{border:1.5px solid var(--line);background:transparent;color:var(--mut)}
-.pchipbtn.multi.on{border-color:#2FBF8F;color:#2FBF8F;background:rgba(47,191,143,.12);box-shadow:0 0 0 2px rgba(47,191,143,.25)}
-html[data-theme="light"] .pchipbtn{color:#8A6D35;background:#FFFFFF}
-html[data-theme="light"] .pchipbtn:hover{color:#6D5310}
-html[data-theme="light"] .pchipbtn.on,html[data-theme="light"] .pchipbtn.all.on{background:linear-gradient(180deg,#23A873,#177A52);color:#FFFFFF}
-html[data-theme="light"] .pchipbtn.all{color:var(--ink);background:var(--card2)}
-html[data-theme="light"] .pchipbtn.multi{color:var(--mut);background:transparent}
-html[data-theme="light"] .pchipbtn.multi.on{color:#177A52}
-.hint{font-size:12px;color:var(--mut);margin:4px 0 0}
-.tscroll{max-height:74vh;overflow:auto}
-table.data{width:100%;border-collapse:separate;border-spacing:0}
-table.data thead th{position:sticky;top:0;background:var(--tablehead);z-index:5}
-table.data td.refcell,table.data td .ref{white-space:nowrap}
-table.data td.desc{min-width:340px;max-width:620px;white-space:normal;line-height:1.45}
-table.data td.act{max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-table.data td.src{max-width:230px;font-size:11.5px;line-height:1.4}
-table.data th:nth-child(1),table.data td:nth-child(1){position:sticky;left:0;background:var(--card);z-index:4}
-table.data th:nth-child(2),table.data td:nth-child(2){position:sticky;left:92px;background:var(--card);z-index:4}
-table.data thead th:nth-child(1),table.data thead th:nth-child(2){background:var(--tablehead);z-index:6}
-.nw{white-space:nowrap}
-.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
-.toolbar .sp{flex:1}
-.pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
-.rankrow{display:grid;grid-template-columns:170px 1fr 210px;gap:12px;align-items:center;margin:8px 0}
-.rankrow .bl{font-weight:700;font-size:13.5px}
-.rankrow .bt{height:12px;background:var(--barbg);border-radius:6px;overflow:hidden}
-.rankrow .bt i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:6px}
-.rankrow .bv{font-size:13px;color:var(--mut)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.tabbtn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:700;font-size:14px}
-.tabbtn.on{background:linear-gradient(180deg,#DCC08A,#C9A86A);color:#14151A;border-color:#A98F63}
-.dialog{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;z-index:50}
-.dialog.open{display:flex}
-.dialog .box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:520px;width:92%;padding:22px;box-shadow:var(--shadow)}
-.dialog h3{margin:0 0 10px;font-family:Georgia,serif}
-.dialog p{font-size:14px;line-height:1.8}
-.quickaccess{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;margin-top:18px}
-.quickaccess h2{margin:0 0 8px;font-family:Georgia,serif;color:var(--acc2);font-size:26px}
-.qa-qr{background:#fff;border-radius:14px;padding:10px;line-height:0;box-shadow:0 8px 22px rgba(0,0,0,.28)}
-.qa-qr img{width:100%;height:auto;display:block}
-.qa-scan{margin:0 0 8px;color:var(--mut);font-size:14px;line-height:1.7}
-.qa-url{margin:0 0 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
-.qa-url a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc)}
-.qa-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.qa-msg{color:var(--good);font-weight:700;font-size:13px}
-@media(max-width:640px){.quickaccess{grid-template-columns:1fr}.qa-qr{max-width:220px}}
-@media print{.hactions,.tabs,.qa-actions{display:none!important}.quickaccess{break-inside:avoid}}
-</style></head><body>
-<header class="top"><div class="in"><div class="brand">TRACKING<small>Consultant logs only · New Plan <span class="ar">مشروعات</span> · New Administrative Capital · Charcoal · فحمي · Consultant Logs</small></div><nav><a href="index.html" class="on">Home</a><a href="serrano.html" class="">SERRANO</a><a href="eleven.html" class="">ELEVEN</a><a href="atika.html" class="">ATIKA</a><a href="talah.html" class="">TALAH</a><a href="lamborghini.html" class="">LAMBORGHINI</a><a href="data.html" class="">Data · <span class="ar">البيانات</span></a><a href="sections.html" class="">Sections · <span class="ar">الأقسام</span></a><a href="worklists.html" class="">Work Lists · <span class="ar">قوائم العمل</span></a></nav><div class="hactions"><button class="hbtn" id="themeBtn" onclick="toggleTheme()">فاتح / Light</button><button class="hbtn" id="refreshBtn" onclick="requestRefresh()" title="بعد تحديث الشيتات على Drive اضغط هنا لبدء تحديث الموقع فورًا">تحديث الآن ⟳</button><span id="refreshMsg" aria-live="polite" style="font-size:12.5px;color:var(--mut)"></span><button class="hbtn" id="installBtn" onclick="installApp()">تثبيت التطبيق</button></div></div></header>
-<div class="wrap"><p class="topline">This page shows every consultant submittal across the five New Plan projects. <span class="ar">كل تقديمات الاستشاري في مشروعات New Plan الخمسة</span></p>
-<h1>Five projects at a glance</h1>
-<p class="sub">Approval = (A + B) ÷ decided on A/B/C-family logs; decided excludes UR, blank codes and D/E/W. RFI/RFP carry their own response rate. Differences are shown in points only.</p>
-<div class="hero">
-<div class="stat"><div class="k">Submittals</div><div class="v">85,092</div><div class="d">Cancel-family 358 rows excluded · 50,518 items</div></div>
-<div class="stat"><div class="k">Approval A+B</div><div class="v">86.8%</div><div class="d"><span class="nw">70,872 ÷ 81,611</span> decided · A/B/C-family logs</div></div>
-<div class="stat"><div class="k">Open UR</div><div class="v">886</div><div class="d"><span class="nw">Escalated (&gt;30 days) 28</span> · <span class="nw">under review 836</span></div></div>
-<div class="stat"><div class="k">Avg reply</div><div class="v">7.6 days</div><div class="d">median 4.0 days · 83,158 replies</div></div>
-<div class="stat"><div class="k">Blank code</div><div class="v">465</div><div class="d"><span class="nw">410 <span class="ar">تم الرد — الكود غير مسجل</span></span> · <span class="nw">55 <span class="ar">بلا رد وبلا كود</span></span></div></div>
-</div>
-<div class="panel"><b>Partial approval and response rates:</b> <span class="nw">B/C partial approval 340 rows</span> · <span class="nw">A+B+B/C would read 87.3% (71,212 ÷ 81,611)</span>. <span class="nw">RFI response 97.8% (1,117 ÷ 1,142)</span> · <span class="nw">RFP Closed+Responded 77.7% (548 ÷ 705)</span> with A+B 118 rows on A/B/C-coded RFP sheets. <span class="nw">D 94 · E 212 · W 4</span> stand outside approval, shown by letter as recorded.</div>
-<h2>Projects</h2>
-<div class="cards"><div class="pcard"><span class="rank">Rank 1 by approval</span><h3><a href="talah.html">TALAH</a></h3>
-<div class="big"><span class="nw">Approval 91.6%</span></div><div class="frac"><span class="nw">15,823 ÷ 17,281</span> decided</div><div class="bar"><i style="width:91.6%"></i></div>
-<div class="rows"><span class="nw">Submittals 17,394</span><br><span class="nw">Open UR 97</span> · <span class="nw">escalated 0</span><br><span class="nw">Avg reply 6.2 days</span> · <span class="nw">median 4.0 days</span><br><span class="nw">+4.8 points vs overall 86.8%</span><br><a href="item-talah.html">Item sample: <span class="ref">TAL-NP-KA-ARK-ARCH-BOQ-0029</span></a></div></div><div class="pcard"><span class="rank">Rank 2 by approval</span><h3><a href="serrano.html">SERRANO</a></h3>
-<div class="big"><span class="nw">Approval 87.3%</span></div><div class="frac"><span class="nw">19,432 ÷ 22,270</span> decided</div><div class="bar"><i style="width:87.3%"></i></div>
-<div class="rows"><span class="nw">Submittals 23,026</span><br><span class="nw">Open UR 137</span> · <span class="nw">escalated 14</span><br><span class="nw">Avg reply 7.0 days</span> · <span class="nw">median 4.0 days</span><br><span class="nw">+0.5 points vs overall 86.8%</span><br><a href="item-serrano.html">Item sample: <span class="ref">SER-NP-KA-ARK-ARCH-MTR-0078</span></a></div></div><div class="pcard"><span class="rank">Rank 3 by approval</span><h3><a href="atika.html">ATIKA</a></h3>
-<div class="big"><span class="nw">Approval 86.9%</span></div><div class="frac"><span class="nw">26,981 ÷ 31,053</span> decided</div><div class="bar"><i style="width:86.9%"></i></div>
-<div class="rows"><span class="nw">Submittals 32,224</span><br><span class="nw">Open UR 510</span> · <span class="nw">escalated 1</span><br><span class="nw">Avg reply 8.3 days</span> · <span class="nw">median 4 days</span><br><span class="nw">+0.1 points vs overall 86.8%</span><br><a href="item-atika.html">Item sample: <span class="ref">ATIKA-NP-KH-ARK-Arch-IR-0075</span></a></div></div><div class="pcard"><span class="rank">Rank 4 by approval</span><h3><a href="eleven.html">ELEVEN</a></h3>
-<div class="big"><span class="nw">Approval 78.8%</span></div><div class="frac"><span class="nw">7,412 ÷ 9,407</span> decided</div><div class="bar"><i style="width:78.8%"></i></div>
-<div class="rows"><span class="nw">Submittals 10,596</span><br><span class="nw">Open UR 52</span> · <span class="nw">escalated 6</span><br><span class="nw">Avg reply 7.8 days</span> · <span class="nw">median 5.0 days</span><br><span class="nw">-8.0 points vs overall 86.8%</span><br><a href="item-eleven.html">Item sample: <span class="ref">ELEVEN-NP-KA-ARK-ARCH-BOQ-0093</span></a></div></div><div class="pcard"><span class="rank">Rank 5 by approval</span><h3><a href="lamborghini.html">LAMBORGHINI</a></h3>
-<div class="big"><span class="nw">Approval 76.5%</span></div><div class="frac"><span class="nw">1,224 ÷ 1,600</span> decided</div><div class="bar"><i style="width:76.5%"></i></div>
-<div class="rows"><span class="nw">Submittals 1,852</span><br><span class="nw">Open UR 90</span> · <span class="nw">escalated 7</span><br><span class="nw">Avg reply 15.4 days</span> · <span class="nw">median 12 days</span><br><span class="nw">-10.3 points vs overall 86.8%</span><br><a href="item-lamborghini.html">Item sample: <span class="ref">LAM-NP-KA-ARK-CIVIL-SD-0051</span></a></div></div></div>
-<div class="panel"><h2 style="margin-top:2px">Approval ranking</h2><div class="rankrow"><div><b>TALAH</b></div><div class="bar"><i style="width:91.6%"></i></div><div><span class="nw">91.6%</span> <span class="frac">(15,823 ÷ 17,281)</span></div></div><div class="rankrow"><div><b>SERRANO</b></div><div class="bar"><i style="width:87.3%"></i></div><div><span class="nw">87.3%</span> <span class="frac">(19,432 ÷ 22,270)</span></div></div><div class="rankrow"><div><b>ATIKA</b></div><div class="bar"><i style="width:86.9%"></i></div><div><span class="nw">86.9%</span> <span class="frac">(26,981 ÷ 31,053)</span></div></div><div class="rankrow"><div><b>ELEVEN</b></div><div class="bar"><i style="width:78.8%"></i></div><div><span class="nw">78.8%</span> <span class="frac">(7,412 ÷ 9,407)</span></div></div><div class="rankrow"><div><b>LAMBORGHINI</b></div><div class="bar"><i style="width:76.5%"></i></div><div><span class="nw">76.5%</span> <span class="frac">(1,224 ÷ 1,600)</span></div></div>
-<p class="note">Gap between TALAH 91.6% and LAMBORGHINI 76.5% is <span class="nw">15.1 points</span>. LAMBORGHINI avg reply 15.4 days stands <span class="nw">9.2 days</span> above TALAH 6.2 days.</p></div>
-<h2>Find any item</h2>
-<div class="panel"><div class="searchbox"><input id="q" type="search" placeholder="Search by full REF or description…" oninput="filt()" onkeydown="if(event.key==='Enter')goData()" onkeydown="if(event.key==='Enter')goData()" onkeydown="if(event.key==='Enter')goData()" onkeydown="if(event.key==='Enter')goData()" onkeydown="if(event.key==='Enter')goData()" onkeydown="if(event.key==='Enter')goData()"><button class="btn" onclick="goData()">Search</button><button class="btn ghost" onclick="window.print()">Print / Export</button></div>
-<table><thead><tr><th>REF (full)</th><th>Description</th><th>Project · Log · Sheet</th></tr></thead><tbody><tr class="srow"><td><a href="item-serrano.html"><span class="ref">SER-NP-KA-ARK-ARCH-MTR-0078</span></a></td><td>Tartan for Jogging Trach from Sunshine Company</td><td class="note">SERRANO · MTR · sheet ARCH</td></tr><tr class="srow"><td><a href="item-eleven.html"><span class="ref">ELEVEN-NP-KA-ARK-ARCH-BOQ-0093</span></a></td><td>Skylight Structure glazing -Roof Floor -(Parts 02&amp;03)</td><td class="note">ELEVEN · BOQ · sheet ARCH</td></tr><tr class="srow"><td><a href="item-atika.html"><span class="ref">ATIKA-NP-KH-ARK-Arch-IR-0075</span></a></td><td>B07 - check premix exterior paint for elevation 2-4</td><td class="note">ATIKA · IR · sheet B07</td></tr><tr class="srow"><td><a href="item-talah.html"><span class="ref">TAL-NP-KA-ARK-ARCH-BOQ-0029</span></a></td><td>BLOCK WORK Fence</td><td class="note">TALAH · BOQ · sheet BOQ ARCH</td></tr><tr class="srow"><td><a href="item-lamborghini.html"><span class="ref">LAM-NP-KA-ARK-CIVIL-SD-0051</span></a></td><td>COL&amp;AXES  - FROM GROUND SLAB TO FIRST SLAB
-  - B2 , B3 -TYPE (G)</td><td class="note">LAMBORGHINI · SD · sheet Civil </td></tr><tr class="srow"><td><a href="lamborghini.html"><span class="ref">LAM-NP-KA-ARK-GEN-RFI-0001</span></a></td><td>Increasing all cores walls thickness</td><td class="note">LAMBORGHINI · RFI · General · UR open 140 days</td></tr><tr class="srow"><td><a href="lamborghini.html"><span class="ref">LAM-NP-KA-ARK-GEN-RFI-0002</span></a></td><td>GROUND FLOOR WET AREAS SLAB DEPRESSION</td><td class="note">LAMBORGHINI · RFI · General · UR open 128 days</td></tr><tr class="srow"><td><a href="lamborghini.html"><span class="ref">LAM-NP-KA-ARK-GEN-RFI-0005</span></a></td><td>Conflict Between landscape and structural</td><td class="note">LAMBORGHINI · RFI · General · UR open 113 days</td></tr></tbody></table>
-<p class="note">Live preview over 8 real items; Search opens all 85,092 rows in Data with full filters. A REF alone can repeat across buildings (2,568 REFs), so results also show project, log and building/sheet.</p></div>
-<h2>Oldest open items (UR)</h2>
-<div class="panel"><table><thead><tr><th>Project</th><th>REF · Description</th><th>Received</th><th>Waiting</th><th>Log · Discipline</th><th>Source trace</th></tr></thead><tbody><tr><td>LAMBORGHINI</td><td><span class="ref">LAM-NP-KA-ARK-GEN-RFI-0001</span><br><span class="note">Increasing all cores walls thickness</span></td><td><span class="nw">2026-07-28</span></td><td><b><span class="nw">140 days</span></b> <span class="chip cESC"><span class="ar">مصعّد</span></span></td><td>RFI · General</td><td class="note">Lanborghini REQUEST FOR INFORMATION (RFI).xlsx · GEN · row 7</td></tr><tr><td>LAMBORGHINI</td><td><span class="ref">LAM-NP-KA-ARK-GEN-RFI-0002</span><br><span class="note">GROUND FLOOR WET AREAS SLAB DEPRESSION</span></td><td><span class="nw">2026-08-09</span></td><td><b><span class="nw">128 days</span></b> <span class="chip cESC"><span class="ar">مصعّد</span></span></td><td>RFI · General</td><td class="note">Lanborghini REQUEST FOR INFORMATION (RFI).xlsx · GEN · row 9</td></tr><tr><td>LAMBORGHINI</td><td><span class="ref">LAM-NP-KA-ARK-GEN-RFI-0005</span><br><span class="note">Conflict Between landscape and structural</span></td><td><span class="nw">2026-08-24</span></td><td><b><span class="nw">113 days</span></b> <span class="chip cESC"><span class="ar">مصعّد</span></span></td><td>RFI · General</td><td class="note">Lanborghini REQUEST FOR INFORMATION (RFI).xlsx · GEN · row 14</td></tr><tr><td>SERRANO</td><td><span class="ref">SER-NP-KA-ARK-GEN-RFI-0014</span><br><span class="note">Electric Room 2 - GROUND FLOOR</span></td><td><span class="nw">2026-08-25</span></td><td><b><span class="nw">112 days</span></b> <span class="chip cESC"><span class="ar">مصعّد</span></span></td><td>RFI · General</td><td class="note">Serrano  REQUEST FOR INFORMATION (RFI).xlsx · GEN · row 28</td></tr><tr><td>SERRANO</td><td><span class="ref">SER-NP-KA-ARK-GEN-RFI-0020</span><br><span class="note">Substation Room 1</span></td><td><span class="nw">2026-08-25</span></td><td><b><span class="nw">112 days</span></b> <span class="chip cESC"><span class="ar">مصعّد</span></span></td><td>RFI · General</td><td class="note">Serrano  REQUEST FOR INFORMATION (RFI).xlsx · GEN · row 34</td></tr><tr><td>ELEVEN</td><td><span class="ref">ELEVEN-NP-KA-ARK-ELEC-RFP-0056</span><br><span class="note">Parking System Two Proposal</span></td><td><span class="nw">2026-09-15</span></td><td><b><span class="nw">91 days</span></b> <span class="chip cESC"><span class="ar">مصعّد</span></span></td><td>RFP · Electrical</td><td class="note">ELEVEN  Request For Proposal (RFP).xlsx · Elec · row 62</td></tr><tr><td>SERRANO</td><td><span class="ref">SER-NP-KA-ARK-ELEC-RFI-0099</span><br><span class="note">Review of ACUD Infrastructure – MV, LV &amp; Street Lighting</span></td><td><span class="nw">2026-10-06</span></td><td><b><span class="nw">70 days</span></b> <span class="chip cESC"><span class="ar">مصعّد</span></span></td><td>RFI · Electrical</td><td class="note">Serrano  REQUEST FOR INFORMATION (RFI).xlsx · Elec · row 126</td></tr><tr><td>ATIKA</td><td><span class="ref">ATK-NP-KA-ARK-Arch-RFI-0085</span><br><span class="note">Missing AITR ROOM&#x27;S door details - AITR Room (Atika Main gate) – Landscape</span></td><td><span class="nw">2026-10-18</span></td><td><b><span class="nw">58 days</span></b> <span class="chip cESC"><span class="ar">مصعّد</span></span></td><td>RFI · Architectural</td><td class="note">ATIKA RFI Log.xlsx · Arch · row 100</td></tr></tbody></table>
-<p class="note">Waiting counted to 15 December 2026; over 30 days is flagged <span class="ar">مصعّد</span>. Open UR total is 886 (UR 880 + UR+1 6): escalated 28, under review 836, and 22 with no received date recorded.</p></div>
-<div class="grid2">
-<div class="panel"><h2 style="margin-top:2px">Disciplines, all projects</h2>
-<table><thead><tr><th>Discipline</th><th>Submittals</th><th>Approval</th><th>Open UR</th><th>Avg reply</th></tr></thead><tbody><tr><td>Civil</td><td>34,342</td><td><span class="nw">88.5%</span> <span class="frac">(29,133 ÷ 32,914)</span></td><td>501</td><td><span class="nw">8.9 days</span></td></tr><tr><td>Architectural</td><td>25,288</td><td><span class="nw">83.0%</span> <span class="frac">(20,162 ÷ 24,280)</span></td><td>265</td><td><span class="nw">7.8 days</span></td></tr><tr><td>Survey</td><td>6,121</td><td><span class="nw">93.7%</span> <span class="frac">(5,732 ÷ 6,115)</span></td><td>1</td><td><span class="nw">2.2 days</span></td></tr><tr><td>Electrical</td><td>9,108</td><td><span class="nw">91.9%</span> <span class="frac">(7,847 ÷ 8,538)</span></td><td>55</td><td><span class="nw">7.5 days</span></td></tr><tr><td>Mechanical</td><td>5,169</td><td><span class="nw">73.4%</span> <span class="frac">(3,620 ÷ 4,930)</span></td><td>42</td><td><span class="nw">8.5 days</span></td></tr><tr><td>General</td><td>4,616</td><td><span class="nw">90.1%</span> <span class="frac">(3,971 ÷ 4,405)</span></td><td>16</td><td><span class="nw">3.4 days</span></td></tr></tbody></table>
-<p class="note">MEP = Electrical + Mechanical only: <span class="nw">85.1% (11,467 ÷ 13,468)</span>. Civil, Architectural and Survey keep their own cards on every project page. Cross-discipline matching runs on building, discipline and activity text, because direct REF links between logs stand at 2 REFs in the source.</p></div>
-<div class="panel"><h2 style="margin-top:2px">How every number is counted</h2>
-<p class="note" style="font-size:13.5px;color:var(--ink)">Each submittal and each revision counts on its own; no last-revision column stands in totals, and the item page shows all revisions as history. SD descriptions use Drawing Title with Activity Description in its own Activity column (ELEVEN SD shows its single Description as recorded). REF is always written in full.<br><br>
-Data note: Cancel-family rows (358) are excluded from every total. Blank codes split into <span class="ar">تم الرد — الكود غير مسجل</span> (410 rows with a reply date) and <span class="ar">بلا رد وبلا كود</span> (55 rows with neither a reply nor a code); neither is ever guessed. UR+1 (6 rows) stands inside open items with its recorded value shown.</p></div>
-</div>
-<script>function goData(){var q=document.getElementById('q').value.trim();location.href='data.html'+(q?'?q='+encodeURIComponent(q):'');}function filt(){var q=document.getElementById('q').value.toLowerCase();document.querySelectorAll('.srow').forEach(function(r){r.style.display=r.textContent.toLowerCase().includes(q)?'':'none'})}</script>
+a{color:var(--acc)}
+header{padding:20px 26px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg))}
+h1{margin:0;font-size:26px;letter-spacing:.5px}h1 .gold{color:var(--acc)}
+.sub{color:var(--mut);margin-top:4px;font-size:13.5px}
+.wrap{padding:16px 26px 40px;max-width:1600px;margin:0 auto}
+.toolbar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:4px;gap:4px}
+.seg button{background:transparent;color:var(--ink);border:0;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:14px;font-weight:700}
+.seg button.on{background:var(--acc);color:var(--accink)}
+.seglabel{font-size:12.5px;color:var(--mut);margin-right:2px}
+.swatches{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}
+.sw.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);font-weight:700}
+.dotc{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2)}
+.slicers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.panel h3{margin:0 0 6px;font-size:13px;letter-spacing:.8px;color:var(--acc);text-transform:uppercase}
+.panel h3 .ar{color:var(--faint);text-transform:none;letter-spacing:0;font-weight:400}
+.explain{font-size:12.5px;color:var(--mut);margin:0 0 9px;line-height:1.45}
+.mini{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+.slrow{display:flex;flex-wrap:wrap;gap:6px}
+.sl{background:var(--panel2);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;display:inline-flex;gap:7px;align-items:center}
+.sl:hover{border-color:var(--acc)}
+.sl.on{background:linear-gradient(180deg,var(--sel1),var(--sel2));border-color:var(--selb);color:#fff;font-weight:700;box-shadow:0 0 0 1px #2FD08F55}
+.sl .ct{font-size:11px;background:#00000033;border-radius:20px;padding:1px 7px;color:var(--mut)}
+html[data-theme="light"] .sl .ct{background:#14264f14;color:var(--mut)}
+.sl.on .ct{color:#fff}
+input[type=search],input[type=date],select{background:var(--input);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
+input[type=date]{color-scheme:dark}html[data-theme="light"] input[type=date]{color-scheme:light}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dates input{min-width:0;padding:8px 6px;font-size:13px}
+.dates label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--faint);margin-top:5px}
+.togrow{display:flex;gap:8px;flex-wrap:wrap}
+.tog{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:13.5px}
+.tog.on{background:#8A2F2B;border-color:#E0655F;color:#fff;font-weight:700}
+.tog.open.on{background:#7A5A1E;border-color:var(--acc);color:#fff}
+.summary{background:var(--bg2);border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--ink);margin-bottom:4px;opacity:.95}
+.summary b{color:var(--acc)}
+.resbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 10px}
+.resbar .big{font-size:22px;font-weight:800;color:var(--acc)}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.pill{display:inline-block;border-radius:20px;padding:2px 11px;font-size:12.5px;font-weight:800;background:var(--panel2);color:var(--ink);border:1px solid var(--line2);white-space:nowrap}
+.pill.ok{background:#14402C;color:#4ADE9E;border-color:#23A873}.pill.bad{background:#4A1E1B;color:#FF9B94;border-color:#8A2F2B}
+.pill.part{background:#3D3413;color:#F2CE6B;border-color:#8A741F}.pill.open{background:#3A2A10;color:#F0B95E;border-color:#8A5A1E}
+.pill.esc{background:#5A1F1B;color:#FFB3AC;border-color:#E0655F}.pill.escflag{background:#8A2F2B;color:#fff;border-color:#E0655F;font-size:10.5px;margin-left:5px}
+.pill.resp{background:#1D2B3D;color:#9CC3F5;border-color:#3A5A8A}.pill.blank,.pill.dew{background:var(--panel2);color:var(--mut)}
+.pill.sm{font-size:11px;padding:1px 8px}
+html[data-theme="light"] .pill.ok{background:#cdeedd;color:#0d5c39;border-color:#1c8a5a}
+html[data-theme="light"] .pill.bad{background:#f6d5d5;color:#8c1d1d;border-color:#c0392b}
+html[data-theme="light"] .pill.part{background:#f3e6c8;color:#6d5310;border-color:#A98F63}
+html[data-theme="light"] .pill.open{background:#f7e3c3;color:#7a4b00;border-color:#b96a00}
+html[data-theme="light"] .pill.esc{background:#f6cfcf;color:#8c1d1d;border-color:#c0392b}
+html[data-theme="light"] .pill.resp{background:#d9e8f7;color:#14457d;border-color:#1d4e9e}
+.muted{color:var(--faint)}.src{font-size:12.5px;color:var(--mut);margin-top:8px}
+.tl{margin-top:8px;border-left:2px solid var(--acc);padding-left:12px;display:flex;flex-direction:column;gap:6px}
+.tlrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.tlrev{font-weight:800;color:var(--acc);min-width:64px}
+.more-note{font-size:11.5px;color:var(--faint);width:100%}
+footer{border-top:1px solid var(--line);padding:16px 26px;color:var(--faint);font-size:12.5px;text-align:center}
+.footnote{font-size:12.5px;color:var(--faint);margin-top:10px}
+/* table view */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--panel2);color:var(--acc);text-align:left;padding:11px 12px;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
+tr.item{cursor:pointer}tr.item:hover{background:var(--panel2)}
+.ref{font-weight:700;white-space:nowrap;font-size:13.5px}
+.desc{max-width:520px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:12px;color:var(--mut);white-space:nowrap}
+tr.detail td{background:var(--bg2)}
+/* cards view */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line2);border-radius:12px;padding:14px;cursor:pointer}
+.card:hover{border-color:var(--acc)}.card.ok{border-left-color:#23A873}.card.bad{border-left-color:#E0655F}.card.part{border-left-color:#F2CE6B}.card.open{border-left-color:#F0B95E}.card.esc{border-left-color:#E0655F;box-shadow:0 0 0 1px #E0655F44}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card .ref{font-size:14px;word-break:break-all;white-space:normal}
+.card .desc{margin:8px 0;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:11.5px;background:var(--panel2);border:1px solid var(--line2);border-radius:20px;padding:2px 9px;color:var(--mut)}
+.revline{display:flex;gap:4px;margin-top:10px;align-items:center}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.dot.ok{background:#14402C;color:#4ADE9E}.dot.bad{background:#4A1E1B;color:#FF9B94}.dot.part{background:#3D3413;color:#F2CE6B}.dot.open{background:#3A2A10;color:#F0B95E}
+.wait{font-weight:800}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,94vw);background:var(--bg2);border-left:1px solid var(--acc);transform:translateX(105%);transition:transform .25s;z-index:50;padding:20px;overflow:auto}
+#drawer.open{transform:none}
+#drawer h2{font-size:17px;word-break:break-all;margin:6px 0}
+#closebtn{float:right}
+/* lanes view */
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;align-items:start}
+.lane{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:120px}
+.lane h4{margin:2px 2px 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.lane h4 .n{background:var(--acc);color:var(--accink);border-radius:20px;padding:1px 10px;font-size:12px}
+.lcard{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:8px;cursor:pointer}
+.lcard:hover{border-color:var(--acc)}
+.lcard .ref{font-size:12.5px;word-break:break-all;white-space:normal}
+.lcard .desc{font-size:12.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0}
+.lcard .meta{font-size:11.5px}
+.ldetail{display:none;margin-top:8px}.lcard.open .ldetail{display:block}
 
-<section class="panel quickaccess" aria-label="Quick access"><div class="qa-qr"><a href="https://eslamahmad2026.github.io/eslam-pages/tracking/" target="_blank" rel="noopener"><img src="qr-tracking.png" alt="QR code — TRACKING" width="444" height="444"></a></div><div class="qa-body"><h2>Quick access — <span class="ar">وصول سريع</span></h2><p class="qa-scan"><span class="ar">امسح الباركود لفتح TRACKING على الموبايل</span> · Scan to open TRACKING on your phone</p><p class="qa-url"><a href="https://eslamahmad2026.github.io/eslam-pages/tracking/" target="_blank" rel="noopener">https://eslamahmad2026.github.io/eslam-pages/tracking/</a></p><div class="qa-actions"><button class="btn" type="button" onclick="copyTrackingLink()"><span class="ar">نسخ رابط الموقع</span></button><span class="qa-msg" id="copyMsg" aria-live="polite"></span></div></div></section><footer>Programming &amp; Development — Eslam Ahmad · eslamahmadismail@gmail.com · +20 100 020 6396<br><span class="note">Data as of 15 December 2026 · 74 consultant log files · Every figure traces to its log file, sheet and row.</span></footer></div>
-<div class="dialog" id="installDlg" role="dialog" aria-modal="true">
-<div class="box"><h3>تثبيت تطبيق TRACKING</h3>
-<p><b>أندرويد (Chrome):</b> افتح قائمة المتصفح (النقاط الثلاث) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
-<p><b>ويندوز (Edge أو Chrome):</b> اضغط أيقونة التثبيت في شريط العنوان، أو القائمة ثم «تثبيت TRACKING».</p>
-<p>بعد التثبيت يعمل الموقع كتطبيق مستقل، وتُحفظ البيانات على الجهاز للفتح السريع.</p>
-<button class="btn" onclick="document.getElementById('installDlg').classList.remove('open')">إغلاق · Close</button>
-</div></div>
+.quickaccess{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:26px 0 6px}
+.qa-qr img{width:180px;height:180px;border-radius:10px;background:#fff;padding:8px}
+.qa-body h2{margin:0 0 6px;font-size:19px;color:var(--acc)}
+.qa-scan{color:var(--mut);margin:4px 0}.qa-url{font-size:14px;word-break:break-all}
+.qa-actions{display:flex;gap:10px;align-items:center;margin-top:8px}
+.qa-msg{color:var(--acc);font-size:13px}
+</style></head><body>
+<header><h1>TRACKING <span class="gold">— Items</span></h1>
+<div class="sub">البنود فقط · One page: every item from every consultant log sheet. Filter with slicers, switch the view.</div>
+<div class="sub" id="asof"></div></header>
+<div class="wrap">
+<div class="toolbar">
+ <span class="seglabel">View · العرض</span>
+ <span class="seg"><button data-view="table">Table · جدول</button><button data-view="cards">Cards · بطاقات</button><button data-view="lanes">Lanes · مسارات</button></span>
+ <span class="seglabel">Mode · الوضع</span>
+ <span class="swatches">
+  <button class="sw" data-theme="navy"><span class="dotc" style="background:#D9B45C"></span>Navy · كحلي</button>
+  <button class="sw" data-theme="light"><span class="dotc" style="background:#ffffff"></span>Light · فاتح</button>
+ </span>
+ <span class="seglabel">Update · التحديث</span>
+ <button class="sw" id="refreshBtn" onclick="requestRefresh()" title="بعد تحديث الشيتات على Drive اضغط هنا لبدء تحديث الموقع فورًا">تحديث الآن ⟳</button><span id="refreshMsg" aria-live="polite" style="font-size:12.5px;color:var(--mut)"></span>
+</div>
+
+<div class="slicers">
+ <div class="panel"><h3>Project <span class="ar">· المشروع</span></h3><div class="explain">Pick a project to see only its items. Pick more than one to combine them.</div><div class="slrow" id="sl-p"></div></div>
+ <div class="panel"><h3>Log type <span class="ar">· نوع اللوج</span></h3><div class="explain">The log the item belongs to: SD shop drawings, IR inspection requests, BOQ, RFI…</div><div class="slrow" id="sl-l"></div></div>
+ <div class="panel"><h3>Discipline <span class="ar">· القسم</span></h3><div class="explain">Civil, Architectural, Survey, Electrical, Mechanical or General — as recorded in the log.</div><div class="slrow" id="sl-d"></div>
+  <div class="hint">365 items have no discipline recorded in the log — included in totals, shown as —.</div></div>
+ <div class="panel"><h3>Status <span class="ar">· الحالة</span></h3><div class="explain">Where the item stands now, by its last reply: approved, not approved, still open…</div><div class="slrow" id="sl-st"></div></div>
+ <div class="panel"><h3>Final code <span class="ar">· الكود النهائي</span></h3><div class="explain">The consultant reply code on the item's last revision: A/B approved, B/C partial, C not approved, UR no reply yet.</div><div class="slrow" id="sl-code"></div>
+  <h3 style="margin-top:12px">Last revision <span class="ar">· آخر مراجعة</span></h3><div class="explain">The revision number of the item's latest submittal (REV 0 is the first).</div><div class="slrow" id="sl-rev"></div></div>
+ <div class="panel"><h3>Building / Sheet group <span class="ar">· المبنى</span></h3><div class="explain">The building or sheet group inside the log file. Type to find it, then click.</div>
+  <input type="search" id="bsearch" placeholder="Type building… e.g. B01">
+  <div class="slrow" id="sl-b" style="margin-top:8px;max-height:150px;overflow:auto"></div></div>
+ <div class="panel"><h3>Source sheet <span class="ar">· الشيت</span></h3><div class="explain">The exact sheet tab inside the Excel log file where the item is recorded.</div>
+  <input type="search" id="shsearch" placeholder="Type sheet name…">
+  <div class="slrow" id="sl-sh" style="margin-top:8px;max-height:150px;overflow:auto"></div></div>
+ <div class="panel"><h3>Years <span class="ar">· السنة</span></h3><div class="explain">Quick year slicers. For exact dates use the Dates panel.</div>
+  <label class="mini">Received year · سنة الاستلام</label><div class="slrow" id="sl-fy"></div>
+  <label class="mini" style="margin-top:8px">Reply year · سنة الرد</label><div class="slrow" id="sl-ry"></div></div>
+ <div class="panel"><h3>Time <span class="ar">· الوقت</span></h3><div class="explain">Reply time = days the consultant took on the last reply. Waiting = days an open item has waited so far.</div>
+  <label class="mini">Reply time</label>
+  <select id="rd"><option value="">Any</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days</option></select>
+  <label class="mini" style="margin-top:8px">Waiting (open items)</label>
+  <select id="wd"><option value="">Any</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days — escalated</option></select></div>
+ <div class="panel"><h3>Search <span class="ar">· بحث</span></h3><div class="explain">Searches the REF, description, activity and drawing numbers at once.</div>
+  <input type="search" id="q" placeholder="REF, description, activity, drawing no…">
+  <h3 style="margin-top:12px">Quick filters <span class="ar">· فلاتر سريعة</span></h3><div class="explain">One click for the two follow-up lists: escalated and open.</div>
+  <div class="togrow"><button class="tog" data-tog="esc">Escalated &gt; 30 days</button><button class="tog open" data-tog="open">Open UR only</button></div>
+  <label class="mini" style="margin-top:10px">Revision count · عدد المراجعات</label>
+  <select id="nrev"><option value="">Any</option><option value="1">1 revision</option><option value="2">2 revisions</option><option value="3">3 or more</option></select></div>
+ <div class="panel"><h3>Dates <span class="ar">· التواريخ</span></h3><div class="explain">Exact date ranges: when the item was first received, and when its last reply came.</div>
+  <div class="dates">
+   <div><label>First received from</label><input type="date" id="fr1"></div>
+   <div><label>First received to</label><input type="date" id="fr2"></div>
+   <div><label>Last reply from</label><input type="date" id="lr1"></div>
+   <div><label>Last reply to</label><input type="date" id="lr2"></div>
+  </div><div class="hint">Tap a date field to pick the date.</div></div>
+ <div class="panel"><h3>Sort <span class="ar">· الترتيب</span></h3><div class="explain">How the items below are ordered. Default puts escalated and longest-waiting first.</div>
+  <select id="sort"><option value="wait">Escalated &amp; longest waiting first</option><option value="reply">Last reply — newest first</option><option value="recv">First received — newest first</option><option value="ref">REF A → Z</option><option value="nrev">Most revisions first</option></select></div>
+</div>
+<div class="summary" id="summary"></div>
+<div class="resbar"><span class="big" id="rescount">…</span><span class="muted" id="resof"></span>
+ <button class="btn ghost" id="clearbtn">Clear all filters</button>
+ <button class="btn" id="csvbtn">Export filtered items (CSV)</button></div>
+
+<div id="results"></div>
+<aside id="drawer"><button class="btn ghost" id="closebtn">Close ✕</button><div id="drawerbody"></div></aside>
+<div style="text-align:center;margin-top:16px"><button class="btn ghost" id="morebtn">Show more</button></div>
+<div class="footnote">Counts on slicer buttons update with your other filters. Approval 86.6% (58,269 / 67,250) on 70,153 submittals · Cancel (364) and MIM (15,231) excluded from scope.</div>
+<section class="quickaccess" aria-label="Quick access"><div class="qa-qr"><a href="https://eslamahmad2026.github.io/eslam-pages/tracking/" target="_blank" rel="noopener"><img src="qr-tracking.png" alt="QR code — TRACKING" width="180" height="180"></a></div><div class="qa-body"><h2>Quick access — وصول سريع</h2><p class="qa-scan">امسح الباركود لفتح TRACKING على الموبايل · Scan to open TRACKING on your phone</p><p class="qa-url"><a href="https://eslamahmad2026.github.io/eslam-pages/tracking/" target="_blank" rel="noopener">https://eslamahmad2026.github.io/eslam-pages/tracking/</a></p><div class="qa-actions"><button class="btn" type="button" onclick="copyTrackingLink()">نسخ رابط الموقع</button><span class="qa-msg" id="copyMsg" aria-live="polite"></span></div></div></section>
+</div>
+<footer>Programming &amp; Development — Eslam Ahmad · eslamahmadismail@gmail.com · +20 100 020 6396</footer>
 <script>
-(function(){
-  function cur(){return document.documentElement.getAttribute('data-theme')||'dark';}
-  function label(){var b=document.getElementById('themeBtn');if(b)b.textContent=(cur()==='dark'?'فاتح / Light':'غامق / Dark');}
-  window.toggleTheme=function(){var n=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('tracking-theme',n);}catch(e){}label();};
-  label();
-  window.copyTrackingLink=function(){var url='https://eslamahmad2026.github.io/eslam-pages/tracking/';var msg=document.getElementById('copyMsg');function done(){if(msg){msg.textContent='تم النسخ ✓';setTimeout(function(){msg.textContent='';},2200);}}function fallback(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){if(msg)msg.textContent=url;}document.body.removeChild(ta);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(fallback);}else{fallback();}};
-  var deferred=null;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
-  window.installApp=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
-    else{document.getElementById('installDlg').classList.add('open');}};
-  if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches){var ib=document.getElementById('installBtn');if(ib)ib.style.display='none';}
-  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
-})();
-</script><script>function requestRefresh(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STATUS={'approved':['Approved A+B','معتمد','ok'],'partial_BC':['Partial B/C','اعتماد جزئي','part'],'not_approved':['Not approved C','غير معتمد','bad'],'open_UR':['Open UR','مفتوح بانتظار الرد','open'],'responded':['Responded','تم الرد','resp'],'closed':['Closed','مغلق','resp'],'blank_replied':['Replied — code not recorded','تم الرد — الكود غير مسجل','blank'],'blank_noreply':['No reply, no code','بلا رد وبلا كود','blank'],'code_undefined_DEW':['Code D/E/W','كود غير معرّف','dew'],'rare_other':['Other recorded value','قيمة مسجلة أخرى','dew']};
+const params=new URLSearchParams(location.search);
+let VIEW=['table','cards','lanes'].includes(params.get('view'))?params.get('view'):'table';
+let THEME=['navy','light'].includes(params.get('theme'))?params.get('theme'):'navy';
+let DATA=[], F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'wait'};
+let LIMIT=120, OPENKEY=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setTheme(t){THEME=t;document.documentElement.setAttribute('data-theme',t);$$('.sw').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));try{localStorage.setItem('tracking-final-theme',t)}catch(e){}syncUrl()}
+function setView(v){VIEW=v;$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));syncUrl();renderResults()}
+function syncUrl(){const u=new URL(location.href);u.searchParams.set('view',VIEW);u.searchParams.set('theme',THEME);history.replaceState(null,'',u)}
+function facetVals(key){const m=new Map();DATA.forEach(x=>{const v=x[key]||'';m.set(v,(m.get(v)||0)+1)});return m}
+function pass(x,skip){
+ if(skip!=='p'&&F.p.size&&!F.p.has(x.p))return false;
+ if(skip!=='l'&&F.l.size&&!F.l.has(x.l))return false;
+ if(skip!=='d'&&F.d.size&&!F.d.has(x.d))return false;
+ if(skip!=='st'&&F.st.size&&!F.st.has(x.st))return false;
+ if(skip!=='b'&&F.b.size&&!F.b.has(x.p+'|'+x.b))return false;
+ if(skip!=='sh'&&F.sh.size&&!F.sh.has(x.sheet))return false;
+ if(skip!=='fy'&&F.fy.size&&!F.fy.has((x.fr||'').slice(0,4)))return false;
+ if(skip!=='ry'&&F.ry.size&&!F.ry.has((x.lr||'').slice(0,4)))return false;
+ if(skip!=='code'&&F.code.size&&!F.code.has(x.code||'—'))return false;
+ if(skip!=='rev'&&F.rev.size&&!F.rev.has(String(x.rev)))return false;
+ if(F.rd){if(x.rd==null)return false;const r=x.rd;if(F.rd==='le7'&&r>7)return false;if(F.rd==='8_14'&&(r<8||r>14))return false;if(F.rd==='15_30'&&(r<15||r>30))return false;if(F.rd==='gt30'&&r<=30)return false}
+ if(F.wd){if(!x.open||x.wd==null)return false;const w=x.wd;if(F.wd==='le7'&&w>7)return false;if(F.wd==='8_14'&&(w<8||w>14))return false;if(F.wd==='15_30'&&(w<15||w>30))return false;if(F.wd==='gt30'&&w<=30)return false}
+ if(F.nrev==='1'&&x.nrev!==1)return false; if(F.nrev==='2'&&x.nrev!==2)return false; if(F.nrev==='3'&&x.nrev<3)return false;
+ if(F.esc&&!x.esc)return false; if(F.open&&!x.open)return false;
+ if(F.fr1&&(!x.fr||x.fr<F.fr1))return false; if(F.fr2&&(!x.fr||x.fr>F.fr2))return false;
+ if(F.lr1&&(!x.lr||x.lr<F.lr1))return false; if(F.lr2&&(!x.lr||x.lr>F.lr2))return false;
+ if(F.q){const q=F.q.toLowerCase();const hay=(x.ref+' '+x.desc+' '+x.act+' '+x.dwg.join(' ')).toLowerCase();if(!hay.includes(q))return false}
+ return true;
+}
+function filtered(){const r=DATA.filter(x=>pass(x));
+ if(F.sort==='wait')r.sort((a,b)=>(b.esc-a.esc)||(b.open-a.open)||((b.wd||0)-(a.wd||0)));
+ else if(F.sort==='reply')r.sort((a,b)=>(b.lr||'').localeCompare(a.lr||''));
+ else if(F.sort==='recv')r.sort((a,b)=>(b.fr||'').localeCompare(a.fr||''));
+ else if(F.sort==='ref')r.sort((a,b)=>a.ref.localeCompare(b.ref));
+ else if(F.sort==='nrev')r.sort((a,b)=>b.nrev-a.nrev||b.rows-a.rows);
+ return r}
+function countsFor(key,skip){const m=new Map();DATA.forEach(x=>{if(!pass(x,skip))return;const v=key==='b'?x.p+'|'+x.b:key==='sh'?(x.sheet||''):key==='fy'?(x.fr||'').slice(0,4):key==='ry'?(x.lr||'').slice(0,4):key==='code'?(x.code||'—'):key==='rev'?String(x.rev):(x[key]||'');m.set(v,(m.get(v)||0)+1)});return m}
+function chip(key,val,label){
+ const on=F[key].has(val);return `<button class="sl ${on?'on':''}" data-k="${key}" data-v="${esc(val)}" title="${esc(label)}">${esc(label)}<span class="ct">${(countsFor(key,key).get(val)||0).toLocaleString('en-US')}</span></button>`;
+}
+function renderSlicers(){
+ const P=['ATIKA','SERRANO','ELEVEN','TALAH','LAMBORGHINI'];
+ $('#sl-p').innerHTML=P.map(v=>chip('p',v,v)).join('');
+ const logs=[...facetVals('l').keys()].sort((a,b)=>(facetVals('l').get(b)-facetVals('l').get(a)));
+ $('#sl-l').innerHTML=logs.map(v=>chip('l',v,v)).join('');
+ const discs=['Civil','Architectural','Survey','Electrical','Mechanical','General'];
+ $('#sl-d').innerHTML=discs.map(v=>chip('d',v,v)).join('');
+ $('#sl-st').innerHTML=Object.keys(STATUS).map(v=>chip('st',v,STATUS[v][0])).join('');
+ const codes=['A','B','B/C','C','D','E','W','UR','—'];
+ $('#sl-code').innerHTML=codes.map(v=>chip('code',v,v==='—'?'No code':v)).join('');
+ const revm=facetVals('rev');const revs=[...revm.keys()].map(String).filter(v=>v!=='').sort((a,b)=>revm.get(b)-revm.get(a));
+ $('#sl-rev').innerHTML=revs.slice(0,12).map(v=>chip('rev',v,'REV '+v)).join('')+(revs.length>12?`<div class="more-note">${revs.length-12} rarer revision labels in the logs — use Search to reach them</div>`:'');
+ const fys=[...new Set(DATA.map(x=>(x.fr||'').slice(0,4)))].filter(Boolean).sort();
+ $('#sl-fy').innerHTML=fys.map(v=>chip('fy',v,v)).join('');
+ const rys=[...new Set(DATA.map(x=>(x.lr||'').slice(0,4)))].filter(Boolean).sort();
+ $('#sl-ry').innerHTML=rys.map(v=>chip('ry',v,v)).join('');
+ renderBuildings(); renderSheets(); renderSummary();
+ const n=filtered().length;
+ $('#rescount').textContent=n.toLocaleString('en-US');
+ $('#resof').textContent='of '+DATA.length.toLocaleString('en-US')+' items';
+ const active=[...F.p,...F.l,...F.d,...F.st,...F.b,...F.sh,...F.code,...F.rev,...F.fy,...F.ry].length+(F.q?1:0)+(F.esc?1:0)+(F.open?1:0)+(F.fr1||F.fr2?1:0)+(F.lr1||F.lr2?1:0)+(F.nrev?1:0)+(F.rd?1:0)+(F.wd?1:0);
+ $('#clearbtn').style.visibility=active?'visible':'hidden';
+}
+function renderBuildings(){
+ const q=($('#bsearch').value||'').toLowerCase();
+ const m=countsFor('b','b');let vals=[...m.keys()].sort();
+ if(F.p.size)vals=vals.filter(v=>F.p.has(v.split('|')[0]));
+ if(q)vals=vals.filter(v=>v.toLowerCase().includes(q));
+ $('#sl-b').innerHTML=vals.slice(0,60).map(v=>chip('b',v,v.replace('|',' · '))).join('')+(vals.length>60?`<div class="more-note">${vals.length-60} more — type to narrow</div>`:'');
+}
+function renderSheets(){
+ const q=($('#shsearch').value||'').toLowerCase();const m=countsFor('sh','sh');let vals=[...m.keys()].filter(Boolean).sort();
+ if(q)vals=vals.filter(v=>v.toLowerCase().includes(q));
+ $('#sl-sh').innerHTML=vals.slice(0,50).map(v=>chip('sh',v,v)).join('')+(vals.length>50?`<div class="more-note">${vals.length-50} more — type to narrow</div>`:'');
+}
+function renderSummary(){
+ const parts=[];
+ const add=(set,label,fmt)=>{if(set.size)parts.push(label+': '+[...set].map(fmt||(v=>v)).join(', '))};
+ add(F.p,'Project');add(F.l,'Log');add(F.d,'Discipline');add(F.st,'Status',v=>STATUS[v]?STATUS[v][0]:v);
+ add(F.code,'Code');add(F.rev,'Last REV',v=>'REV '+v);add(F.b,'Building',v=>v.replace('|',' · '));add(F.sh,'Sheet');
+ add(F.fy,'Received year');add(F.ry,'Reply year');
+ if(F.rd)parts.push('Reply time: '+$('#rd').selectedOptions[0].text);
+ if(F.wd)parts.push('Waiting: '+$('#wd').selectedOptions[0].text);
+ if(F.nrev)parts.push('Revisions: '+$('#nrev').selectedOptions[0].text);
+ if(F.esc)parts.push('Escalated > 30 days');if(F.open)parts.push('Open UR only');
+ if(F.fr1||F.fr2)parts.push('Received '+(F.fr1||'…')+' → '+(F.fr2||'…'));
+ if(F.lr1||F.lr2)parts.push('Replied '+(F.lr1||'…')+' → '+(F.lr2||'…'));
+ if(F.q)parts.push('Search: “'+F.q+'”');
+ $('#summary').innerHTML=parts.length?('<b>Showing items where</b> '+parts.map(esc).join(' &nbsp;·&nbsp; ')):'<b>Showing all items</b> — pick any slicer to narrow the list.';
+}
+function codePill(x){
+ const c=x.code||'—';const cls=x.esc?'esc':(STATUS[x.st]?STATUS[x.st][2]:'');
+ return `<span class="pill ${cls}">${esc(c)}</span>${x.esc?'<span class="pill escflag">ESCALATED</span>':''}`;
+}
+function timeline(x){
+ if(!x.revs.length)return '<div class="tl-empty">No revision rows recorded.</div>';
+ return '<div class="tl">'+x.revs.map(r=>`<div class="tlrow"><span class="tlrev">REV ${esc(r[0]||'—')}</span><span class="pill sm">${esc(r[1]||'—')}</span><span>Received <b>${esc(r[2]||'—')}</b></span><span>Reply <b>${esc(r[3]||'—')}</b></span><span class="muted">${r[4]} row(s)</span></div>`).join('')+'</div>'
+ +`<div class="src">Source: ${esc(x.src)} · Sheet: ${esc(x.sheet)} ${x.fid?`· <a href="https://docs.google.com/spreadsheets/d/${esc(x.fid)}/edit" target="_blank" rel="noopener">Open in Drive</a>`:''}</div>`
+ +(x.dwg.length?`<div class="src">Drawings: ${x.dwg.map(esc).join(' · ')}</div>`:'');
+}
+function dotCls(c){return c==='A'||c==='B'?'ok':c==='C'?'bad':c==='B/C'?'part':c==='UR'?'open':''}
+function renderResults(){
+ const rows=filtered();const show=rows.slice(0,LIMIT);const box=$('#results');
+ if(VIEW==='table'){
+  box.innerHTML='<div style="overflow:auto"><table><thead><tr><th>REF</th><th>Description</th><th>Project · Log · Discipline</th><th>Building</th><th>Final code</th><th>Revisions</th><th>Last reply</th><th>Waiting</th></tr></thead><tbody>'+
+  show.map((x,i)=>`<tr class="item" data-i="${i}"><td class="ref">${esc(x.ref)}</td><td><div class="desc">${esc(x.desc)}</div>${x.act?`<div class="meta">${esc(x.act)}</div>`:''}</td><td class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')}</td><td class="meta">${esc(x.b)}</td><td>${codePill(x)}</td><td>${x.nrev} <span class="muted">(${x.rows} rows)</span></td><td>${esc(x.lr||'—')}</td><td>${x.open?`<b style="color:${x.esc?'#FF9B94':'#F0B95E'}">${x.wd??'—'} days</b>`:'—'}</td></tr>${OPENKEY===x.ref+'|'+x.p+'|'+x.b?`<tr class="detail"><td colspan="8">${timeline(x)}</td></tr>`:''}`).join('')+'</tbody></table></div>'+(rows.length?'':'<div class="muted">No items match these filters.</div>');
+  $$('#results tr.item').forEach(tr=>tr.addEventListener('click',()=>{const x=show[+tr.dataset.i];const k=x.ref+'|'+x.p+'|'+x.b;OPENKEY=OPENKEY===k?null:k;renderResults()}));
+ } else if(VIEW==='cards'){
+  box.innerHTML='<div class="cards">'+show.map((x,i)=>`<article class="card ${x.esc?'esc':(STATUS[x.st]?STATUS[x.st][2]:'')}" data-i="${i}">
+   <div class="top"><div class="ref">${esc(x.ref)}</div>${codePill(x)}</div>
+   <div class="desc">${esc(x.desc)}</div>
+   <div class="chips"><span class="chip">${esc(x.p)}</span><span class="chip">${esc(x.l)}</span><span class="chip">${esc(x.d||'—')}</span><span class="chip">Building ${esc(x.b)}</span><span class="chip">${x.nrev} revision(s) · ${x.rows} rows</span></div>
+   <div class="revline">${x.revs.map(r=>`<span class="dot ${dotCls(r[1])}" title="REV ${esc(r[0])} — ${esc(r[1]||'—')}">${esc(r[0]||'·')}</span>`).join('<span class="muted">→</span>')}<span class="muted" style="margin-left:8px">Last reply ${esc(x.lr||'—')}</span></div>
+   ${x.open?`<div class="wait" style="color:${x.esc?'#FF9B94':'#F0B95E'};margin-top:8px">Waiting ${x.wd??'—'} days</div>`:''}
+  </article>`).join('')+'</div>'+(rows.length?'':'<div class="muted">No items match these filters.</div>');
+  $$('#results .card').forEach(c=>c.addEventListener('click',()=>{const x=show[+c.dataset.i];
+   $('#drawerbody').innerHTML=`<h2>${esc(x.ref)}</h2><div>${codePill(x)}</div><p>${esc(x.desc)}</p><div class="chips"><span class="chip">${esc(x.p)}</span><span class="chip">${esc(x.l)}</span><span class="chip">${esc(x.d||'—')}</span><span class="chip">Building ${esc(x.b)}</span></div>${x.act?`<div class="src">Activity: ${esc(x.act)}</div>`:''}${timeline(x)}`;
+   $('#drawer').classList.add('open')}));
+ } else {
+  const LANES=[['escalated','Escalated > 30 days · مصعّد'],['open_UR','Open UR · مفتوح'],['not_approved','Not approved C · غير معتمد'],['partial_BC','Partial B/C · اعتماد جزئي'],['approved','Approved A+B · معتمد'],['responded','Responded · تم الرد'],['closed','Closed · مغلق'],['other','Other codes · أكواد أخرى']];
+  const laneOf=x=>x.esc?'escalated':(['open_UR','not_approved','partial_BC','approved','responded','closed'].includes(x.st)?x.st:'other');
+  box.innerHTML='<div class="lanes">'+LANES.map(([k,label])=>{
+   const items=rows.filter(x=>laneOf(x)===k);const sh=items.slice(0,Math.ceil(LIMIT/3));
+   return `<section class="lane"><h4>${label}<span class="n">${items.length.toLocaleString('en-US')}</span></h4>`+
+    (sh.map(x=>`<div class="lcard"><div class="ref">${esc(x.ref)}</div><div class="desc">${esc(x.desc)}</div><div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div><div style="margin-top:5px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b>${x.wd??'—'}d</b>`:''}</span></div><div class="ldetail">${timeline(x)}</div></div>`).join('')||'<div class="muted">—</div>')+
+    (items.length>sh.length?`<div class="more-note">+${(items.length-sh.length).toLocaleString('en-US')} more in this lane — use slicers to narrow</div>`:'')+'</section>';
+  }).join('')+'</div>';
+  $$('#results .lcard').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+ }
+ $('#morebtn').style.display=(VIEW!=='lanes'&&rows.length>LIMIT)?'inline-block':'none';
+}
+function renderAll(){renderSlicers();renderResults()}
+function bind(){
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.sl');if(b){const k=b.dataset.k,v=b.dataset.v;F[k].has(v)?F[k].delete(v):F[k].add(v);LIMIT=120;renderAll();return}
+  const t=e.target.closest('[data-tog]');if(t){const k=t.dataset.tog;F[k]=!F[k];t.classList.toggle('on',F[k]);LIMIT=120;renderAll();return}
+  const vb=e.target.closest('.seg button');if(vb){setView(vb.dataset.view);return}
+  const sw=e.target.closest('.sw');if(sw){setTheme(sw.dataset.theme);return}
+ });
+ $('#q').addEventListener('input',e=>{F.q=e.target.value.trim();LIMIT=120;renderAll()});
+ $('#bsearch').addEventListener('input',renderBuildings);
+ $('#shsearch').addEventListener('input',renderSheets);
+ $('#rd').addEventListener('change',e=>{F.rd=e.target.value;LIMIT=120;renderAll()});
+ $('#wd').addEventListener('change',e=>{F.wd=e.target.value;LIMIT=120;renderAll()});
+ $('#sort').addEventListener('change',e=>{F.sort=e.target.value;LIMIT=120;renderAll()});
+ ['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).addEventListener('change',e=>{F[id]=e.target.value;LIMIT=120;renderAll()}));
+ $('#nrev').addEventListener('change',e=>{F.nrev=e.target.value;LIMIT=120;renderAll()});
+ $('#clearbtn').addEventListener('click',()=>{F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'wait'};$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='wait';$$('[data-tog]').forEach(t=>t.classList.remove('on'));LIMIT=120;renderAll()});
+ $('#morebtn').addEventListener('click',()=>{LIMIT+=240;renderResults()});
+ $('#closebtn').addEventListener('click',()=>$('#drawer').classList.remove('open'));
+ $('#csvbtn').addEventListener('click',()=>{
+  const rows=filtered();const head=['Project','Log','Discipline','Building','REF','Description','Activity','Final code','Status','Last REV','Revisions','Rows','First received','Last reply','Waiting days','Escalated'];
+  const csv=[head.join(',')].concat(rows.map(x=>[x.p,x.l,x.d||'—',x.b,x.ref,x.desc,x.act,x.code||'—',STATUS[x.st]?STATUS[x.st][0]:x.st,x.rev,x.nrev,x.rows,x.fr,x.lr,x.wd??'',x.esc?'YES':''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='tracking-items-filtered.csv';a.click();
+ });
+}
+try{const saved=localStorage.getItem('tracking-final-theme');if(!params.get('theme')&&saved&&['navy','light'].includes(saved))THEME=saved}catch(e){}
+setTheme(THEME);
+fetch('data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21]}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
+
+function requestRefresh(){
   var b=document.getElementById('refreshBtn'),m=document.getElementById('refreshMsg');
   if(!b||b.disabled)return;
   b.disabled=true;var old=b.textContent;b.textContent='جاري الإرسال…';
@@ -202,4 +363,8 @@ Data note: Cancel-family rows (358) are excluded from every total. Blank codes s
     })
     .catch(function(){ if(m)m.textContent='لم يصل طلب التحديث. تحقق من الاتصال وحاول مرة أخرى.'; b.disabled=false;b.textContent=old; });
 }
+
+
+function copyTrackingLink(){var u='https://eslamahmad2026.github.io/eslam-pages/tracking/';var m=document.getElementById('copyMsg');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){m.textContent='تم النسخ ✓'}).catch(function(){m.textContent=u})}else{m.textContent=u}}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script></body></html>
