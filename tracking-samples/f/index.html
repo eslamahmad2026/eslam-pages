@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACKING — Items · Sample F</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0D0E11;color:#EDE9DF;font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:15px}
+a{color:#C9A86A}
+header{padding:22px 26px 10px;border-bottom:1px solid #2A2C33;background:linear-gradient(180deg,#14151A,#0D0E11)}
+h1{margin:0;font-size:26px;letter-spacing:.5px}h1 .gold{color:#C9A86A}
+.sub{color:#B8B2A4;margin-top:4px;font-size:13.5px}
+.sampletag{display:inline-block;background:#C9A86A;color:#14151A;font-weight:700;border-radius:6px;padding:2px 10px;font-size:12.5px;margin-left:8px;vertical-align:middle}
+.wrap{padding:16px 26px 40px;max-width:1600px;margin:0 auto}
+.slicers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+.panel{background:#16181D;border:1px solid #2A2C33;border-radius:12px;padding:12px}
+.panel h3{margin:0 0 8px;font-size:13px;letter-spacing:.8px;color:#C9A86A;text-transform:uppercase}
+.panel h3 .ar{color:#8F897B;text-transform:none;letter-spacing:0;font-weight:400}
+.slrow{display:flex;flex-wrap:wrap;gap:6px}
+.sl{background:#1E2026;color:#EDE9DF;border:1px solid #3A3D47;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;display:inline-flex;gap:7px;align-items:center}
+.sl:hover{border-color:#C9A86A}
+.sl.on{background:linear-gradient(180deg,#23A873,#177A52);border-color:#2FD08F;color:#fff;font-weight:700;box-shadow:0 0 0 1px #2FD08F55}
+.sl .ct{font-size:11px;background:#00000055;border-radius:20px;padding:1px 7px;color:#D8D2C2}
+.sl.on .ct{color:#fff}
+input[type=search],input[type=text],input[type=date],select{background:#1E2026;color:#EDE9DF;border:1px solid #3A3D47;border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
+input[type=date]{color-scheme:dark}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dates label{font-size:12px;color:#B8B2A4;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:#8F897B;margin-top:5px}
+.togrow{display:flex;gap:8px;flex-wrap:wrap}
+.tog{background:#1E2026;border:1px solid #3A3D47;color:#EDE9DF;border-radius:20px;padding:7px 14px;cursor:pointer;font-size:13.5px}
+.tog.on{background:#8A2F2B;border-color:#E0655F;color:#fff;font-weight:700}
+.tog.open.on{background:#7A5A1E;border-color:#C9A86A}
+.resbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 10px}
+.resbar .big{font-size:22px;font-weight:800;color:#C9A86A}
+.btn{background:#C9A86A;color:#14151A;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+.btn.ghost{background:transparent;color:#C9A86A;border:1px solid #C9A86A}
+.pill{display:inline-block;border-radius:20px;padding:2px 11px;font-size:12.5px;font-weight:800;background:#2A2C33;color:#EDE9DF;border:1px solid #3A3D47;white-space:nowrap}
+.pill.ok{background:#14402C;color:#4ADE9E;border-color:#23A873}.pill.bad{background:#4A1E1B;color:#FF9B94;border-color:#8A2F2B}
+.pill.part{background:#3D3413;color:#F2CE6B;border-color:#8A741F}.pill.open{background:#3A2A10;color:#F0B95E;border-color:#8A5A1E}
+.pill.esc{background:#5A1F1B;color:#FFB3AC;border-color:#E0655F}.pill.escflag{background:#8A2F2B;color:#fff;border-color:#E0655F;font-size:10.5px;margin-left:5px}
+.pill.resp{background:#1D2B3D;color:#9CC3F5;border-color:#3A5A8A}.pill.blank,.pill.dew{background:#26282F;color:#CFC9B8}
+.pill.sm{font-size:11px;padding:1px 8px}
+.muted{color:#8F897B}.src{font-size:12.5px;color:#B8B2A4;margin-top:8px}
+.tl{margin-top:8px;border-left:2px solid #C9A86A;padding-left:12px;display:flex;flex-direction:column;gap:6px}
+.tlrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.tlrev{font-weight:800;color:#C9A86A;min-width:64px}
+.more-note{font-size:11.5px;color:#8F897B;width:100%}
+.explain{font-size:12.5px;color:#B8B2A4;margin:0 0 9px;line-height:1.45}
+.mini{font-size:12px;color:#B8B2A4;display:block;margin-bottom:3px}
+.summary{background:#14151A;border:1px solid #C9A86A55;border-radius:10px;padding:10px 14px;font-size:13.5px;color:#D8D2C2;margin-bottom:4px}
+.summary b{color:#C9A86A}
+footer{border-top:1px solid #2A2C33;padding:16px 26px;color:#8F897B;font-size:12.5px;text-align:center}
+.footnote{font-size:12.5px;color:#8F897B;margin-top:10px}
+
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;align-items:start}
+.lane{background:#121317;border:1px solid #2A2C33;border-radius:12px;padding:10px;min-height:120px}
+.lane h4{margin:2px 2px 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.lane h4 .n{background:#C9A86A;color:#14151A;border-radius:20px;padding:1px 10px;font-size:12px}
+.lcard{background:#1B1D24;border:1px solid #2A2C33;border-radius:9px;padding:9px 11px;margin-bottom:8px;cursor:pointer}
+.lcard:hover{border-color:#C9A86A}
+.lcard .ref{font-size:12.5px;word-break:break-all;white-space:normal}
+.lcard .desc{font-size:12.5px;color:#B8B2A4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0}
+.lcard .meta{font-size:11.5px}
+.ldetail{display:none;margin-top:8px}.lcard.open .ldetail{display:block}
+</style></head><body>
+<header><h1>TRACKING <span class="gold">— Items</span><span class="sampletag">Sample F · Status Lanes</span></h1>
+<div class="sub">مسارات حسب الحالة · One page only: every item from every consultant log sheet, filtered by slicers. Click an item to see its full revision timeline.</div>
+<div class="sub" id="asof"></div></header>
+<div class="wrap">
+<div class="slicers">
+ <div class="panel"><h3>Project <span class="ar">· المشروع</span></h3><div class="explain">Pick a project to see only its items. Pick more than one to combine them.</div><div class="slrow" id="sl-p"></div></div>
+ <div class="panel"><h3>Log type <span class="ar">· نوع اللوج</span></h3><div class="explain">The log the item belongs to: SD shop drawings, IR inspection requests, BOQ, RFI…</div><div class="slrow" id="sl-l"></div></div>
+ <div class="panel"><h3>Discipline <span class="ar">· القسم</span></h3><div class="explain">Civil, Architectural, Survey, Electrical, Mechanical or General — as recorded in the log.</div><div class="slrow" id="sl-d"></div>
+  <div class="hint">365 items have no discipline recorded in the log — included in totals, shown as —.</div></div>
+ <div class="panel"><h3>Status <span class="ar">· الحالة</span></h3><div class="explain">Where the item stands now, by its last reply: approved, not approved, still open…</div><div class="slrow" id="sl-st"></div></div>
+ <div class="panel"><h3>Final code <span class="ar">· الكود النهائي</span></h3><div class="explain">The consultant reply code on the item's last revision: A/B approved, B/C partial, C not approved, UR no reply yet.</div><div class="slrow" id="sl-code"></div>
+  <h3 style="margin-top:12px">Last revision <span class="ar">· آخر مراجعة</span></h3><div class="explain">The revision number of the item's latest submittal (REV 0 is the first).</div><div class="slrow" id="sl-rev"></div></div>
+ <div class="panel"><h3>Building / Sheet group <span class="ar">· المبنى</span></h3><div class="explain">The building or sheet group inside the log file. Type to find it, then click.</div>
+  <input type="search" id="bsearch" placeholder="Type building… e.g. B01">
+  <div class="slrow" id="sl-b" style="margin-top:8px;max-height:150px;overflow:auto"></div></div>
+ <div class="panel"><h3>Source sheet <span class="ar">· الشيت</span></h3><div class="explain">The exact sheet tab inside the Excel log file where the item is recorded.</div>
+  <input type="search" id="shsearch" placeholder="Type sheet name…">
+  <div class="slrow" id="sl-sh" style="margin-top:8px;max-height:150px;overflow:auto"></div></div>
+ <div class="panel"><h3>Years <span class="ar">· السنة</span></h3><div class="explain">Quick year slicers. For exact dates use the Dates panel.</div>
+  <label class="mini">Received year · سنة الاستلام</label><div class="slrow" id="sl-fy"></div>
+  <label class="mini" style="margin-top:8px">Reply year · سنة الرد</label><div class="slrow" id="sl-ry"></div></div>
+ <div class="panel"><h3>Time <span class="ar">· الوقت</span></h3><div class="explain">Reply time = days the consultant took on the last reply. Waiting = days an open item has waited so far.</div>
+  <label class="mini">Reply time</label>
+  <select id="rd"><option value="">Any</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days</option></select>
+  <label class="mini" style="margin-top:8px">Waiting (open items)</label>
+  <select id="wd"><option value="">Any</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days — escalated</option></select></div>
+ <div class="panel"><h3>Search <span class="ar">· بحث</span></h3><div class="explain">Searches the REF, description, activity and drawing numbers at once.</div>
+  <input type="search" id="q" placeholder="REF, description, activity, drawing no…">
+  <h3 style="margin-top:12px">Quick filters <span class="ar">· فلاتر سريعة</span></h3><div class="explain">One click for the two follow-up lists: escalated and open.</div>
+  <div class="togrow"><button class="tog" data-tog="esc">Escalated &gt; 30 days</button><button class="tog open" data-tog="open">Open UR only</button></div>
+  <label class="mini" style="margin-top:10px">Revision count · عدد المراجعات</label>
+  <select id="nrev"><option value="">Any</option><option value="1">1 revision</option><option value="2">2 revisions</option><option value="3">3 or more</option></select></div>
+ <div class="panel"><h3>Dates <span class="ar">· التواريخ</span></h3><div class="explain">Exact date ranges: when the item was first received, and when its last reply came.</div>
+  <div class="dates">
+   <div><label>First received from</label><input type="date" id="fr1"></div>
+   <div><label>First received to</label><input type="date" id="fr2"></div>
+   <div><label>Last reply from</label><input type="date" id="lr1"></div>
+   <div><label>Last reply to</label><input type="date" id="lr2"></div>
+  </div><div class="hint">Tap a date field to pick the date.</div></div>
+ <div class="panel"><h3>Sort <span class="ar">· الترتيب</span></h3><div class="explain">How the items below are ordered. Default puts escalated and longest-waiting first.</div>
+  <select id="sort"><option value="wait">Escalated &amp; longest waiting first</option><option value="reply">Last reply — newest first</option><option value="recv">First received — newest first</option><option value="ref">REF A → Z</option><option value="nrev">Most revisions first</option></select></div>
+</div>
+<div class="summary" id="summary"></div>
+<div class="resbar"><span class="big" id="rescount">…</span><span class="muted" id="resof"></span>
+ <button class="btn ghost" id="clearbtn">Clear all filters</button>
+ <button class="btn" id="csvbtn">Export filtered items (CSV)</button></div>
+<div class="lanes" id="lanes"></div>
+<div style="text-align:center;margin-top:16px"><button class="btn ghost" id="morebtn">Show more</button></div>
+<div class="footnote">Counts on slicer buttons update with your other filters. Approval 86.6% (58,087 / 67,039) on 70,063 submittals · Cancel (358) and MIM (15,217) excluded from scope.</div>
+</div>
+<footer>Programming &amp; Development — Eslam Ahmad · eslamahmadismail@gmail.com · +20 100 020 6396</footer>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STATUS={"approved": ["Approved A+B", "معتمد", "ok"], "partial_BC": ["Partial B/C", "اعتماد جزئي", "part"], "not_approved": ["Not approved C", "غير معتمد", "bad"], "open_UR": ["Open UR", "مفتوح بانتظار الرد", "open"], "responded": ["Responded", "تم الرد", "resp"], "closed": ["Closed", "مغلق", "resp"], "blank_replied": ["Replied — code not recorded", "تم الرد — الكود غير مسجل", "blank"], "blank_noreply": ["No reply, no code", "بلا رد وبلا كود", "blank"], "code_undefined_DEW": ["Code D/E/W", "كود غير معرّف", "dew"], "rare_other": ["Other recorded value", "قيمة مسجلة أخرى", "dew"]};
+let DATA=[], F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'wait'};
+let LIMIT=120;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function facetVals(key){const m=new Map();DATA.forEach(x=>{const v=x[key]||'';m.set(v,(m.get(v)||0)+1)});return m}
+function pass(x,skip){
+ if(skip!=='p'&&F.p.size&&!F.p.has(x.p))return false;
+ if(skip!=='l'&&F.l.size&&!F.l.has(x.l))return false;
+ if(skip!=='d'&&F.d.size&&!F.d.has(x.d))return false;
+ if(skip!=='st'&&F.st.size&&!F.st.has(x.st))return false;
+ if(skip!=='b'&&F.b.size&&!F.b.has(x.p+'|'+x.b))return false;
+ if(skip!=='sh'&&F.sh.size&&!F.sh.has(x.sheet))return false;
+ if(skip!=='fy'&&F.fy.size&&!F.fy.has((x.fr||'').slice(0,4)))return false;
+ if(skip!=='ry'&&F.ry.size&&!F.ry.has((x.lr||'').slice(0,4)))return false;
+ if(F.rd){if(x.rd==null)return false;const r=x.rd;if(F.rd==='le7'&&r>7)return false;if(F.rd==='8_14'&&(r<8||r>14))return false;if(F.rd==='15_30'&&(r<15||r>30))return false;if(F.rd==='gt30'&&r<=30)return false}
+ if(F.wd){if(!x.open||x.wd==null)return false;const w=x.wd;if(F.wd==='le7'&&w>7)return false;if(F.wd==='8_14'&&(w<8||w>14))return false;if(F.wd==='15_30'&&(w<15||w>30))return false;if(F.wd==='gt30'&&w<=30)return false}
+ if(skip!=='code'&&F.code.size&&!F.code.has(x.code||'—'))return false;
+ if(skip!=='rev'&&F.rev.size&&!F.rev.has(String(x.rev)))return false;
+ if(F.nrev==='1'&&x.nrev!==1)return false; if(F.nrev==='2'&&x.nrev!==2)return false; if(F.nrev==='3'&&x.nrev<3)return false;
+ if(F.esc&&!x.esc)return false; if(F.open&&!x.open)return false;
+ if(F.fr1&&(!x.fr||x.fr<F.fr1))return false; if(F.fr2&&(!x.fr||x.fr>F.fr2))return false;
+ if(F.lr1&&(!x.lr||x.lr<F.lr1))return false; if(F.lr2&&(!x.lr||x.lr>F.lr2))return false;
+ if(F.q){const q=F.q.toLowerCase();const hay=(x.ref+' '+x.desc+' '+x.act+' '+x.dwg.join(' ')).toLowerCase();if(!hay.includes(q))return false}
+ return true;
+}
+function filtered(){const r=DATA.filter(x=>pass(x));
+ if(F.sort==='wait')r.sort((a,b)=>(b.esc-a.esc)||(b.open-a.open)||((b.wd||0)-(a.wd||0)));
+ else if(F.sort==='reply')r.sort((a,b)=>(b.lr||'').localeCompare(a.lr||''));
+ else if(F.sort==='recv')r.sort((a,b)=>(b.fr||'').localeCompare(a.fr||''));
+ else if(F.sort==='ref')r.sort((a,b)=>a.ref.localeCompare(b.ref));
+ else if(F.sort==='nrev')r.sort((a,b)=>b.nrev-a.nrev||b.rows-a.rows);
+ return r}
+function countsFor(key,skip){const m=new Map();DATA.forEach(x=>{if(!pass(x,skip))return;const v=key==='b'?x.p+'|'+x.b:(x[key]||'');m.set(v,(m.get(v)||0)+1)});return m}
+function chip(key,val,label){
+ const on=F[key].has(val);return `<button class="sl ${on?'on':''}" data-k="${key}" data-v="${esc(val)}" title="${esc(label)}">${esc(label)}<span class="ct">${(countsFor(key,key).get(val)||0).toLocaleString('en-US')}</span></button>`;
+}
+function renderSlicers(){
+ const P=['ATIKA','SERRANO','ELEVEN','TALAH','LAMBORGHINI'];
+ $('#sl-p').innerHTML=P.map(v=>chip('p',v,v)).join('');
+ const logs=[...facetVals('l').keys()].sort((a,b)=>(facetVals('l').get(b)-facetVals('l').get(a)));
+ $('#sl-l').innerHTML=logs.map(v=>chip('l',v,v)).join('');
+ const discs=['Civil','Architectural','Survey','Electrical','Mechanical','General'];
+ $('#sl-d').innerHTML=discs.map(v=>chip('d',v,v)).join('');
+ $('#sl-st').innerHTML=Object.keys(STATUS).map(v=>chip('st',v,STATUS[v][0])).join('');
+ const codes=['A','B','B/C','C','D','E','W','UR','—'];
+ $('#sl-code').innerHTML=codes.map(v=>chip('code',v,v==='—'?'No code':v)).join('');
+ const revs=[...new Set(DATA.map(x=>String(x.rev)))].filter(v=>v!=='').sort((a,b)=>(parseInt(a)||99)-(parseInt(b)||99)||a.localeCompare(b));
+ $('#sl-rev').innerHTML=revs.slice(0,14).map(v=>chip('rev',v,'REV '+v)).join('');
+ const fys=[...new Set(DATA.map(x=>(x.fr||'').slice(0,4)))].filter(Boolean).sort();
+ $('#sl-fy').innerHTML=fys.map(v=>chip('fy',v,v)).join('');
+ const rys=[...new Set(DATA.map(x=>(x.lr||'').slice(0,4)))].filter(Boolean).sort();
+ $('#sl-ry').innerHTML=rys.map(v=>chip('ry',v,v)).join('');
+ renderSheets(); renderSummary();
+ renderBuildings();
+ const n=filtered().length;
+ $('#rescount').textContent=n.toLocaleString('en-US');
+ $('#resof').textContent='of '+DATA.length.toLocaleString('en-US')+' items';
+ const active=[...F.p,...F.l,...F.d,...F.st,...F.b,...F.sh,...F.code,...F.rev,...F.fy,...F.ry].length+(F.q?1:0)+(F.esc?1:0)+(F.open?1:0)+(F.fr1||F.fr2?1:0)+(F.lr1||F.lr2?1:0)+(F.nrev?1:0)+(F.rd?1:0)+(F.wd?1:0);
+ $('#clearbtn').style.visibility=active?'visible':'hidden';
+}
+function renderSheets(){
+ const q=($('#shsearch').value||'').toLowerCase();const m=countsFor('sh','sh');let vals=[...m.keys()].filter(Boolean).sort();
+ if(q)vals=vals.filter(v=>v.toLowerCase().includes(q));
+ $('#sl-sh').innerHTML=vals.slice(0,50).map(v=>chip('sh',v,v)).join('')+(vals.length>50?`<div class="more-note">${vals.length-50} more — type to narrow</div>`:'');
+}
+function renderSummary(){
+ const parts=[];
+ const add=(set,label,fmt)=>{if(set.size)parts.push(label+': '+[...set].map(fmt||(v=>v)).join(', '))};
+ add(F.p,'Project');add(F.l,'Log');add(F.d,'Discipline');add(F.st,'Status',v=>STATUS[v]?STATUS[v][0]:v);
+ add(F.code,'Code');add(F.rev,'Last REV',v=>'REV '+v);add(F.b,'Building',v=>v.replace('|',' · '));add(F.sh,'Sheet');
+ add(F.fy,'Received year');add(F.ry,'Reply year');
+ if(F.rd)parts.push('Reply time: '+$('#rd').selectedOptions[0].text);
+ if(F.wd)parts.push('Waiting: '+$('#wd').selectedOptions[0].text);
+ if(F.nrev)parts.push('Revisions: '+$('#nrev').selectedOptions[0].text);
+ if(F.esc)parts.push('Escalated > 30 days');if(F.open)parts.push('Open UR only');
+ if(F.fr1||F.fr2)parts.push('Received '+(F.fr1||'…')+' → '+(F.fr2||'…'));
+ if(F.lr1||F.lr2)parts.push('Replied '+(F.lr1||'…')+' → '+(F.lr2||'…'));
+ if(F.q)parts.push('Search: “'+F.q+'”');
+ $('#summary').innerHTML=parts.length?('<b>Showing items where</b> '+parts.map(esc).join(' &nbsp;·&nbsp; ')):'<b>Showing all items</b> — pick any slicer to narrow the list.';
+}
+function renderBuildings(){
+ const q=($('#bsearch').value||'').toLowerCase();
+ const m=countsFor('b','b');let vals=[...m.keys()].sort();
+ if(F.p.size)vals=vals.filter(v=>F.p.has(v.split('|')[0]));
+ if(q)vals=vals.filter(v=>v.toLowerCase().includes(q));
+ $('#sl-b').innerHTML=vals.slice(0,60).map(v=>chip('b',v,v.replace('|',' · '))).join('')+(vals.length>60?`<div class="more-note">${vals.length-60} more — type to narrow</div>`:'');
+}
+function codePill(x){
+ const c=x.code||'—';const cls=x.esc?'esc':(STATUS[x.st]?STATUS[x.st][2]:'');
+ return `<span class="pill ${cls}">${esc(c)}</span>${x.esc?'<span class="pill escflag">ESCALATED</span>':''}`;
+}
+function timeline(x){
+ if(!x.revs.length)return '<div class="tl-empty">No revision rows recorded.</div>';
+ return '<div class="tl">'+x.revs.map(r=>`<div class="tlrow"><span class="tlrev">REV ${esc(r[0]||'—')}</span><span class="pill sm">${esc(r[1]||'—')}</span><span>Received <b>${esc(r[2]||'—')}</b></span><span>Reply <b>${esc(r[3]||'—')}</b></span><span class="muted">${r[4]} row(s)</span></div>`).join('')+'</div>'
+ +`<div class="src">Source: ${esc(x.src)} · Sheet: ${esc(x.sheet)} ${x.link?`· <a href="${esc(x.link)}" target="_blank" rel="noopener">Open in Drive</a>`:''}</div>`
+ +(x.dwg.length?`<div class="src">Drawings: ${x.dwg.map(esc).join(' · ')}</div>`:'');
+}
+function bind(){
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.sl');if(b){const k=b.dataset.k,v=b.dataset.v;F[k].has(v)?F[k].delete(v):F[k].add(v);LIMIT=120;renderAll();return}
+  const t=e.target.closest('[data-tog]');if(t){const k=t.dataset.tog;F[k]=!F[k];t.classList.toggle('on',F[k]);LIMIT=120;renderAll();return}
+ });
+ $('#q').addEventListener('input',e=>{F.q=e.target.value.trim();LIMIT=120;renderAll()});
+ $('#bsearch').addEventListener('input',renderBuildings);
+ $('#shsearch').addEventListener('input',renderSheets);
+ $('#rd').addEventListener('change',e=>{F.rd=e.target.value;LIMIT=120;renderAll()});
+ $('#wd').addEventListener('change',e=>{F.wd=e.target.value;LIMIT=120;renderAll()});
+ $('#sort').addEventListener('change',e=>{F.sort=e.target.value;LIMIT=120;renderAll()});
+ ['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).addEventListener('change',e=>{F[id]=e.target.value;LIMIT=120;renderAll()}));
+ $('#nrev').addEventListener('change',e=>{F.nrev=e.target.value;LIMIT=120;renderAll()});
+ $('#clearbtn').addEventListener('click',()=>{F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'wait'};$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='wait';$$('[data-tog]').forEach(t=>t.classList.remove('on'));LIMIT=120;renderAll()});
+ $('#morebtn').addEventListener('click',()=>{LIMIT+=240;renderResults()});
+ $('#csvbtn').addEventListener('click',()=>{
+  const rows=filtered();const head=['Project','Log','Discipline','Building','REF','Description','Activity','Final code','Status','Last REV','Revisions','Rows','First received','Last reply','Waiting days','Escalated'];
+  const csv=[head.join(',')].concat(rows.map(x=>[x.p,x.l,x.d||'—',x.b,x.ref,x.desc,x.act,x.code||'—',STATUS[x.st]?STATUS[x.st][0]:x.st,x.rev,x.nrev,x.rows,x.fr,x.lr,x.wd??'',x.esc?'YES':''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='tracking-items-filtered.csv';a.click();
+ });
+}
+function renderAll(){renderSlicers();renderResults()}
+fetch('../data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21]}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();renderAll()});
+
+const LANES=[['escalated','Escalated > 30 days · مصعّد'],['open_UR','Open UR · مفتوح'],['not_approved','Not approved C · غير معتمد'],['partial_BC','Partial B/C · اعتماد جزئي'],['approved','Approved A+B · معتمد'],['responded','Responded · تم الرد'],['closed','Closed · مغلق'],['other','Other codes · أكواد أخرى']];
+function laneOf(x){if(x.esc)return 'escalated';if(['open_UR','not_approved','partial_BC','approved','responded','closed'].includes(x.st))return x.st;return 'other'}
+function renderResults(){
+ const rows=filtered();
+ $('#lanes').innerHTML=LANES.map(([k,label])=>{
+  const items=rows.filter(x=>laneOf(x)===k);
+  const show=items.slice(0,Math.ceil(LIMIT/3));
+  return `<section class="lane"><h4>${label}<span class="n">${items.length.toLocaleString('en-US')}</span></h4>`+
+   (show.map((x,i)=>`<div class="lcard"><div class="ref">${esc(x.ref)}</div><div class="desc">${esc(x.desc)}</div><div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div><div style="margin-top:5px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b>${x.wd??'—'}d</b>`:''}</span></div><div class="ldetail">${timeline(x)}</div></div>`).join('')||'<div class="muted">—</div>')+
+   (items.length>show.length?`<div class="more-note">+${(items.length-show.length).toLocaleString('en-US')} more in this lane — use slicers to narrow</div>`:'')+'</section>';
+ }).join('');
+ $$('#lanes .lcard').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+ $('#morebtn').style.display='none';
+}
+</script></body></html>
