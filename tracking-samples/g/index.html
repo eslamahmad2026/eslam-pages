@@ -19,6 +19,19 @@ h1{margin:0;font-size:26px;letter-spacing:.5px}h1 .gold{color:var(--acc)}
 .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:4px;gap:4px}
 .seg button{background:transparent;color:var(--ink);border:0;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:14px;font-weight:700}
 .seg button.on{background:var(--acc);color:var(--accink)}
+
+.sumwrap{max-width:980px;margin:6px auto}
+.sumhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:4px 2px 14px}
+.sumbrand{font-size:26px;font-weight:800;letter-spacing:1px;color:var(--ink)}
+.sumtitle{font-size:24px;font-weight:800;color:var(--acc);text-align:right;direction:rtl}
+.sumsub2{font-size:13px;font-weight:400;color:var(--mut);margin-top:3px}
+.sumrow{display:flex;align-items:center;gap:18px;background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:14px 20px;margin:10px 0}
+.sumnum{font-size:40px;font-weight:800;color:var(--acc);min-width:150px}
+.sumlab{font-size:19px;font-weight:700;color:var(--ink);margin-left:auto;text-align:right;direction:rtl}
+.sumsub{font-size:13px;font-weight:400;color:var(--mut);margin-top:3px;direction:ltr;text-align:right}
+.sumprojs{text-align:center;font-size:17px;font-weight:700;color:var(--ink);margin:18px 0 6px}
+.sumfoot{text-align:center;font-size:13px;color:var(--mut);margin:6px 12px 16px;line-height:1.6}
+
 .seglabel{font-size:12.5px;color:var(--mut);margin-right:2px}
 .swatches{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sw{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}
@@ -107,7 +120,7 @@ tr.detail td{background:var(--bg2)}
 .lcard .ref{font-size:12.5px;word-break:break-all;white-space:normal}
 .lcard .desc{font-size:12.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0}
 .lcard .meta{font-size:11.5px}
-.ldetail{display:none;margin-top:8px}.lcard.open .ldetail{display:block}
+.ldetail{display:none;margin-top:8px}.lcard.open .ldetail,.card.expanded .ldetail{display:block}
 </style></head><body>
 <header><h1>TRACKING <span class="gold">— Items</span></h1>
 <div class="sub">البنود فقط · One page: every item from every consultant log sheet. Filter with slicers, switch the view, pick a color.</div>
@@ -290,16 +303,14 @@ function renderResults(){
   $$('#results tr.item').forEach(tr=>tr.addEventListener('click',()=>{const x=show[+tr.dataset.i];const k=x.ref+'|'+x.p+'|'+x.b;OPENKEY=OPENKEY===k?null:k;renderResults()}));
  } else if(VIEW==='cards'){
   box.innerHTML='<div class="cards">'+show.map((x,i)=>`<article class="card ${x.esc?'esc':(STATUS[x.st]?STATUS[x.st][2]:'')}" data-i="${i}">
-   <div class="top"><div class="ref">${esc(x.ref)}</div>${codePill(x)}</div>
+   <div class="ref">${esc(x.ref)}</div>
    <div class="desc">${esc(x.desc)}</div>
-   <div class="chips"><span class="chip">${esc(x.p)}</span><span class="chip">${esc(x.l)}</span><span class="chip">${esc(x.d||'—')}</span><span class="chip">Building ${esc(x.b)}</span><span class="chip">${x.nrev} revision(s) · ${x.rows} rows</span></div>
-   <div class="revline">${x.revs.map(r=>`<span class="dot ${dotCls(r[1])}" title="REV ${esc(r[0])} — ${esc(r[1]||'—')}">${esc(r[0]||'·')}</span>`).join('<span class="muted">→</span>')}<span class="muted" style="margin-left:8px">Last reply ${esc(x.lr||'—')}</span></div>
-   ${x.open?`<div class="wait" style="color:${x.esc?'#FF9B94':'#F0B95E'};margin-top:8px">Waiting ${x.wd??'—'} days</div>`:''}
+   <div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div>
+   <div style="margin-top:6px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b style="color:${x.esc?'#FF9B94':'#F0B95E'}">${x.wd??'—'}d waiting</b>`:''}</span></div>
+   <div class="ldetail">${x.act?`<div class="src">Activity: ${esc(x.act)}</div>`:''}${timeline(x)}</div>
   </article>`).join('')+'</div>'+(rows.length?'':'<div class="muted">No items match these filters.</div>');
-  $$('#results .card').forEach(c=>c.addEventListener('click',()=>{const x=show[+c.dataset.i];
-   $('#drawerbody').innerHTML=`<h2>${esc(x.ref)}</h2><div>${codePill(x)}</div><p>${esc(x.desc)}</p><div class="chips"><span class="chip">${esc(x.p)}</span><span class="chip">${esc(x.l)}</span><span class="chip">${esc(x.d||'—')}</span><span class="chip">Building ${esc(x.b)}</span></div>${x.act?`<div class="src">Activity: ${esc(x.act)}</div>`:''}${timeline(x)}`;
-   $('#drawer').classList.add('open')}));
- } else {
+  $$('#results .card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('expanded')));
+ } else if(VIEW==='lanes'){
   const LANES=[['escalated','Escalated > 30 days · مصعّد'],['open_UR','Open UR · مفتوح'],['not_approved','Not approved C · غير معتمد'],['partial_BC','Partial B/C · اعتماد جزئي'],['approved','Approved A+B · معتمد'],['responded','Responded · تم الرد'],['closed','Closed · مغلق'],['other','Other codes · أكواد أخرى']];
   const laneOf=x=>x.esc?'escalated':(['open_UR','not_approved','partial_BC','approved','responded','closed'].includes(x.st)?x.st:'other');
   box.innerHTML='<div class="lanes">'+LANES.map(([k,label])=>{
@@ -310,7 +321,7 @@ function renderResults(){
   }).join('')+'</div>';
   $$('#results .lcard').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
  }
- $('#morebtn').style.display=(VIEW!=='lanes'&&rows.length>LIMIT)?'inline-block':'none';
+ $('#morebtn').style.display=((VIEW==='table'||VIEW==='cards')&&rows.length>LIMIT)?'inline-block':'none';
 }
 function renderAll(){renderSlicers();renderResults()}
 function bind(){
