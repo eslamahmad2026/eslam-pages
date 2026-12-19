@@ -152,7 +152,7 @@ function filtered(){const r=DATA.filter(x=>pass(x));
  else if(F.sort==='ref')r.sort((a,b)=>a.ref.localeCompare(b.ref));
  else if(F.sort==='nrev')r.sort((a,b)=>b.nrev-a.nrev||b.rows-a.rows);
  return r}
-function countsFor(key,skip){const m=new Map();DATA.forEach(x=>{if(!pass(x,skip))return;const v=key==='b'?x.p+'|'+x.b:key==='sh'?(x.sheet||''):(x[key]||'');m.set(v,(m.get(v)||0)+1)});return m}
+function countsFor(key,skip){const m=new Map();DATA.forEach(x=>{if(!pass(x,skip))return;const v=key==='b'?x.p+'|'+x.b:key==='sh'?(x.sheet||''):key==='fy'?(x.fr||'').slice(0,4):key==='ry'?(x.lr||'').slice(0,4):key==='code'?(x.code||'—'):key==='rev'?String(x.rev):(x[key]||'');m.set(v,(m.get(v)||0)+1)});return m}
 function chip(key,val,label){
  const on=F[key].has(val);return `<button class="sl ${on?'on':''}" data-k="${key}" data-v="${esc(val)}" title="${esc(label)}">${esc(label)}<span class="ct">${(countsFor(key,key).get(val)||0).toLocaleString('en-US')}</span></button>`;
 }
@@ -166,8 +166,8 @@ function renderSlicers(){
  $('#sl-st').innerHTML=Object.keys(STATUS).map(v=>chip('st',v,STATUS[v][0])).join('');
  const codes=['A','B','B/C','C','D','E','W','UR','—'];
  $('#sl-code').innerHTML=codes.map(v=>chip('code',v,v==='—'?'No code':v)).join('');
- const revs=[...new Set(DATA.map(x=>String(x.rev)))].filter(v=>v!=='').sort((a,b)=>(parseInt(a)||99)-(parseInt(b)||99)||a.localeCompare(b));
- $('#sl-rev').innerHTML=revs.slice(0,14).map(v=>chip('rev',v,'REV '+v)).join('');
+ const revm=facetVals('rev');const revs=[...revm.keys()].map(String).filter(v=>v!=='').sort((a,b)=>revm.get(b)-revm.get(a));
+ $('#sl-rev').innerHTML=revs.slice(0,12).map(v=>chip('rev',v,'REV '+v)).join('')+(revs.length>12?`<div class="more-note">${revs.length-12} rarer revision labels in the logs — use Search to reach them</div>`:'');
  const fys=[...new Set(DATA.map(x=>(x.fr||'').slice(0,4)))].filter(Boolean).sort();
  $('#sl-fy').innerHTML=fys.map(v=>chip('fy',v,v)).join('');
  const rys=[...new Set(DATA.map(x=>(x.lr||'').slice(0,4)))].filter(Boolean).sort();
