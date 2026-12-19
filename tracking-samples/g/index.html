@@ -37,28 +37,36 @@ h1{margin:0;font-size:26px;letter-spacing:.5px}h1 .gold{color:var(--acc)}
 .sw{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line2);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}
 .sw.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);font-weight:700}
 .dotc{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2)}
-.slicers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
-.panel h3{margin:0 0 6px;font-size:13px;letter-spacing:.8px;color:var(--acc);text-transform:uppercase}
-.panel h3 .ar{color:var(--faint);text-transform:none;letter-spacing:0;font-weight:400}
-.explain{font-size:12.5px;color:var(--mut);margin:0 0 9px;line-height:1.45}
-.mini{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
-.slrow{display:flex;flex-wrap:wrap;gap:6px}
-.sl{background:var(--panel2);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px;display:inline-flex;gap:7px;align-items:center}
-.sl:hover{border-color:var(--acc)}
-.sl.on{background:linear-gradient(180deg,var(--sel1),var(--sel2));border-color:var(--selb);color:#fff;font-weight:700;box-shadow:0 0 0 1px #2FD08F55}
-.sl .ct{font-size:11px;background:#00000033;border-radius:20px;padding:1px 7px;color:var(--mut)}
-html[data-theme="light"] .sl .ct{background:#14264f14;color:var(--mut)}
-.sl.on .ct{color:#fff}
-input[type=search],input[type=date],select{background:var(--input);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
+.fpanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.preset{padding:8px 14px}
+.preset.on{background:#8A2F2B;border-color:#E0655F;color:#fff}
+.flabel{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;display:block;margin:9px 0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pchipbtn{border:1.5px solid var(--acc);background:var(--panel2);color:var(--acc);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:700;display:inline-flex;gap:7px;align-items:center}
+.pchipbtn:hover{border-color:var(--ink);color:var(--ink)}
+.pchipbtn.on{background:linear-gradient(180deg,#23A873,#177A52);color:#fff;border-color:#2FBF8F;font-weight:800;box-shadow:0 0 0 2px rgba(47,191,143,.35)}
+.pchipbtn.all{border-style:dashed;border-color:var(--line2);color:var(--ink)}
+.pchipbtn.all.on{border-style:solid;background:linear-gradient(180deg,#23A873,#177A52);color:#fff;border-color:#2FBF8F}
+.pchipbtn.multi{border-color:var(--line2);color:var(--mut);background:transparent}
+.pchipbtn.multi.on{border-color:#2FBF8F;color:#2FBF8F;background:rgba(47,191,143,.12)}
+.chipbtn{border:1px solid var(--line2);background:var(--panel2);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-weight:600;display:inline-flex;gap:7px;align-items:center}
+.chipbtn:hover{border-color:var(--acc)}
+.chipbtn.on{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:800}
+.ct{font-size:11px;background:#00000033;border-radius:20px;padding:1px 7px;color:var(--mut)}
+html[data-theme="light"] .ct{background:#14264f14}
+.chipbtn.on .ct,.pchipbtn.on .ct{color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:9px;margin-top:10px}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr 1fr}.pchipbtn,.chipbtn{padding:6px 10px;font-size:12px}.preset{padding:7px 10px;font-size:12.5px}}
+.fgrid label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
+input[type=search],input[type=date],input[type=number],select{background:var(--input);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
 input[type=date]{color-scheme:dark}html[data-theme="light"] input[type=date]{color-scheme:light}
-.dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dates input{min-width:0;padding:8px 6px;font-size:13px}
-.dates label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+.datewrap{display:flex;gap:6px}
+.datewrap input{flex:1;min-width:0}
+.datebtn{background:var(--acc);color:var(--accink);border:0;border-radius:8px;padding:0 10px;cursor:pointer;font-size:15px}
+.datehint{font-size:11.5px;color:var(--faint);margin-top:4px}
+.datepicked{color:var(--acc);font-weight:700;margin-left:6px}
 .hint{font-size:11.5px;color:var(--faint);margin-top:5px}
-.togrow{display:flex;gap:8px;flex-wrap:wrap}
-.tog{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:13.5px}
-.tog.on{background:#8A2F2B;border-color:#E0655F;color:#fff;font-weight:700}
-.tog.open.on{background:#7A5A1E;border-color:var(--acc);color:#fff}
 .summary{background:var(--bg2);border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--ink);margin-bottom:4px;opacity:.95}
 .summary b{color:var(--acc)}
 .resbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 10px}
@@ -123,7 +131,7 @@ tr.detail td{background:var(--bg2)}
 .ldetail{display:none;margin-top:8px}.lcard.open .ldetail,.card.expanded .ldetail{display:block}
 </style></head><body>
 <header><h1>TRACKING <span class="gold">— Items</span></h1>
-<div class="sub">البنود فقط · One page: every item from every consultant log sheet. Filter with slicers, switch the view, pick a color.</div>
+<div class="sub">البنود فقط · One page: every item from every consultant log sheet. الفلترة بالطريقة القديمة: شرائح المشروعات وفلاتر مدمجة · Old-style filtering: project chips and compact filters. Switch the view, pick a color.</div>
 <div class="sub" id="asof"></div></header>
 <div class="wrap">
 <div class="toolbar">
@@ -141,53 +149,48 @@ tr.detail td{background:var(--bg2)}
  <button class="sw" id="refreshBtn" onclick="requestRefresh()" title="بعد تحديث الشيتات على Drive اضغط هنا لبدء تحديث الموقع فورًا">تحديث الآن ⟳</button><span id="refreshMsg" aria-live="polite" style="font-size:12.5px;color:var(--mut)"></span>
 </div>
 
-<div class="slicers">
- <div class="panel"><h3>Project <span class="ar">· المشروع</span></h3><div class="explain">Pick a project to see only its items. Pick more than one to combine them.</div><div class="slrow" id="sl-p"></div></div>
- <div class="panel"><h3>Log type <span class="ar">· نوع اللوج</span></h3><div class="explain">The log the item belongs to: SD shop drawings, IR inspection requests, BOQ, RFI…</div><div class="slrow" id="sl-l"></div></div>
- <div class="panel"><h3>Discipline <span class="ar">· القسم</span></h3><div class="explain">Civil, Architectural, Survey, Electrical, Mechanical or General — as recorded in the log.</div><div class="slrow" id="sl-d"></div>
-  <div class="hint">365 items have no discipline recorded in the log — included in totals, shown as —.</div></div>
- <div class="panel"><h3>Status <span class="ar">· الحالة</span></h3><div class="explain">Where the item stands now, by its last reply: approved, not approved, still open…</div><div class="slrow" id="sl-st"></div></div>
- <div class="panel"><h3>Final code <span class="ar">· الكود النهائي</span></h3><div class="explain">The consultant reply code on the item's last revision: A/B approved, B/C partial, C not approved, UR no reply yet.</div><div class="slrow" id="sl-code"></div>
-  <h3 style="margin-top:12px">Last revision <span class="ar">· آخر مراجعة</span></h3><div class="explain">The revision number of the item's latest submittal (REV 0 is the first).</div><div class="slrow" id="sl-rev"></div></div>
- <div class="panel"><h3>Building / Sheet group <span class="ar">· المبنى</span></h3><div class="explain">The building or sheet group inside the log file. Type to find it, then click.</div>
-  <input type="search" id="bsearch" placeholder="Type building… e.g. B01">
-  <div class="slrow" id="sl-b" style="margin-top:8px;max-height:150px;overflow:auto"></div></div>
- <div class="panel"><h3>Source sheet <span class="ar">· الشيت</span></h3><div class="explain">The exact sheet tab inside the Excel log file where the item is recorded.</div>
-  <input type="search" id="shsearch" placeholder="Type sheet name…">
-  <div class="slrow" id="sl-sh" style="margin-top:8px;max-height:150px;overflow:auto"></div></div>
- <div class="panel"><h3>Years <span class="ar">· السنة</span></h3><div class="explain">Quick year slicers. For exact dates use the Dates panel.</div>
-  <label class="mini">Received year · سنة الاستلام</label><div class="slrow" id="sl-fy"></div>
-  <label class="mini" style="margin-top:8px">Reply year · سنة الرد</label><div class="slrow" id="sl-ry"></div></div>
- <div class="panel"><h3>Time <span class="ar">· الوقت</span></h3><div class="explain">Reply time = days the consultant took on the last reply. Waiting = days an open item has waited so far.</div>
-  <label class="mini">Reply time</label>
-  <select id="rd"><option value="">Any</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days</option></select>
-  <label class="mini" style="margin-top:8px">Waiting (open items)</label>
-  <select id="wd"><option value="">Any</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days — escalated</option></select></div>
- <div class="panel"><h3>Search <span class="ar">· بحث</span></h3><div class="explain">Searches the REF, description, activity and drawing numbers at once.</div>
-  <input type="search" id="q" placeholder="REF, description, activity, drawing no…">
-  <h3 style="margin-top:12px">Quick filters <span class="ar">· فلاتر سريعة</span></h3><div class="explain">One click for the two follow-up lists: escalated and open.</div>
-  <div class="togrow"><button class="tog" data-tog="esc">Escalated &gt; 30 days</button><button class="tog open" data-tog="open">Open UR only</button></div>
-  <label class="mini" style="margin-top:10px">Revision count · عدد المراجعات</label>
-  <select id="nrev"><option value="">Any</option><option value="1">1 revision</option><option value="2">2 revisions</option><option value="3">3 or more</option></select></div>
- <div class="panel"><h3>Dates <span class="ar">· التواريخ</span></h3><div class="explain">Exact date ranges: when the item was first received, and when its last reply came.</div>
-  <div class="dates">
-   <div><label>First received from</label><input type="date" id="fr1"></div>
-   <div><label>First received to</label><input type="date" id="fr2"></div>
-   <div><label>Last reply from</label><input type="date" id="lr1"></div>
-   <div><label>Last reply to</label><input type="date" id="lr2"></div>
-  </div><div class="hint">Tap a date field to pick the date.</div></div>
- <div class="panel"><h3>Sort <span class="ar">· الترتيب</span></h3><div class="explain">How the items below are ordered. Default puts escalated and longest-waiting first.</div>
-  <select id="sort"><option value="wait">Escalated &amp; longest waiting first</option><option value="reply">Last reply — newest first</option><option value="recv">First received — newest first</option><option value="ref">REF A → Z</option><option value="nrev">Most revisions first</option></select></div>
+<div class="fpanel">
+ <div class="presets">
+  <button class="btn preset" data-preset="open">المفتوح UR · Open UR</button>
+  <button class="btn preset" data-preset="esc">المصعّد (أكثر من 30 يومًا) · Escalated</button>
+  <button class="btn preset" data-preset="bc">اعتماد جزئي B/C</button>
+  <button class="btn preset" data-preset="dew">أكواد D/E/W</button>
+ </div>
+ <span class="flabel">Projects · المشروعات</span>
+ <div class="chips" id="pchips"></div>
+ <p class="hint">ضغطة على مشروع تختاره وحده بالأخضر الزمردي، وزر «اختيار أكثر من مشروع» يسمح باختيار أكثر من مشروع، و«الكل» يعيد الجميع. One click selects a single project (emerald); “Select more than one project” picks several; All restores every project.</p>
+ <span class="flabel">Log type · اللوج</span>
+ <div class="chips" id="lchips"></div>
+ <p class="hint">نفس الأسلوب: ضغطة تعزل لوجًا واحدًا، وضغطات إضافية تضيف لوجات أخرى.</p>
+ <div class="fgrid">
+  <div><label>Discipline · القسم</label><select id="f-d"></select><div class="hint">365 items: no discipline recorded — in totals, shown as —.</div></div>
+  <div><label>Building · المبنى</label><select id="f-b"></select></div>
+  <div><label>Status · الحالة</label><select id="f-st"></select></div>
+  <div><label>Final code · الكود النهائي</label><select id="f-code"></select></div>
+  <div><label>Last revision · آخر مراجعة</label><select id="f-rev"></select></div>
+  <div><label>Source sheet · الشيت</label><select id="f-sh"></select></div>
+  <div><label>Received year · سنة الاستلام</label><select id="f-fy"></select></div>
+  <div><label>Reply year · سنة الرد</label><select id="f-ry"></select></div>
+  <div><label>Reply time · زمن الرد</label><select id="rd"><option value="">Any · الكل</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days</option></select></div>
+  <div><label>Waiting (open items) · الانتظار</label><select id="wd"><option value="">Any · الكل</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days — escalated</option></select></div>
+  <div><label>Revision count · عدد المراجعات</label><select id="nrev"><option value="">Any · الكل</option><option value="1">1 revision</option><option value="2">2 revisions</option><option value="3">3 or more</option></select></div>
+  <div><label>Sort · الترتيب</label><select id="sort"><option value="wait">Escalated &amp; longest waiting first</option><option value="reply">Last reply — newest first</option><option value="recv">First received — newest first</option><option value="ref">REF A → Z</option><option value="nrev">Most revisions first</option></select></div>
+  <div><label>First received from · الاستلام من</label><div class="datewrap"><input type="date" id="fr1"><button type="button" class="datebtn" data-datebtn="fr1" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-fr1"></span></p></div>
+  <div><label>First received to · الاستلام إلى</label><div class="datewrap"><input type="date" id="fr2"><button type="button" class="datebtn" data-datebtn="fr2" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-fr2"></span></p></div>
+  <div><label>Last reply from · الرد من</label><div class="datewrap"><input type="date" id="lr1"><button type="button" class="datebtn" data-datebtn="lr1" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-lr1"></span></p></div>
+  <div><label>Last reply to · الرد إلى</label><div class="datewrap"><input type="date" id="lr2"><button type="button" class="datebtn" data-datebtn="lr2" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-lr2"></span></p></div>
+  <div><label>Search REF / description / activity · بحث</label><input type="search" id="q" placeholder="REF or words…"></div>
+ </div>
 </div>
 <div class="summary" id="summary"></div>
 <div class="resbar"><span class="big" id="rescount">…</span><span class="muted" id="resof"></span>
- <button class="btn ghost" id="clearbtn">Clear all filters</button>
- <button class="btn" id="csvbtn">Export filtered items (CSV)</button></div>
+ <button class="btn ghost" id="clearbtn">مسح الفلاتر · Reset</button>
+ <button class="btn" id="csvbtn">Export filtered items (CSV)</button> <button class="btn ghost" id="linkbtn" title="انسخ رابط هذه الفلترة لفتحها على نفس النتيجة">Copy link · انسخ الرابط</button></div>
 
 <div id="results"></div>
 <aside id="drawer"><button class="btn ghost" id="closebtn">Close ✕</button><div id="drawerbody"></div></aside>
 <div style="text-align:center;margin-top:16px"><button class="btn ghost" id="morebtn">Show more</button></div>
-<div class="footnote">Counts on slicer buttons update with your other filters. Approval 86.6% (58,269 / 67,250) on 70,153 submittals · Cancel (364) and MIM (15,231) excluded from scope.</div>
+<div class="footnote">Counts on the filter buttons update with your other filters. Approval 86.6% (58,269 / 67,250) on 70,153 submittals · Cancel (364) and MIM (15,231) excluded from scope.</div>
 </div>
 <footer>Programming &amp; Development — Eslam Ahmad · eslamahmadismail@gmail.com · +20 100 020 6396</footer>
 <script>
@@ -201,7 +204,21 @@ let LIMIT=120, OPENKEY=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setTheme(t){THEME=t;document.documentElement.setAttribute('data-theme',t);$$('.sw').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));try{localStorage.setItem('tracking-items-theme',t)}catch(e){}syncUrl()}
 function setView(v){VIEW=v;$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));syncUrl();renderResults()}
-function syncUrl(){const u=new URL(location.href);u.searchParams.set('view',VIEW);u.searchParams.set('theme',THEME);history.replaceState(null,'',u)}
+const SETKEYS=['p','l','d','st','b','sh','code','rev','fy','ry'];
+function syncUrl(){const u=new URL(location.href);u.searchParams.set('view',VIEW);u.searchParams.set('theme',THEME);
+ SETKEYS.forEach(k=>{if(F[k].size)u.searchParams.set(k,[...F[k]].map(encodeURIComponent).join('~'));else u.searchParams.delete(k)});
+ [['rd',F.rd],['wd',F.wd],['nrev',F.nrev],['q',F.q],['fr1',F.fr1],['fr2',F.fr2],['lr1',F.lr1],['lr2',F.lr2]].forEach(([k,v])=>{if(v)u.searchParams.set(k,v);else u.searchParams.delete(k)});
+ if(F.sort&&F.sort!=='wait')u.searchParams.set('sort',F.sort);else u.searchParams.delete('sort');
+ if(F.esc)u.searchParams.set('esc','1');else u.searchParams.delete('esc');
+ if(F.open)u.searchParams.set('open','1');else u.searchParams.delete('open');
+ history.replaceState(null,'',u)}
+function applyUrlFilters(){SETKEYS.forEach(k=>{const v=params.get(k);if(v)v.split('~').forEach(x=>{try{F[k].add(decodeURIComponent(x))}catch(e){F[k].add(x)}})});
+ const ok=(k,vals)=>{const v=params.get(k);if(v&&vals.includes(v))F[k]=v};
+ ok('rd',['le7','8_14','15_30','gt30']);ok('wd',['le7','8_14','15_30','gt30']);ok('nrev',['1','2','3']);ok('sort',['wait','reply','recv','ref','nrev']);
+ ['fr1','fr2','lr1','lr2'].forEach(k=>{const v=params.get(k);if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v))F[k]=v});
+ const q=params.get('q');if(q)F.q=q;
+ if(params.get('esc')==='1')F.esc=true; if(params.get('open')==='1')F.open=true;}
+function applyControls(){$('#q').value=F.q;['rd','wd','nrev','sort'].forEach(id=>{$('#'+id).value=F[id]});['fr1','fr2','lr1','lr2'].forEach(id=>{$('#'+id).value=F[id]});if(F.p.size>1)MULTI=true;updatePicked();}
 function facetVals(key){const m=new Map();DATA.forEach(x=>{const v=x[key]||'';m.set(v,(m.get(v)||0)+1)});return m}
 function pass(x,skip){
  if(skip!=='p'&&F.p.size&&!F.p.has(x.p))return false;
@@ -231,44 +248,53 @@ function filtered(){const r=DATA.filter(x=>pass(x));
  else if(F.sort==='nrev')r.sort((a,b)=>b.nrev-a.nrev||b.rows-a.rows);
  return r}
 function countsFor(key,skip){const m=new Map();DATA.forEach(x=>{if(!pass(x,skip))return;const v=key==='b'?x.p+'|'+x.b:key==='sh'?(x.sheet||''):key==='fy'?(x.fr||'').slice(0,4):key==='ry'?(x.lr||'').slice(0,4):key==='code'?(x.code||'—'):key==='rev'?String(x.rev):(x[key]||'');m.set(v,(m.get(v)||0)+1)});return m}
-function chip(key,val,label){
- const on=F[key].has(val);return `<button class="sl ${on?'on':''}" data-k="${key}" data-v="${esc(val)}" title="${esc(label)}">${esc(label)}<span class="ct">${(countsFor(key,key).get(val)||0).toLocaleString('en-US')}</span></button>`;
+let MULTI=false;
+function pchipHtml(){
+ const P=['ATIKA','SERRANO','ELEVEN','TALAH','LAMBORGHINI'];const m=countsFor('p','p');
+ let h=`<button class="pchipbtn all ${F.p.size?'':'on'}" data-pchip="ALL">الكل · All<span class="ct">${DATA.length.toLocaleString('en-US')}</span></button>`;
+ h+=P.map(v=>`<button class="pchipbtn ${F.p.has(v)?'on':''}" data-pchip="${v}">${F.p.has(v)?'✓ ':''}${v}<span class="ct">${(m.get(v)||0).toLocaleString('en-US')}</span></button>`).join('');
+ h+=`<button class="pchipbtn multi ${MULTI?'on':''}" data-pchip="MULTI">+ اختيار أكثر من مشروع</button>`;
+ return h;
 }
-function renderSlicers(){
- const P=['ATIKA','SERRANO','ELEVEN','TALAH','LAMBORGHINI'];
- $('#sl-p').innerHTML=P.map(v=>chip('p',v,v)).join('');
- const logs=[...facetVals('l').keys()].sort((a,b)=>(facetVals('l').get(b)-facetVals('l').get(a)));
- $('#sl-l').innerHTML=logs.map(v=>chip('l',v,v)).join('');
- const discs=['Civil','Architectural','Survey','Electrical','Mechanical','General'];
- $('#sl-d').innerHTML=discs.map(v=>chip('d',v,v)).join('');
- $('#sl-st').innerHTML=Object.keys(STATUS).map(v=>chip('st',v,STATUS[v][0])).join('');
- const codes=['A','B','B/C','C','D','E','W','UR','—'];
- $('#sl-code').innerHTML=codes.map(v=>chip('code',v,v==='—'?'No code':v)).join('');
+function lchipHtml(){
+ const m=countsFor('l','l');const logs=[...facetVals('l').keys()].sort((a,b)=>facetVals('l').get(b)-facetVals('l').get(a));
+ return logs.map(v=>`<button class="chipbtn ${F.l.has(v)?'on':''}" data-lchip="${esc(v)}">${esc(v)}<span class="ct">${(m.get(v)||0).toLocaleString('en-US')}</span></button>`).join('');
+}
+function fillSelect(id,key,options,allLabel){
+ const sel=$('#'+id);const m=countsFor(key,key);
+ let h=`<option value="">${allLabel}</option>`;
+ if(F[key].size>1)h+=`<option value="__multi">عدة اختيارات (${F[key].size})</option>`;
+ h+=options.map(([v,label])=>`<option value="${esc(v)}">${esc(label)} (${(m.get(v)||0).toLocaleString('en-US')})</option>`).join('');
+ sel.innerHTML=h;
+ sel.value=F[key].size===1?[...F[key]][0]:(F[key].size>1?'__multi':'');
+}
+function renderFilters(){
+ $('#pchips').innerHTML=pchipHtml();
+ $('#lchips').innerHTML=lchipHtml();
+ fillSelect('f-d','d',['Civil','Architectural','Survey','Electrical','Mechanical','General'].map(v=>[v,v]),'All disciplines · كل الأقسام');
+ const bm=countsFor('b','b');let bvals=[...bm.keys()].sort();
+ if(F.p.size)bvals=bvals.filter(v=>F.p.has(v.split('|')[0])||F.b.has(v));
+ fillSelect('f-b','b',bvals.map(v=>[v,v.replace('|',' · ')]),'All buildings · كل المباني');
+ fillSelect('f-st','st',Object.keys(STATUS).map(v=>[v,STATUS[v][0]+' · '+STATUS[v][1]]),'All statuses · كل الحالات');
+ fillSelect('f-code','code',['A','B','B/C','C','D','E','W','UR','—'].map(v=>[v,v==='—'?'No code · بلا كود':v]),'All codes · كل الأكواد');
  const revm=facetVals('rev');const revs=[...revm.keys()].map(String).filter(v=>v!=='').sort((a,b)=>revm.get(b)-revm.get(a));
- $('#sl-rev').innerHTML=revs.slice(0,12).map(v=>chip('rev',v,'REV '+v)).join('')+(revs.length>12?`<div class="more-note">${revs.length-12} rarer revision labels in the logs — use Search to reach them</div>`:'');
+ fillSelect('f-rev','rev',revs.map(v=>[v,'REV '+v]),'All revisions · كل المراجعات');
+ const shm=countsFor('sh','sh');fillSelect('f-sh','sh',[...shm.keys()].filter(Boolean).sort().map(v=>[v,v]),'All sheets · كل الشيتات');
  const fys=[...new Set(DATA.map(x=>(x.fr||'').slice(0,4)))].filter(Boolean).sort();
- $('#sl-fy').innerHTML=fys.map(v=>chip('fy',v,v)).join('');
+ fillSelect('f-fy','fy',fys.map(v=>[v,v]),'Any year · أي سنة');
  const rys=[...new Set(DATA.map(x=>(x.lr||'').slice(0,4)))].filter(Boolean).sort();
- $('#sl-ry').innerHTML=rys.map(v=>chip('ry',v,v)).join('');
- renderBuildings(); renderSheets(); renderSummary();
+ fillSelect('f-ry','ry',rys.map(v=>[v,v]),'Any year · أي سنة');
+ $$('[data-preset]').forEach(b=>{const k=b.dataset.preset;b.classList.toggle('on',k==='open'?F.open:k==='esc'?F.esc:k==='bc'?F.code.has('B/C'):F.st.has('code_undefined_DEW'))});
+ renderSummary();
  const n=filtered().length;
  $('#rescount').textContent=n.toLocaleString('en-US');
  $('#resof').textContent='of '+DATA.length.toLocaleString('en-US')+' items';
  const active=[...F.p,...F.l,...F.d,...F.st,...F.b,...F.sh,...F.code,...F.rev,...F.fy,...F.ry].length+(F.q?1:0)+(F.esc?1:0)+(F.open?1:0)+(F.fr1||F.fr2?1:0)+(F.lr1||F.lr2?1:0)+(F.nrev?1:0)+(F.rd?1:0)+(F.wd?1:0);
  $('#clearbtn').style.visibility=active?'visible':'hidden';
 }
-function renderBuildings(){
- const q=($('#bsearch').value||'').toLowerCase();
- const m=countsFor('b','b');let vals=[...m.keys()].sort();
- if(F.p.size)vals=vals.filter(v=>F.p.has(v.split('|')[0]));
- if(q)vals=vals.filter(v=>v.toLowerCase().includes(q));
- $('#sl-b').innerHTML=vals.slice(0,60).map(v=>chip('b',v,v.replace('|',' · '))).join('')+(vals.length>60?`<div class="more-note">${vals.length-60} more — type to narrow</div>`:'');
-}
-function renderSheets(){
- const q=($('#shsearch').value||'').toLowerCase();const m=countsFor('sh','sh');let vals=[...m.keys()].filter(Boolean).sort();
- if(q)vals=vals.filter(v=>v.toLowerCase().includes(q));
- $('#sl-sh').innerHTML=vals.slice(0,50).map(v=>chip('sh',v,v)).join('')+(vals.length>50?`<div class="more-note">${vals.length-50} more — type to narrow</div>`:'');
-}
+function fmtPicked(v){if(!v)return'';const d=new Date(v+'T00:00:00');return '✓ '+d.getDate()+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+d.getFullYear()}
+function updatePicked(){['fr1','fr2','lr1','lr2'].forEach(id=>{$('#picked-'+id).textContent=fmtPicked(F[id])})}
+function clearAll(){F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'wait'};MULTI=false;$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='wait';updatePicked();LIMIT=120;renderAll()}
 function renderSummary(){
  const parts=[];
  const add=(set,label,fmt)=>{if(set.size)parts.push(label+': '+[...set].map(fmt||(v=>v)).join(', '))};
@@ -282,7 +308,7 @@ function renderSummary(){
  if(F.fr1||F.fr2)parts.push('Received '+(F.fr1||'…')+' → '+(F.fr2||'…'));
  if(F.lr1||F.lr2)parts.push('Replied '+(F.lr1||'…')+' → '+(F.lr2||'…'));
  if(F.q)parts.push('Search: “'+F.q+'”');
- $('#summary').innerHTML=parts.length?('<b>Showing items where</b> '+parts.map(esc).join(' &nbsp;·&nbsp; ')):'<b>Showing all items</b> — pick any slicer to narrow the list.';
+ $('#summary').innerHTML=parts.length?('<b>Showing items where</b> '+parts.map(esc).join(' &nbsp;·&nbsp; ')):'<b>Showing all items</b> — pick any filter to narrow the list.';
 }
 function codePill(x){
  const c=x.code||'—';const cls=x.esc?'esc':(STATUS[x.st]?STATUS[x.st][2]:'');
@@ -317,29 +343,40 @@ function renderResults(){
    const items=rows.filter(x=>laneOf(x)===k);const sh=items.slice(0,Math.ceil(LIMIT/3));
    return `<section class="lane"><h4>${label}<span class="n">${items.length.toLocaleString('en-US')}</span></h4>`+
     (sh.map(x=>`<div class="lcard"><div class="ref">${esc(x.ref)}</div><div class="desc">${esc(x.desc)}</div><div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div><div style="margin-top:5px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b>${x.wd??'—'}d</b>`:''}</span></div><div class="ldetail">${timeline(x)}</div></div>`).join('')||'<div class="muted">—</div>')+
-    (items.length>sh.length?`<div class="more-note">+${(items.length-sh.length).toLocaleString('en-US')} more in this lane — use slicers to narrow</div>`:'')+'</section>';
+    (items.length>sh.length?`<div class="more-note">+${(items.length-sh.length).toLocaleString('en-US')} more in this lane — use the filters to narrow</div>`:'')+'</section>';
   }).join('')+'</div>';
   $$('#results .lcard').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
  }
  $('#morebtn').style.display=((VIEW==='table'||VIEW==='cards')&&rows.length>LIMIT)?'inline-block':'none';
 }
-function renderAll(){renderSlicers();renderResults()}
+function renderAll(){renderFilters();renderResults();syncUrl()}
 function bind(){
  document.addEventListener('click',e=>{
-  const b=e.target.closest('.sl');if(b){const k=b.dataset.k,v=b.dataset.v;F[k].has(v)?F[k].delete(v):F[k].add(v);LIMIT=120;renderAll();return}
-  const t=e.target.closest('[data-tog]');if(t){const k=t.dataset.tog;F[k]=!F[k];t.classList.toggle('on',F[k]);LIMIT=120;renderAll();return}
+  const pc=e.target.closest('[data-pchip]');if(pc){const v=pc.dataset.pchip;
+   if(v==='ALL'){F.p.clear();MULTI=false}
+   else if(v==='MULTI'){MULTI=!MULTI}
+   else if(MULTI){F.p.has(v)?F.p.delete(v):F.p.add(v)}
+   else{F.p=(F.p.size===1&&F.p.has(v))?new Set():new Set([v])}
+   LIMIT=120;renderAll();return}
+  const lc=e.target.closest('[data-lchip]');if(lc){const v=lc.dataset.lchip;F.l.has(v)?F.l.delete(v):F.l.add(v);LIMIT=120;renderAll();return}
+  const pr=e.target.closest('[data-preset]');if(pr){const k=pr.dataset.preset;
+   if(k==='open')F.open=!F.open; else if(k==='esc')F.esc=!F.esc;
+   else if(k==='bc')F.code=F.code.has('B/C')?new Set():new Set(['B/C']);
+   else if(k==='dew')F.st=F.st.has('code_undefined_DEW')?new Set():new Set(['code_undefined_DEW']);
+   LIMIT=120;renderAll();return}
+  const db=e.target.closest('[data-datebtn]');if(db){const inp=$('#'+db.dataset.datebtn);if(inp.showPicker)inp.showPicker();else{inp.focus();inp.click()}return}
   const vb=e.target.closest('.seg button');if(vb){setView(vb.dataset.view);return}
   const sw=e.target.closest('.sw');if(sw){setTheme(sw.dataset.theme);return}
  });
  $('#q').addEventListener('input',e=>{F.q=e.target.value.trim();LIMIT=120;renderAll()});
- $('#bsearch').addEventListener('input',renderBuildings);
- $('#shsearch').addEventListener('input',renderSheets);
+ [['f-d','d'],['f-b','b'],['f-st','st'],['f-code','code'],['f-rev','rev'],['f-sh','sh'],['f-fy','fy'],['f-ry','ry']].forEach(([id,key])=>$('#'+id).addEventListener('change',e=>{const v=e.target.value;if(v==='__multi')return;F[key]=v?new Set([v]):new Set();LIMIT=120;renderAll()}));
  $('#rd').addEventListener('change',e=>{F.rd=e.target.value;LIMIT=120;renderAll()});
  $('#wd').addEventListener('change',e=>{F.wd=e.target.value;LIMIT=120;renderAll()});
  $('#sort').addEventListener('change',e=>{F.sort=e.target.value;LIMIT=120;renderAll()});
- ['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).addEventListener('change',e=>{F[id]=e.target.value;LIMIT=120;renderAll()}));
+ ['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).addEventListener('change',e=>{F[id]=e.target.value;updatePicked();LIMIT=120;renderAll()}));
  $('#nrev').addEventListener('change',e=>{F.nrev=e.target.value;LIMIT=120;renderAll()});
- $('#clearbtn').addEventListener('click',()=>{F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'wait'};$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='wait';$$('[data-tog]').forEach(t=>t.classList.remove('on'));LIMIT=120;renderAll()});
+ $('#clearbtn').addEventListener('click',clearAll);
+ $('#linkbtn').addEventListener('click',async()=>{syncUrl();const b=$('#linkbtn');try{await navigator.clipboard.writeText(location.href);b.textContent='Copied ✓ · اتنسخ'}catch(e){prompt('Copy this link · انسخ الرابط',location.href)}setTimeout(()=>{b.textContent='Copy link · انسخ الرابط'},2500)});
  $('#morebtn').addEventListener('click',()=>{LIMIT+=240;renderResults()});
  $('#closebtn').addEventListener('click',()=>$('#drawer').classList.remove('open'));
  $('#csvbtn').addEventListener('click',()=>{
@@ -348,9 +385,10 @@ function bind(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='tracking-items-filtered.csv';a.click();
  });
 }
+applyUrlFilters();
 try{const saved=localStorage.getItem('tracking-items-theme');if(!params.get('theme')&&saved&&['charcoal','navy','teal','copper','light'].includes(saved))THEME=saved}catch(e){}
 setTheme(THEME);
-fetch('../data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21]}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
+fetch('../data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21]}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();applyControls();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
 
 function requestRefresh(){
   var b=document.getElementById('refreshBtn'),m=document.getElementById('refreshMsg');
