@@ -117,7 +117,7 @@ html[data-theme=light] .back{color:var(--ink)}
 <a class="back" href="index.html">← All projects — كل المشروعات</a>
 <div class="band" style="margin-top:10px"><div class="bandrow"><div><h1>PENDING</h1>
 <div class="sub">ATIKA — Consultant × Contractor Reconciliation</div>
-<p>Replies in 2026 · Same revision at both sides in the main lists · Full reference as in the log</p><span class="stamp">Last updated: 19-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandmid"><a class="viewitems" href="#items">عرض البنود ↓</a></div><div class="bandbtns"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a></div></div></div>
+<p>Replies in 2026 · Same revision at both sides in the main lists · Full reference as in the log</p><span class="stamp">Last updated: 19-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandmid"><a class="viewitems" href="#items">عرض البنود ↓</a></div><div class="bandbtns"><button id="refreshBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0" onclick="requestRefresh()">تحديث الآن ⟳</button><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a></div></div></div>
 <div class="projswitch"><span>المشروعات:</span><a class="drivebtn" style="margin:0" href="atika.html">ATIKA</a><a class="drivebtn alt" style="margin:0" href="eleven.html">ELEVEN</a><a class="drivebtn alt" style="margin:0" href="lamborghini.html">LAMBORGHINI</a><a class="drivebtn alt" style="margin:0" href="serrano.html">SERRANO</a><a class="drivebtn alt" style="margin:0" href="talah.html">TALAH</a></div>
 <div style="margin-top:14px"><a class="drivebtn" href="https://drive.google.com/drive/folders/1-87sHNQo_28PT7HOSDTfhB73Wk9Bxwce" target="_blank" rel="noopener">فتح ملفات لوجات الاستشاري على Drive لتحديثها</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1CFv1SR2ccJ9-a5C1E-lgi1-4kL-8AxSE" target="_blank" rel="noopener">فتح ملفات لوجات المقاول على Drive</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
 <div class="panel sharepanel">
@@ -215,6 +215,12 @@ let replies={}; try{replies=JSON.parse(localStorage.getItem(LSKEY)||'{}');}catch
 const attachments={};
 applyReplies(SNAPSHOT.replies);
 if(ENDPOINT){fetch(ENDPOINT).then(r=>r.json()).then(j=>{if(j&&j.ok)applyReplies(j.replies);}).catch(()=>{});}
+function requestRefresh(){const b=document.getElementById('refreshBtn'); if(!ENDPOINT){alert('خدمة التحديث غير متاحة حاليًا'); return;}
+ b.disabled=true; const old=b.textContent; b.textContent='جاري إرسال طلب التحديث…';
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:TOKEN,action:'refresh'})})
+ .then(r=>r.json()).then(j=>{if(j&&j.ok){b.textContent='تم إرسال طلب التحديث ✓'; alert('تم إرسال طلب التحديث. هتظهر البيانات الجديدة على الموقع خلال دقائق بعد إعادة البناء والتحقق.');}else{b.textContent=old; b.disabled=false; alert('تعذر إرسال طلب التحديث، حاول مرة أخرى.');}})
+ .catch(()=>{b.textContent=old; b.disabled=false; alert('تعذر الاتصال بخدمة التحديث، حاول مرة أخرى.');});}
+
 function setFile(k,input){const f=input.files&&input.files[0]; if(f)attachments[k]=f; else delete attachments[k];
  const td=input.closest('td'); const s=td.querySelector('.attname'); if(s)s.textContent=f?f.name:'';
  const n=td.querySelector('.attnone'); if(n)n.textContent=f?'':'لم يُختر ملف بعد';

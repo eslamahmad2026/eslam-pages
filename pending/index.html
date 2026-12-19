@@ -116,7 +116,7 @@ html[data-theme=light] .back{color:var(--ink)}
 
 <div class="band"><div class="bandrow"><div><h1>PENDING</h1>
 <div class="sub">Consultant × Contractor Reconciliation — New Plan Projects</div>
-<p>Five projects · Replies in 2026 · Live contractor closure tracking</p><span class="stamp">Last updated: 19-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandmid"><a class="viewitems" href="#projects">عرض البنود ↓</a></div><div class="bandbtns"><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a></div></div></div>
+<p>Five projects · Replies in 2026 · Live contractor closure tracking</p><span class="stamp">Last updated: 19-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandmid"><a class="viewitems" href="#projects">عرض البنود ↓</a></div><div class="bandbtns"><button id="refreshBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0" onclick="requestRefresh()">تحديث الآن ⟳</button><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a></div></div></div>
 <div class="projswitch"><span>المشروعات:</span><a class="drivebtn alt" style="margin:0" href="atika.html">ATIKA</a><a class="drivebtn alt" style="margin:0" href="eleven.html">ELEVEN</a><a class="drivebtn alt" style="margin:0" href="lamborghini.html">LAMBORGHINI</a><a class="drivebtn alt" style="margin:0" href="serrano.html">SERRANO</a><a class="drivebtn alt" style="margin:0" href="talah.html">TALAH</a></div>
 <div style="margin-top:14px"><a class="drivebtn" href="https://drive.google.com/drive/folders/1EhfXnDAvQLL5jpeLqEucNauS3pWdvVbJ" target="_blank" rel="noopener">فتح مجلد PENDING على Drive لتحديث الملفات</a><a class="drivebtn alt" href="https://drive.google.com/drive/folders/1TPDm0QOqv4H2eJH9MQpAbYkuvRu8P1qg" target="_blank" rel="noopener">تقارير المقارنة على Drive</a></div>
 <div class="panel sharepanel">
@@ -179,6 +179,7 @@ html[data-theme=light] .back{color:var(--ink)}
 </div>
 <script>
 const ENDPOINT="https://script.google.com/macros/s/AKfycbxMY3uwXoXGjoU-DEs7gs133KOlcpeG9mo40a9wixSYC0_wmdwrCI2rqmLOD8kEHoGQ/exec";
+const TOKEN="pending-ark-2026-7f3k9";
 const TOTALS={"Atika": 54, "Eleven": 7, "Lamborghini": 44, "Serrano": 32, "Talah": 17};
 const SNAPSHOT={"ok": true, "replies": [{"ts": "2026-12-14T14:05:06.215Z", "project": "Eleven", "ref": "TEST-UPLOAD-CHECK", "rev": "", "company": "اختبار نظام — تجاهل", "status": "تم التقفيل عندنا", "link": "https://drive.google.com/file/d/1e7BU3YW98adPF94cZFkvjfufzITB7zr5/view?usp=drivesdk"}, {"ts": "2026-12-14T14:05:19.250Z", "project": "Eleven", "ref": "TEST-UPLOAD-CHECK", "rev": "", "company": "اختبار نظام — تجاهل", "status": "تم التقفيل عندنا", "link": "https://drive.google.com/file/d/1d6CbZEvNEHWm2FoSvdRGxoIE64WR1vRH/view?usp=drivesdk"}, {"ts": "2026-12-14T14:12:59.807Z", "project": "Eleven", "ref": "ELEVEN-NP-KA-ARK-ARCH-IR-0474", "rev": "", "company": "اختبار نظام — تجاهل هذا الرد", "status": "تم التقفيل عندنا", "link": "https://drive.google.com/file/d/1dp9yeYRpcKQIphgWGOgX_Ac3TYoNsTFn/view?usp=drivesdk"}]};
 function applyReplies(list){
@@ -197,6 +198,12 @@ function applyReplies(list){
 }
 applyReplies(SNAPSHOT.replies);
 if(ENDPOINT)fetch(ENDPOINT).then(r=>r.json()).then(j=>{if(j&&j.ok)applyReplies(j.replies);}).catch(()=>{});
+function requestRefresh(){const b=document.getElementById('refreshBtn'); if(!ENDPOINT){alert('خدمة التحديث غير متاحة حاليًا'); return;}
+ b.disabled=true; const old=b.textContent; b.textContent='جاري إرسال طلب التحديث…';
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:TOKEN,action:'refresh'})})
+ .then(r=>r.json()).then(j=>{if(j&&j.ok){b.textContent='تم إرسال طلب التحديث ✓'; alert('تم إرسال طلب التحديث. هتظهر البيانات الجديدة على الموقع خلال دقائق بعد إعادة البناء والتحقق.');}else{b.textContent=old; b.disabled=false; alert('تعذر إرسال طلب التحديث، حاول مرة أخرى.');}})
+ .catch(()=>{b.textContent=old; b.disabled=false; alert('تعذر الاتصال بخدمة التحديث، حاول مرة أخرى.');});}
+
 </script>
 
 <div id="installHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:70;align-items:center;justify-content:center">
