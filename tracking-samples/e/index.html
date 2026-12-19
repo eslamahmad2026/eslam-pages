@@ -152,7 +152,7 @@ function filtered(){const r=DATA.filter(x=>pass(x));
  else if(F.sort==='ref')r.sort((a,b)=>a.ref.localeCompare(b.ref));
  else if(F.sort==='nrev')r.sort((a,b)=>b.nrev-a.nrev||b.rows-a.rows);
  return r}
-function countsFor(key,skip){const m=new Map();DATA.forEach(x=>{if(!pass(x,skip))return;const v=key==='b'?x.p+'|'+x.b:(x[key]||'');m.set(v,(m.get(v)||0)+1)});return m}
+function countsFor(key,skip){const m=new Map();DATA.forEach(x=>{if(!pass(x,skip))return;const v=key==='b'?x.p+'|'+x.b:key==='sh'?(x.sheet||''):(x[key]||'');m.set(v,(m.get(v)||0)+1)});return m}
 function chip(key,val,label){
  const on=F[key].has(val);return `<button class="sl ${on?'on':''}" data-k="${key}" data-v="${esc(val)}" title="${esc(label)}">${esc(label)}<span class="ct">${(countsFor(key,key).get(val)||0).toLocaleString('en-US')}</span></button>`;
 }
