@@ -124,6 +124,8 @@ tr.detail td{background:var(--bg2)}
   <button class="sw" data-theme="copper"><span class="dotc" style="background:#E08A4C"></span>Copper · نحاسي</button>
   <button class="sw" data-theme="light"><span class="dotc" style="background:#ffffff"></span>Light · فاتح</button>
  </span>
+ <span class="seglabel">Update · التحديث</span>
+ <button class="sw" id="refreshBtn" onclick="requestRefresh()" title="بعد تحديث الشيتات على Drive اضغط هنا لبدء تحديث الموقع فورًا">تحديث الآن ⟳</button><span id="refreshMsg" aria-live="polite" style="font-size:12.5px;color:var(--mut)"></span>
 </div>
 
 <div class="slicers">
@@ -338,4 +340,19 @@ function bind(){
 try{const saved=localStorage.getItem('tracking-items-theme');if(!params.get('theme')&&saved&&['charcoal','navy','teal','copper','light'].includes(saved))THEME=saved}catch(e){}
 setTheme(THEME);
 fetch('../data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21]}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
+
+function requestRefresh(){
+  var b=document.getElementById('refreshBtn'),m=document.getElementById('refreshMsg');
+  if(!b||b.disabled)return;
+  b.disabled=true;var old=b.textContent;b.textContent='جاري الإرسال…';
+  if(m)m.textContent='';
+  fetch('https://script.google.com/macros/s/AKfycbwBFIWfqaNEY-JSWtvXiwA426Gf3TkhZmeQG3WsdQiG0NGTWCbg-x4vjTQqgeukwh1cjA/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({token:'trk_7f3a9c1e5b2d84a6f0c9e3b7d5a1f608', action:'refresh'})})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j&&j.ok){ if(m)m.textContent='تم إرسال طلب التحديث. هتظهر البيانات الجديدة على الموقع خلال دقائق بعد إعادة البناء والتحقق.'; b.textContent='تم الإرسال ✓'; setTimeout(function(){b.disabled=false;b.textContent=old;},60000); }
+      else { if(m)m.textContent='لم يصل طلب التحديث. حاول مرة أخرى.'; b.disabled=false;b.textContent=old; }
+    })
+    .catch(function(){ if(m)m.textContent='لم يصل طلب التحديث. تحقق من الاتصال وحاول مرة أخرى.'; b.disabled=false;b.textContent=old; });
+}
+
 </script></body></html>
