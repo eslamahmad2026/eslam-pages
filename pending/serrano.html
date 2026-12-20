@@ -45,6 +45,9 @@ html[data-style=C] .panel h2,html[data-style=F] .panel h2{color:var(--accent)}
 .panel p{line-height:1.9;font-size:14.5px}
 .rtl{direction:rtl;text-align:right}
 .btn{background:var(--brand);color:var(--head-ink);border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+a.btn{display:inline-block;text-decoration:none}
+.dlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.dlrow b{min-width:150px;color:var(--ink)}
 .btn-gold{background:var(--accent);color:var(--accent-ink);font-weight:700}
 .btn-send{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer}
 .btn-mail{background:transparent;color:var(--ink);border:1.5px solid var(--brand);border-radius:8px;padding:10px 18px;font-size:14px;cursor:pointer}
@@ -136,6 +139,7 @@ html[data-theme=light] .back{color:var(--ink)}
 
 <button class="btn btn-gold" onclick="copyReminder()">نسخ نص تذكير التصعيد</button>
 <button class="btn" onclick="window.print()">طباعة</button></div>
+<div class="panel"><h2>Download reports — تحميل التقارير</h2><p class="rtl">حمّل تقرير مقارنة المشروع Excel أو أي جزء منه PDF، أو تقرير كل المشروعات مجمّعًا.</p><div class="dlrow"><a class="btn" href="downloads/SERRANO%20%E2%80%94%20%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9.xlsx" download>Excel — تقرير المقارنة</a><a class="btn" href="downloads/SERRANO%20%E2%80%94%20%D8%A7%D8%AA%D8%B1%D8%AF%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D9%8A.pdf" download>PDF — اترد عند الاستشاري</a><a class="btn" href="downloads/SERRANO%20%E2%80%94%20%D8%A7%D8%AA%D8%B1%D8%AF%20%D8%B9%D9%86%D8%AF%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84.pdf" download>PDF — اترد عند المقاول</a><a class="btn" href="downloads/SERRANO%20%E2%80%94%20%D8%A7%D8%AE%D8%AA%D9%84%D8%A7%D9%81%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9.pdf" download>PDF — اختلاف مراجعة</a><a class="btn" href="downloads/%D9%83%D9%84%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA%20%E2%80%94%20%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9.xlsx" download>Excel — كل المشروعات</a></div></div>
 <h2 id="items" style="font-family:'Playfair Display',serif;color:var(--ink);font-size:22px;margin:22px 0 4px">البنود — Items</h2>
 <p class="rtl" style="color:var(--mut);font-size:13.5px">دي بنود المشروع نفسها في 4 قوائم. اختر حالة كل بند في قائمة «اترد عند الاستشاري» وحمّل ملف الرد من زر «تحميل ملف الرد» في نفس الصف، وبعدين ابعت من خانة رد المقاول تحت.</p>
 <div class="tabs">
