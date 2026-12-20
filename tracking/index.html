@@ -154,7 +154,8 @@ tr.detail td{background:var(--bg2)}
   <button class="sw" data-theme="light"><span class="dotc" style="background:#ffffff"></span>Light · فاتح</button>
  </span>
  <span class="seglabel">Update · التحديث</span>
- <button class="sw" id="refreshBtn" onclick="requestRefresh()" title="بعد تحديث الشيتات على Drive اضغط هنا لبدء تحديث الموقع فورًا">تحديث الآن ⟳</button><span id="refreshMsg" aria-live="polite" style="font-size:12.5px;color:var(--mut)"></span>
+ <button class="sw" id="refreshBtn" onclick="requestRefresh()" title="بعد تحديث الشيتات على Drive اضغط هنا لبدء تحديث الموقع فورًا">تحديث الآن ⟳</button><span id="refreshMsg" aria-live="polite" style="font-size:12.5px;color:var(--mut)"></span></div>
+<div id="syncStatus" aria-live="polite" style="font-size:13px;color:var(--mut);margin:2px 0 10px">حالة التحديث: جارٍ التحقق…</div><div style="display:none">
 </div>
 
 <div class="fpanel">
@@ -198,7 +199,7 @@ tr.detail td{background:var(--bg2)}
 <div id="results"></div>
 <aside id="drawer"><button class="btn ghost" id="closebtn">Close ✕</button><div id="drawerbody"></div></aside>
 <div style="text-align:center;margin-top:16px"><button class="btn ghost" id="morebtn">Show more</button></div>
-<div class="footnote">Counts on the filter buttons update with your other filters. Approval 86.6% (58,269 / 67,250) on 70,153 submittals · Cancel (364) and MIM (15,231) excluded from scope.</div>
+<div class="footnote">Counts on the filter buttons update with your other filters. Approval 86.6% (58,269 / 67,251) on 70,153 submittals · Cancel (364) and MIM (15,231) excluded from scope.</div>
 <section class="quickaccess" aria-label="Quick access"><div class="qa-qr"><a href="https://eslamahmad2026.github.io/eslam-pages/tracking/" target="_blank" rel="noopener"><img src="qr-tracking.png" alt="QR code — TRACKING" width="180" height="180"></a></div><div class="qa-body"><h2>Quick access — وصول سريع</h2><p class="qa-scan">امسح الباركود لفتح TRACKING على الموبايل · Scan to open TRACKING on your phone</p><p class="qa-url"><a href="https://eslamahmad2026.github.io/eslam-pages/tracking/" target="_blank" rel="noopener">https://eslamahmad2026.github.io/eslam-pages/tracking/</a></p><div class="qa-actions"><button class="btn" type="button" onclick="copyTrackingLink()">نسخ رابط الموقع</button><span class="qa-msg" id="copyMsg" aria-live="polite"></span></div></div></section>
 </div>
 <footer>Programming &amp; Development — Eslam Ahmad · eslamahmadismail@gmail.com · +20 100 020 6396</footer>
@@ -399,20 +400,45 @@ try{const saved=localStorage.getItem('tracking-final-theme');if(!params.get('the
 setTheme(THEME);
 fetch('data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21]}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();applyControls();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
 
+var SYNC_EP='https://script.google.com/macros/s/AKfycbwBFIWfqaNEY-JSWtvXiwA426Gf3TkhZmeQG3WsdQiG0NGTWCbg-x4vjTQqgeukwh1cjA/exec';
+function fmtSyncTime(iso){try{var d=new Date(iso);return d.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(e){return iso}}
+function syncResultText(r){if(!r)return '';return r.changed?('الأعداد الجديدة: تقديمات '+(r.submittals!=null?Number(r.submittals).toLocaleString('en-US'):'—')+' في '+(r.items!=null?Number(r.items).toLocaleString('en-US'):'—')+' بندًا'):'الشيتات زي ما هي بلا تغيير'}
+function showLastSync(){var el=document.getElementById('syncStatus');if(!el)return;
+ fetch(SYNC_EP).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.last_sync_result){el.textContent='آخر تحديث مكتمل: '+fmtSyncTime(j.last_sync_result.ts)+' — '+syncResultText(j.last_sync_result)}
+  else{el.textContent='حالة التحديث: لا يوجد تحديث مكتمل مسجل بعد — اضغط «تحديث الآن» بعد تعديل الشيتات.'}
+ }).catch(function(){el.textContent='حالة التحديث: تعذّر التحقق الآن.'})}
 function requestRefresh(){
-  var b=document.getElementById('refreshBtn'),m=document.getElementById('refreshMsg');
+  var b=document.getElementById('refreshBtn'),m=document.getElementById('refreshMsg'),el=document.getElementById('syncStatus');
   if(!b||b.disabled)return;
   b.disabled=true;var old=b.textContent;b.textContent='جاري الإرسال…';
   if(m)m.textContent='';
-  fetch('https://script.google.com/macros/s/AKfycbwBFIWfqaNEY-JSWtvXiwA426Gf3TkhZmeQG3WsdQiG0NGTWCbg-x4vjTQqgeukwh1cjA/exec', {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({token:'trk_7f3a9c1e5b2d84a6f0c9e3b7d5a1f608', action:'refresh'})})
+  var t0=Date.now(),reqTs=null,timer=null;
+  function tick(){var sec=Math.floor((Date.now()-t0)/1000);if(el)el.textContent='جارٍ التحديث… ('+sec+' ثانية)'+(reqTs?' — الطلب وصل، بانتظار اكتمال المزامنة':'')}
+  fetch(SYNC_EP, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({token:'trk_7f3a9c1e5b2d84a6f0c9e3b7d5a1f608', action:'refresh'})})
     .then(function(r){return r.json();})
     .then(function(j){
-      if(j&&j.ok){ if(m)m.textContent='تم إرسال طلب التحديث. هتظهر البيانات الجديدة على الموقع خلال دقائق بعد إعادة البناء والتحقق.'; b.textContent='تم الإرسال ✓'; setTimeout(function(){b.disabled=false;b.textContent=old;},60000); }
+      if(j&&j.ok){ b.textContent='جارٍ التحديث…'; tick(); timer=setInterval(tick,1000);
+        var poll=setInterval(function(){
+          if(Date.now()-t0>600000){clearInterval(poll);clearInterval(timer);if(el)el.textContent='التحديث أخد وقت أطول من المعتاد — جرّب تحديث الصفحة بعد دقائق.';b.disabled=false;b.textContent=old;return}
+          fetch(SYNC_EP).then(function(r){return r.json()}).then(function(g){
+            if(g&&g.refresh_requested)reqTs=g.refresh_requested;
+            var res=g&&g.last_sync_result;
+            if(res&&reqTs&&new Date(res.ts).getTime()>=Number(reqTs)){
+              clearInterval(poll);clearInterval(timer);
+              if(el)el.textContent='اكتمل التحديث: '+fmtSyncTime(res.ts)+' — '+syncResultText(res);
+              b.textContent='تم ✓';
+              if(res.changed){setTimeout(function(){location.reload()},2500)}
+              else{setTimeout(function(){b.disabled=false;b.textContent=old},4000)}
+            }
+          }).catch(function(){});
+        },15000);
+      }
       else { if(m)m.textContent='لم يصل طلب التحديث. حاول مرة أخرى.'; b.disabled=false;b.textContent=old; }
     })
     .catch(function(){ if(m)m.textContent='لم يصل طلب التحديث. تحقق من الاتصال وحاول مرة أخرى.'; b.disabled=false;b.textContent=old; });
 }
-
+showLastSync();
 
 function copyTrackingLink(){var u='https://eslamahmad2026.github.io/eslam-pages/tracking/';var m=document.getElementById('copyMsg');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){m.textContent='تم النسخ ✓'}).catch(function(){m.textContent=u})}else{m.textContent=u}}
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
