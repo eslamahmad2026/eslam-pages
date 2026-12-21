@@ -57,6 +57,11 @@ html[data-style=C] .btn-mail{border-color:var(--accent);color:var(--accent)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .toolbar input,.toolbar select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--surface);color:var(--ink)}
 .toolbar input{flex:1;min-width:220px}
+.toolbar input[type=date]{flex:0 0 auto;min-width:148px;color-scheme:dark}
+html[data-theme=light] .toolbar input[type=date]{color-scheme:light}
+.toolbar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:700}
+.datesel{color:var(--accent);font-size:12.5px;font-weight:700;align-self:center}
+.copymsg{color:var(--teal);font-size:13px;font-weight:800;align-self:center}
 table{width:100%;border-collapse:collapse;background:var(--surface);font-size:14.5px}
 th{background:var(--brand);color:var(--head-ink);padding:8px 4px;text-align:center;vertical-align:middle;position:sticky;top:0;z-index:2;white-space:normal;font-size:12.5px}
 td{border-bottom:1px solid var(--line);padding:7px 2px;vertical-align:middle;white-space:nowrap}

@@ -57,6 +57,11 @@ html[data-style=C] .btn-mail{border-color:var(--accent);color:var(--accent)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .toolbar input,.toolbar select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--surface);color:var(--ink)}
 .toolbar input{flex:1;min-width:220px}
+.toolbar input[type=date]{flex:0 0 auto;min-width:148px;color-scheme:dark}
+html[data-theme=light] .toolbar input[type=date]{color-scheme:light}
+.toolbar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:700}
+.datesel{color:var(--accent);font-size:12.5px;font-weight:700;align-self:center}
+.copymsg{color:var(--teal);font-size:13px;font-weight:800;align-self:center}
 table{width:100%;border-collapse:collapse;background:var(--surface);font-size:14.5px}
 th{background:var(--brand);color:var(--head-ink);padding:8px 4px;text-align:center;vertical-align:middle;position:sticky;top:0;z-index:2;white-space:normal;font-size:12.5px}
 td{border-bottom:1px solid var(--line);padding:7px 2px;vertical-align:middle;white-space:nowrap}
@@ -133,7 +138,7 @@ html[data-theme=light] .back{color:var(--ink)}
 <div class="card"><b>13</b><span>لوجًا معروضًا</span></div>
 </div>
 <h2 id="items" style="font-family:'Playfair Display',serif;color:var(--ink);font-size:22px;margin:22px 0 4px">كل البنود — All items</h2>
-<p class="rtl" style="color:var(--mut);font-size:13.5px">كل بند ولوحة في لوجات SERRANO عند الجهتين. صف لكل مراجعة، وحالة البند بتوضح موقفه بين الاستشاري والمقاول. صفّي باللوج أو القسم أو المبنى أو الحالة أو السنة، أو ابحث برقم المرجع.</p>
+<p class="rtl" style="color:var(--mut);font-size:13.5px">كل بند ولوحة في لوجات SERRANO عند الجهتين. صف لكل مراجعة، وحالة البند بتوضح موقفه بين الاستشاري والمقاول. صفّي باللوج أو القسم أو المبنى أو الحالة أو السنة أو بفترة تاريخ (من–إلى، حسب تاريخ الرد أو تاريخ التقديم)، أو ابحث برقم المرجع. وزر «نسخ المحدد» ينسخ كل الصفوف المفلترة للصقها في Excel.</p>
 <div class="panel">
 <div class="toolbar">
 <input id="q" type="search" placeholder="ابحث برقم المرجع أو الوصف أو الكود...">
@@ -142,6 +147,13 @@ html[data-theme=light] .back{color:var(--ink)}
 <select id="bldF"><option value="">كل المباني</option><option value="ARCH">ARCH</option><option value="B01">B01</option><option value="B02">B02</option><option value="B03">B03</option><option value="B04">B04</option><option value="B05">B05</option><option value="B06">B06</option><option value="B07">B07</option><option value="B08">B08</option><option value="B09">B09</option><option value="B10">B10</option><option value="B11">B11</option><option value="B12">B12</option><option value="B13">B13</option><option value="B14">B14</option><option value="B15">B15</option><option value="B16">B16</option><option value="B17">B17</option><option value="CIVIL">CIVIL</option><option value="ELEC">ELEC</option><option value="GEN">GEN</option><option value="MECH">MECH</option><option value="SUR">SUR</option></select>
 <select id="stateF"><option value="">كل الحالات</option><option value="agreed">متفق — مردود عند الجهتين</option><option value="d1_open">اترد عند الاستشاري — بكود انتظار عند المقاول</option><option value="d1_absent">اترد عند الاستشاري — غير مسجل عند المقاول</option><option value="d2_open">اترد عند المقاول — بكود انتظار عند الاستشاري</option><option value="d2_absent">اترد عند المقاول — غير مسجل عند الاستشاري</option><option value="anomaly">اختلاف مراجعة</option><option value="partial_c">لوحة متبقية — غير موجودة عند المقاول</option><option value="partial_k">لوحة متبقية — غير موجودة عند الاستشاري</option><option value="open_both">مفتوح عند الجهتين</option><option value="only_c_open">مسجل عند الاستشاري فقط — بلا رد</option><option value="only_k_open">مسجل عند المقاول فقط — بلا رد</option><option value="replied_nocode">مردود عند جهة — الطرف التاني بلا كود</option><option value="noreply">بلا رد مسجل</option></select>
 <select id="yrF"><option value="">كل السنوات</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option></select>
+<label>حسب: <select id="basisF" title="أساس فلتر الفترة: تاريخ الرد يعني ظهور البند لو رد أي جهة داخل الفترة، وتاريخ التقديم يعني ظهوره لو تاريخ تقديمه عند أي جهة داخل الفترة"><option value="reply">تاريخ الرد</option><option value="issue">تاريخ التقديم</option></select></label>
+<label>من <input id="fromD" type="date" title="اضغط لاختيار تاريخ بداية الفترة"></label>
+<label>إلى <input id="toD" type="date" title="اضغط لاختيار تاريخ نهاية الفترة"></label>
+<button class="btn" onclick="setToday()" title="يظبط الفترة من–إلى على تاريخ النهاردة">اليوم</button>
+<span id="dateSel" class="datesel"></span>
+<button class="btn" onclick="copySel()" title="ينسخ كل الصفوف المطابقة للفلاتر الحالية بصيغة تلصق في Excel على طول">نسخ المحدد</button>
+<span id="copyMsg" class="copymsg"></span>
 <button class="btn" onclick="exportCSV()">تنزيل CSV للمعروض</button>
 </div>
 <p id="count" style="color:var(--mut);font-size:13px;margin-bottom:8px"></p>
@@ -160,9 +172,21 @@ const DATA={"f":["log","dname","bld","ref","item","rev_c","rev_k","descr","code_
 const ROWS=DATA.r.map(a=>Object.fromEntries(DATA.f.map((k,i)=>[k,a[i]])));
 const PAGE=100; let page=0, filtered=ROWS;
 function badge(s){const m={agreed:'b-done',d1_open:'b-open',d2_open:'b-open',d1_absent:'b-missing',d2_absent:'b-missing',anomaly:'b-esc',partial_c:'b-open',partial_k:'b-open',open_both:'b-open',only_c_open:'b-open',only_k_open:'b-open',replied_nocode:'b-open',noreply:'b-missing'};return `<span class="badge ${m[s]||'b-open'}">${s}</span>`;}
-function apply(){const q=document.getElementById('q').value.trim().toLowerCase();const lf=document.getElementById('logF').value;const df=document.getElementById('discF').value;const bf=document.getElementById('bldF').value;const sf=document.getElementById('stateF').value;const yf=document.getElementById('yrF').value;
-filtered=ROWS.filter(r=>(!lf||r.log===lf)&&(!df||r.dname===df)&&(!bf||r.bld===bf)&&(!sf||r.state===sf)&&(!yf||String(r.yr)===yf)&&(!q||(r.ref+' '+r.item+' '+r.descr+' '+r.code_c+' '+r.code_k).toLowerCase().includes(q)));
+function inRng(v,f,t){return !!v&&(!f||v>=f)&&(!t||v<=t);}
+function dateOk(r,bs,f,t){if(!f&&!t)return true;return bs==='issue'?(inRng(r.issue_c,f,t)||inRng(r.issue_k,f,t)):(inRng(r.reply_c,f,t)||inRng(r.reply_k,f,t));}
+function apply(){const q=document.getElementById('q').value.trim().toLowerCase();const lf=document.getElementById('logF').value;const df=document.getElementById('discF').value;const bf=document.getElementById('bldF').value;const sf=document.getElementById('stateF').value;const yf=document.getElementById('yrF').value;const bs=document.getElementById('basisF').value;const fd=document.getElementById('fromD').value;const td=document.getElementById('toD').value;
+filtered=ROWS.filter(r=>(!lf||r.log===lf)&&(!df||r.dname===df)&&(!bf||r.bld===bf)&&(!sf||r.state===sf)&&(!yf||String(r.yr)===yf)&&(!q||(r.ref+' '+r.item+' '+r.descr+' '+r.code_c+' '+r.code_k).toLowerCase().includes(q))&&dateOk(r,bs,fd,td));
+document.getElementById('dateSel').textContent=(fd||td)?`الفترة: ${fd||'…'} ← ${td||'…'} (${bs==='issue'?'تاريخ التقديم':'تاريخ الرد'})`:'';
 page=0;render();}
+function setToday(){const t=new Date();const s=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');document.getElementById('fromD').value=s;document.getElementById('toD').value=s;apply();}
+let copyTimer=null;
+function copyDone(){const m=document.getElementById('copyMsg');m.textContent=`اتنسخ ${filtered.length} صف`;clearTimeout(copyTimer);copyTimer=setTimeout(()=>{m.textContent='';},2600);}
+function copyFallback(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);copyDone();}
+function copySel(){const head=['#','Log','Discipline','Building','REF (Full)','Item / Drawing','REV C/K','Description','Consultant Code','Consultant Received','Consultant Reply','Contractor Code','Contractor Received','Contractor Reply','حالة البند'];
+const clean=v=>String(v==null?'':v).replace(/[\t\r\n]+/g,' ');
+const lines=[head.join('\t')].concat(filtered.map((r,i)=>[i+1,r.log,r.dname,r.bld,r.ref,r.item,r.rev_c+' / '+r.rev_k,r.descr,r.code_c,r.issue_c,r.reply_c,r.code_k,r.issue_k,r.reply_k,r.state_ar].map(clean).join('\t')));
+const txt=lines.join('\n');
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(copyDone).catch(()=>copyFallback(txt));}else{copyFallback(txt);}}
 function render(){const total=filtered.length;const pages=Math.max(1,Math.ceil(total/PAGE));if(page>=pages)page=pages-1;if(page<0)page=0;
 const slice=filtered.slice(page*PAGE,page*PAGE+PAGE);
 document.getElementById('tbA').innerHTML=slice.map((r,i)=>`<tr><td>${page*PAGE+i+1}</td><td><b>${r.log}</b></td><td>${r.dname}</td><td>${r.bld}</td><td class="ref">${r.ref}</td><td class="ref">${r.item}</td><td>${r.rev_c} / ${r.rev_k}</td><td class="descr">${r.descr}</td><td class="cd"><b>${r.code_c}</b></td><td class="dt">${r.issue_c}</td><td class="dt"><b>${r.reply_c}</b></td><td class="cd"><b>${r.code_k}</b></td><td class="dt">${r.issue_k}</td><td class="dt"><b>${r.reply_k}</b></td><td>${badge(r.state_ar)}</td></tr>`).join('');
@@ -172,7 +196,7 @@ function pageMove(d){page+=d;render();window.scrollTo({top:document.getElementBy
 function exportCSV(){const head=['Log','Discipline','Building','REF','Item','REV C','REV K','Description','Consultant Code','Consultant Received','Consultant Reply','Contractor Code','Contractor Received','Contractor Reply','State'];
 const lines=[head.join(',')].concat(filtered.map(r=>[r.log,r.dname,r.bld,r.ref,r.item,r.rev_c,r.rev_k,'"'+String(r.descr).replace(/"/g,'""')+'"',r.code_c,r.issue_c,r.reply_c,r.code_k,r.issue_k,r.reply_k,r.state_ar].join(',')));
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='serrano-all-logs.csv';a.click();}
-['q','logF','discF','bldF','stateF','yrF'].forEach(id=>document.getElementById(id).addEventListener('input',apply));
+['q','logF','discF','bldF','stateF','yrF','basisF','fromD','toD'].forEach(id=>document.getElementById(id).addEventListener('input',apply));
 apply();
 
 const ENDPOINT="https://script.google.com/macros/s/AKfycbxMY3uwXoXGjoU-DEs7gs133KOlcpeG9mo40a9wixSYC0_wmdwrCI2rqmLOD8kEHoGQ/exec";
