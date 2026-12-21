@@ -24,8 +24,10 @@ body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color
 .bandbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:2px}
 .syncstatus{flex-basis:100%;text-align:right;font-size:12.5px;color:var(--head-ink);opacity:.8;padding-top:4px;min-height:16px}
 .bandbtns .drivebtn.alt{color:var(--head-ink);background:rgba(255,255,255,.07)}
-.bandmid{flex:1;display:flex;justify-content:center;align-items:center;min-width:220px}
-.viewitems{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:19px;padding:15px 40px;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35);border:2px solid var(--head-ink)}
+.bandmid{flex:2 1 560px;display:flex;justify-content:center;align-items:center;min-width:0;gap:12px;flex-wrap:wrap}
+.viewitems{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:17px;padding:13px 24px;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35);border:2px solid var(--head-ink);white-space:nowrap}
+.viewitems.alt{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+@media(max-width:560px){.viewitems{font-size:13px;padding:10px 12px}.bandmid{gap:8px}}
 .viewitems:hover{filter:brightness(1.08)}
 .projswitch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .projswitch span{font-weight:800;font-size:15px}
@@ -121,7 +123,7 @@ html[data-theme=light] .back{color:var(--ink)}
 <a class="back" href="atika.html">← صفحة متابعة ATIKA — قوائم البنود المعلقة</a>
 <div class="band" style="margin-top:10px"><div class="bandrow"><div><h1>PENDING</h1>
 <div class="sub">ATIKA — All Logs · Consultant × Contractor</div>
-<p>Every log item at both sides with its match state · Full reference as in the log</p><span class="stamp">Last updated: 21-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandmid"><a class="viewitems" href="#items">عرض البنود ↓</a></div><div class="bandbtns"><button id="refreshBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0" onclick="requestRefresh()">تحديث الآن ⟳</button><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a><div id="syncStatus" class="syncstatus"></div></div></div></div>
+<p>Every log item at both sides with its match state · Full reference as in the log</p><span class="stamp">Last updated: 21-Dec-2026 · Source: Google Drive — PENDING</span></div><div class="bandmid"><a class="viewitems" href="#items">عرض كل البنود ↓</a><a class="viewitems alt" href="atika.html#items">بنود PENDING</a></div><div class="bandbtns"><button id="refreshBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0" onclick="requestRefresh()">تحديث الآن ⟳</button><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a><div id="syncStatus" class="syncstatus"></div></div></div></div>
 <div class="projswitch"><span>كل اللوجات:</span><a class="drivebtn" style="margin:0" href="all-atika.html">ATIKA</a><a class="drivebtn alt" style="margin:0" href="all-eleven.html">ELEVEN</a><a class="drivebtn alt" style="margin:0" href="all-lamborghini.html">LAMBORGHINI</a><a class="drivebtn alt" style="margin:0" href="all-serrano.html">SERRANO</a><a class="drivebtn alt" style="margin:0" href="all-talah.html">TALAH</a></div>
 <div class="cards">
 <div class="card"><b>27154</b><span>إجمالي البنود/اللوحات في كل اللوجات</span></div>
