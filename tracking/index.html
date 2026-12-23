@@ -101,6 +101,7 @@ tr.item{cursor:pointer}tr.item:hover{background:var(--panel2)}
 .ref{font-weight:700;white-space:nowrap;font-size:13.5px}
 a.filelink{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 a.filelink:hover{color:var(--ink)}
+.revline2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut);margin-top:4px}
 .filehint{color:var(--acc);font-size:14px;font-weight:700;margin:0 0 10px}
 .desc{max-width:760px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:12px;color:var(--mut);white-space:nowrap}
@@ -334,10 +335,10 @@ function codePill(x){
  return `<span class="pill ${cls}">${esc(c)}</span>${x.esc?'<span class="pill escflag">ESCALATED</span>':''}`;
 }
 function refHtml(x){return x.file?`<a class="filelink" href="https://drive.google.com/file/d/${esc(x.file)}/view" target="_blank" rel="noopener" title="افتح ملف البند PDF من Drive" onclick="event.stopPropagation()">${esc(x.ref)} ↗</a>`:esc(x.ref)}
+function revLine(x){const r=x.revs.length?x.revs[x.revs.length-1]:null;if(!r)return '';return `<div class="revline2"><span class="tlrev">REV ${esc(r[0]||'—')}</span> <span class="pill sm">${esc(r[1]||x.code||'—')}</span> <span>Received <b>${esc(r[2]||'—')}</b></span> <span>Reply <b>${esc(r[3]||'—')}</b></span></div>`}
 function timeline(x){
  if(!x.revs.length)return '<div class="tl-empty">No revision rows recorded.</div>';
  return '<div class="tl">'+x.revs.map(r=>`<div class="tlrow"><span class="tlrev">REV ${esc(r[0]||'—')}</span><span class="pill sm">${esc(r[1]||'—')}</span><span>Received <b>${esc(r[2]||'—')}</b></span><span>Reply <b>${esc(r[3]||'—')}</b></span><span class="muted">${r[4]} row(s)</span></div>`).join('')+'</div>'
- +`<div class="src">Source: ${esc(x.src)} · Sheet: ${esc(x.sheet)}</div>`
  +(x.dwg.length?`<div class="src">Drawings: ${x.dwg.map(esc).join(' · ')}</div>`:'');
 }
 function dotCls(c){return c==='A'||c==='B'?'ok':c==='C'?'bad':c==='B/C'?'part':c==='UR'?'open':''}
@@ -345,13 +346,14 @@ function renderResults(){
  const rows=filtered();const show=rows.slice(0,LIMIT);const box=$('#results');
  if(VIEW==='table'){
   box.innerHTML='<div style="overflow:auto"><table><thead><tr><th>REF</th><th>Description</th><th>Project · Log · Discipline</th><th>Building</th><th>Final code</th><th>Revisions</th><th>Last reply</th><th>Waiting</th></tr></thead><tbody>'+
-  show.map((x,i)=>`<tr class="item" data-i="${i}"><td class="ref">${refHtml(x)}</td><td><div class="desc">${esc(x.desc)}</div>${x.act?`<div class="meta">${esc(x.act)}</div>`:''}</td><td class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')}</td><td class="meta">${esc(x.b)}</td><td>${codePill(x)}</td><td>${x.nrev} <span class="muted">(${x.rows} rows)</span></td><td>${esc(x.lr||'—')}</td><td>${x.open?`<b style="color:${x.esc?'#FF9B94':'#F0B95E'}">${x.wd??'—'} days</b>`:'—'}</td></tr>${OPENKEY===x.ref+'|'+x.p+'|'+x.b?`<tr class="detail"><td colspan="8">${timeline(x)}</td></tr>`:''}`).join('')+'</tbody></table></div>'+(rows.length?'':'<div class="muted">No items match these filters.</div>');
+  show.map((x,i)=>`<tr class="item" data-i="${i}"><td class="ref">${refHtml(x)}</td><td><div class="desc">${esc(x.desc)}</div>${x.act?`<div class="meta">${esc(x.act)}</div>`:''}${revLine(x)}</td><td class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')}</td><td class="meta">${esc(x.b)}</td><td>${codePill(x)}</td><td>${x.nrev} <span class="muted">(${x.rows} rows)</span></td><td>${esc(x.lr||'—')}</td><td>${x.open?`<b style="color:${x.esc?'#FF9B94':'#F0B95E'}">${x.wd??'—'} days</b>`:'—'}</td></tr>${OPENKEY===x.ref+'|'+x.p+'|'+x.b?`<tr class="detail"><td colspan="8">${timeline(x)}</td></tr>`:''}`).join('')+'</tbody></table></div>'+(rows.length?'':'<div class="muted">No items match these filters.</div>');
   $$('#results tr.item').forEach(tr=>tr.addEventListener('click',()=>{const x=show[+tr.dataset.i];const k=x.ref+'|'+x.p+'|'+x.b;OPENKEY=OPENKEY===k?null:k;renderResults()}));
  } else if(VIEW==='cards'){
   box.innerHTML='<div class="cards">'+show.map((x,i)=>`<article class="card ${x.esc?'esc':(STATUS[x.st]?STATUS[x.st][2]:'')}" data-i="${i}">
    <div class="ref">${refHtml(x)}</div>
    <div class="desc">${esc(x.desc)}</div>
    <div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div>
+   ${revLine(x)}
    <div style="margin-top:6px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b style="color:${x.esc?'#FF9B94':'#F0B95E'}">${x.wd??'—'}d waiting</b>`:''}</span></div>
    <div class="ldetail">${x.act?`<div class="src">Activity: ${esc(x.act)}</div>`:''}${timeline(x)}</div>
   </article>`).join('')+'</div>'+(rows.length?'':'<div class="muted">No items match these filters.</div>');
@@ -362,7 +364,7 @@ function renderResults(){
   box.innerHTML='<div class="lanes">'+LANES.map(([k,label])=>{
    const items=rows.filter(x=>laneOf(x)===k);const sh=items.slice(0,Math.ceil(LIMIT/3));
    return `<section class="lane"><h4>${label}<span class="n">${items.length.toLocaleString('en-US')}</span></h4>`+
-    (sh.map(x=>`<div class="lcard"><div class="ref">${refHtml(x)}</div><div class="desc">${esc(x.desc)}</div><div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div><div style="margin-top:5px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b>${x.wd??'—'}d</b>`:''}</span></div><div class="ldetail">${timeline(x)}</div></div>`).join('')||'<div class="muted">—</div>')+
+    (sh.map(x=>`<div class="lcard"><div class="ref">${refHtml(x)}</div><div class="desc">${esc(x.desc)}</div><div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div>${revLine(x)}<div style="margin-top:5px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b>${x.wd??'—'}d</b>`:''}</span></div><div class="ldetail">${timeline(x)}</div></div>`).join('')||'<div class="muted">—</div>')+
     (items.length>sh.length?`<div class="more-note">+${(items.length-sh.length).toLocaleString('en-US')} more in this lane — use the filters to narrow</div>`:'')+'</section>';
   }).join('')+'</div>';
   $$('#results .lcard').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
