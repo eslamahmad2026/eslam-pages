@@ -99,6 +99,9 @@ th{background:var(--panel2);color:var(--acc);text-align:left;padding:11px 12px;f
 td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
 tr.item{cursor:pointer}tr.item:hover{background:var(--panel2)}
 .ref{font-weight:700;white-space:nowrap;font-size:13.5px}
+a.filelink{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+a.filelink:hover{color:var(--ink)}
+.filehint{color:var(--acc);font-size:14px;font-weight:700;margin:0 0 10px}
 .desc{max-width:760px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:12px;color:var(--mut);white-space:nowrap}
 tr.detail td{background:var(--bg2)}
@@ -155,6 +158,7 @@ tr.detail td{background:var(--bg2)}
 <div id="syncStatus" aria-live="polite" style="font-size:13px;color:var(--mut);margin:2px 0 10px">حالة التحديث: جارٍ التحقق…</div><div style="display:none">
 </div>
 
+<p class="filehint">لفتح ملف البند PDF: اضغط على رقم البند (REF) اللي تحته خط وبجنبه ↗ — هيفتح الملف من Drive على طول. البند اللي رقمه من غير خط لسه ملفه مش مرفوع. الربط تجريبي على TALAH حاليًا.</p>
 <div class="fpanel">
  <div class="presets">
   <button class="btn preset" data-preset="open">المفتوح UR · Open UR</button>
@@ -321,10 +325,11 @@ function codePill(x){
  const c=x.code||'—';const cls=x.esc?'esc':(STATUS[x.st]?STATUS[x.st][2]:'');
  return `<span class="pill ${cls}">${esc(c)}</span>${x.esc?'<span class="pill escflag">ESCALATED</span>':''}`;
 }
+function refHtml(x){return x.file?`<a class="filelink" href="https://drive.google.com/file/d/${esc(x.file)}/view" target="_blank" rel="noopener" title="افتح ملف البند PDF من Drive" onclick="event.stopPropagation()">${esc(x.ref)} ↗</a>`:esc(x.ref)}
 function timeline(x){
  if(!x.revs.length)return '<div class="tl-empty">No revision rows recorded.</div>';
  return '<div class="tl">'+x.revs.map(r=>`<div class="tlrow"><span class="tlrev">REV ${esc(r[0]||'—')}</span><span class="pill sm">${esc(r[1]||'—')}</span><span>Received <b>${esc(r[2]||'—')}</b></span><span>Reply <b>${esc(r[3]||'—')}</b></span><span class="muted">${r[4]} row(s)</span></div>`).join('')+'</div>'
- +`<div class="src">Source: ${esc(x.src)} · Sheet: ${esc(x.sheet)} ${x.fid?`· <a href="https://docs.google.com/spreadsheets/d/${esc(x.fid)}/edit" target="_blank" rel="noopener">Open in Drive</a>`:''}</div>`
+ +`<div class="src">Source: ${esc(x.src)} · Sheet: ${esc(x.sheet)}</div>`
  +(x.dwg.length?`<div class="src">Drawings: ${x.dwg.map(esc).join(' · ')}</div>`:'');
 }
 function dotCls(c){return c==='A'||c==='B'?'ok':c==='C'?'bad':c==='B/C'?'part':c==='UR'?'open':''}
@@ -332,11 +337,11 @@ function renderResults(){
  const rows=filtered();const show=rows.slice(0,LIMIT);const box=$('#results');
  if(VIEW==='table'){
   box.innerHTML='<div style="overflow:auto"><table><thead><tr><th>REF</th><th>Description</th><th>Project · Log · Discipline</th><th>Building</th><th>Final code</th><th>Revisions</th><th>Last reply</th><th>Waiting</th></tr></thead><tbody>'+
-  show.map((x,i)=>`<tr class="item" data-i="${i}"><td class="ref">${esc(x.ref)}</td><td><div class="desc">${esc(x.desc)}</div>${x.act?`<div class="meta">${esc(x.act)}</div>`:''}</td><td class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')}</td><td class="meta">${esc(x.b)}</td><td>${codePill(x)}</td><td>${x.nrev} <span class="muted">(${x.rows} rows)</span></td><td>${esc(x.lr||'—')}</td><td>${x.open?`<b style="color:${x.esc?'#FF9B94':'#F0B95E'}">${x.wd??'—'} days</b>`:'—'}</td></tr>${OPENKEY===x.ref+'|'+x.p+'|'+x.b?`<tr class="detail"><td colspan="8">${timeline(x)}</td></tr>`:''}`).join('')+'</tbody></table></div>'+(rows.length?'':'<div class="muted">No items match these filters.</div>');
+  show.map((x,i)=>`<tr class="item" data-i="${i}"><td class="ref">${refHtml(x)}</td><td><div class="desc">${esc(x.desc)}</div>${x.act?`<div class="meta">${esc(x.act)}</div>`:''}</td><td class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')}</td><td class="meta">${esc(x.b)}</td><td>${codePill(x)}</td><td>${x.nrev} <span class="muted">(${x.rows} rows)</span></td><td>${esc(x.lr||'—')}</td><td>${x.open?`<b style="color:${x.esc?'#FF9B94':'#F0B95E'}">${x.wd??'—'} days</b>`:'—'}</td></tr>${OPENKEY===x.ref+'|'+x.p+'|'+x.b?`<tr class="detail"><td colspan="8">${timeline(x)}</td></tr>`:''}`).join('')+'</tbody></table></div>'+(rows.length?'':'<div class="muted">No items match these filters.</div>');
   $$('#results tr.item').forEach(tr=>tr.addEventListener('click',()=>{const x=show[+tr.dataset.i];const k=x.ref+'|'+x.p+'|'+x.b;OPENKEY=OPENKEY===k?null:k;renderResults()}));
  } else if(VIEW==='cards'){
   box.innerHTML='<div class="cards">'+show.map((x,i)=>`<article class="card ${x.esc?'esc':(STATUS[x.st]?STATUS[x.st][2]:'')}" data-i="${i}">
-   <div class="ref">${esc(x.ref)}</div>
+   <div class="ref">${refHtml(x)}</div>
    <div class="desc">${esc(x.desc)}</div>
    <div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div>
    <div style="margin-top:6px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b style="color:${x.esc?'#FF9B94':'#F0B95E'}">${x.wd??'—'}d waiting</b>`:''}</span></div>
@@ -349,7 +354,7 @@ function renderResults(){
   box.innerHTML='<div class="lanes">'+LANES.map(([k,label])=>{
    const items=rows.filter(x=>laneOf(x)===k);const sh=items.slice(0,Math.ceil(LIMIT/3));
    return `<section class="lane"><h4>${label}<span class="n">${items.length.toLocaleString('en-US')}</span></h4>`+
-    (sh.map(x=>`<div class="lcard"><div class="ref">${esc(x.ref)}</div><div class="desc">${esc(x.desc)}</div><div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div><div style="margin-top:5px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b>${x.wd??'—'}d</b>`:''}</span></div><div class="ldetail">${timeline(x)}</div></div>`).join('')||'<div class="muted">—</div>')+
+    (sh.map(x=>`<div class="lcard"><div class="ref">${refHtml(x)}</div><div class="desc">${esc(x.desc)}</div><div class="meta">${esc(x.p)} · ${esc(x.l)} · ${esc(x.d||'—')} · Bldg ${esc(x.b)}</div><div style="margin-top:5px">${codePill(x)} <span class="muted">${x.nrev} rev · ${esc(x.lr||'—')}${x.open?` · <b>${x.wd??'—'}d</b>`:''}</span></div><div class="ldetail">${timeline(x)}</div></div>`).join('')||'<div class="muted">—</div>')+
     (items.length>sh.length?`<div class="more-note">+${(items.length-sh.length).toLocaleString('en-US')} more in this lane — use the filters to narrow</div>`:'')+'</section>';
   }).join('')+'</div>';
   $$('#results .lcard').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
@@ -395,7 +400,7 @@ function bind(){
 applyUrlFilters();
 try{const saved=localStorage.getItem('tracking-final-theme');if(!params.get('theme')&&saved&&['charcoal','light'].includes(saved))THEME=saved}catch(e){}
 setTheme(THEME);
-fetch('data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21]}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();applyControls();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
+fetch('data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21],file:a[22]||''}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();applyControls();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
 
 var SYNC_EP='https://script.google.com/macros/s/AKfycbwBFIWfqaNEY-JSWtvXiwA426Gf3TkhZmeQG3WsdQiG0NGTWCbg-x4vjTQqgeukwh1cjA/exec';
 function fmtSyncTime(iso){try{var d=new Date(iso);return d.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(e){return iso}}
