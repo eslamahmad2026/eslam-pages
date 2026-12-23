@@ -158,9 +158,11 @@ tr.detail td{background:var(--bg2)}
 <div id="syncStatus" aria-live="polite" style="font-size:13px;color:var(--mut);margin:2px 0 10px">حالة التحديث: جارٍ التحقق…</div><div style="display:none">
 </div>
 
-<p class="filehint">لفتح ملف البند PDF: اضغط على رقم البند (REF) اللي تحته خط وبجنبه ↗ — هيفتح الملف من Drive على طول. البند اللي رقمه من غير خط لسه ملفه مش مرفوع. الربط تجريبي على TALAH حاليًا.</p>
+<p class="filehint">لفتح ملف البند PDF: اضغط على رقم البند (REF) اللي تحته خط وبجنبه ↗ — هيفتح الملف من Drive على طول. البند اللي رقمه من غير خط لسه ملفه مش مرفوع. الربط تجريبي على TALAH حاليًا. العرض الافتراضي: آخر 3 شهور من الأحدث للأقدم، وزر «الكل · All items» يعرض كل البنود.</p>
 <div class="fpanel">
  <div class="presets">
+  <button class="btn preset" data-period="3m">آخر 3 شهور · Last 3 months</button>
+  <button class="btn preset" data-period="all">الكل · All items</button>
   <button class="btn preset" data-preset="open">المفتوح UR · Open UR</button>
   <button class="btn preset" data-preset="esc">المصعّد (أكثر من 30 يومًا) · Escalated</button>
   <button class="btn preset" data-preset="bc">اعتماد جزئي B/C</button>
@@ -184,7 +186,7 @@ tr.detail td{background:var(--bg2)}
   <div><label>Reply time · زمن الرد</label><select id="rd"><option value="">Any · الكل</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days</option></select></div>
   <div><label>Waiting (open items) · الانتظار</label><select id="wd"><option value="">Any · الكل</option><option value="le7">Up to 7 days</option><option value="8_14">8–14 days</option><option value="15_30">15–30 days</option><option value="gt30">Over 30 days — escalated</option></select></div>
   <div><label>Revision count · عدد المراجعات</label><select id="nrev"><option value="">Any · الكل</option><option value="1">1 revision</option><option value="2">2 revisions</option><option value="3">3 or more</option></select></div>
-  <div><label>Sort · الترتيب</label><select id="sort"><option value="wait">Escalated &amp; longest waiting first</option><option value="reply">Last reply — newest first</option><option value="recv">First received — newest first</option><option value="ref">REF A → Z</option><option value="nrev">Most revisions first</option></select></div>
+  <div><label>Sort · الترتيب</label><select id="sort"><option value="new">الأحدث أولًا · Latest activity — newest first</option><option value="wait">Escalated &amp; longest waiting first</option><option value="reply">Last reply — newest first</option><option value="recv">First received — newest first</option><option value="ref">REF A → Z</option><option value="nrev">Most revisions first</option></select></div>
   <div><label>First received from · الاستلام من</label><div class="datewrap"><input type="date" id="fr1"><button type="button" class="datebtn" data-datebtn="fr1" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-fr1"></span></p></div>
   <div><label>First received to · الاستلام إلى</label><div class="datewrap"><input type="date" id="fr2"><button type="button" class="datebtn" data-datebtn="fr2" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-fr2"></span></p></div>
   <div><label>Last reply from · الرد من</label><div class="datewrap"><input type="date" id="lr1"><button type="button" class="datebtn" data-datebtn="lr1" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-lr1"></span></p></div>
@@ -210,7 +212,7 @@ const STATUS={'approved':['Approved A+B','معتمد','ok'],'partial_BC':['Parti
 const params=new URLSearchParams(location.search);
 let VIEW=['table','cards','lanes'].includes(params.get('view'))?params.get('view'):'table';
 let THEME=['charcoal','light'].includes(params.get('theme'))?params.get('theme'):'charcoal';
-let DATA=[], F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'wait'};
+let DATA=[], ASOF='', CUTOFF3M='', F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'new',period:'3m'};
 let LIMIT=120, OPENKEY=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setTheme(t){THEME=t;document.documentElement.setAttribute('data-theme',t);$$('.sw').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));try{localStorage.setItem('tracking-final-theme',t)}catch(e){}syncUrl()}
@@ -219,19 +221,22 @@ const SETKEYS=['p','l','d','st','b','sh','code','rev','fy','ry'];
 function syncUrl(){const u=new URL(location.href);u.searchParams.set('view',VIEW);u.searchParams.set('theme',THEME);
  SETKEYS.forEach(k=>{if(F[k].size)u.searchParams.set(k,[...F[k]].map(encodeURIComponent).join('~'));else u.searchParams.delete(k)});
  [['rd',F.rd],['wd',F.wd],['nrev',F.nrev],['q',F.q],['fr1',F.fr1],['fr2',F.fr2],['lr1',F.lr1],['lr2',F.lr2]].forEach(([k,v])=>{if(v)u.searchParams.set(k,v);else u.searchParams.delete(k)});
- if(F.sort&&F.sort!=='wait')u.searchParams.set('sort',F.sort);else u.searchParams.delete('sort');
+ if(F.sort&&F.sort!=='new')u.searchParams.set('sort',F.sort);else u.searchParams.delete('sort');
+ if(F.period==='all')u.searchParams.set('per','all');else u.searchParams.delete('per');
  if(F.esc)u.searchParams.set('esc','1');else u.searchParams.delete('esc');
  if(F.open)u.searchParams.set('open','1');else u.searchParams.delete('open');
  history.replaceState(null,'',u)}
 function applyUrlFilters(){SETKEYS.forEach(k=>{const v=params.get(k);if(v)v.split('~').forEach(x=>{try{F[k].add(decodeURIComponent(x))}catch(e){F[k].add(x)}})});
  const ok=(k,vals)=>{const v=params.get(k);if(v&&vals.includes(v))F[k]=v};
- ok('rd',['le7','8_14','15_30','gt30']);ok('wd',['le7','8_14','15_30','gt30']);ok('nrev',['1','2','3']);ok('sort',['wait','reply','recv','ref','nrev']);
+ ok('rd',['le7','8_14','15_30','gt30']);ok('wd',['le7','8_14','15_30','gt30']);ok('nrev',['1','2','3']);ok('sort',['new','wait','reply','recv','ref','nrev']); if(params.get('per')==='all')F.period='all';
  ['fr1','fr2','lr1','lr2'].forEach(k=>{const v=params.get(k);if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v))F[k]=v});
  const q=params.get('q');if(q)F.q=q;
  if(params.get('esc')==='1')F.esc=true; if(params.get('open')==='1')F.open=true;}
 function applyControls(){$('#q').value=F.q;['rd','wd','nrev','sort'].forEach(id=>{$('#'+id).value=F[id]});['fr1','fr2','lr1','lr2'].forEach(id=>{$('#'+id).value=F[id]});if(F.p.size>1)MULTI=true;updatePicked();}
 function facetVals(key){const m=new Map();DATA.forEach(x=>{const v=x[key]||'';m.set(v,(m.get(v)||0)+1)});return m}
+function actDate(x){return (x.lr||'')>(x.fr||'')?x.lr:(x.fr||'')}
 function pass(x,skip){
+ if(F.period==='3m'&&CUTOFF3M&&actDate(x)<CUTOFF3M)return false;
  if(skip!=='p'&&F.p.size&&!F.p.has(x.p))return false;
  if(skip!=='l'&&F.l.size&&!F.l.has(x.l))return false;
  if(skip!=='d'&&F.d.size&&!F.d.has(x.d))return false;
@@ -252,7 +257,8 @@ function pass(x,skip){
  return true;
 }
 function filtered(){const r=DATA.filter(x=>pass(x));
- if(F.sort==='wait')r.sort((a,b)=>(b.esc-a.esc)||(b.open-a.open)||((b.wd||0)-(a.wd||0)));
+ if(F.sort==='new')r.sort((a,b)=>actDate(b).localeCompare(actDate(a)));
+ else if(F.sort==='wait')r.sort((a,b)=>(b.esc-a.esc)||(b.open-a.open)||((b.wd||0)-(a.wd||0)));
  else if(F.sort==='reply')r.sort((a,b)=>(b.lr||'').localeCompare(a.lr||''));
  else if(F.sort==='recv')r.sort((a,b)=>(b.fr||'').localeCompare(a.fr||''));
  else if(F.sort==='ref')r.sort((a,b)=>a.ref.localeCompare(b.ref));
@@ -295,6 +301,7 @@ function renderFilters(){
  fillSelect('f-fy','fy',fys.map(v=>[v,v]),'Any year · أي سنة');
  const rys=[...new Set(DATA.map(x=>(x.lr||'').slice(0,4)))].filter(Boolean).sort();
  fillSelect('f-ry','ry',rys.map(v=>[v,v]),'Any year · أي سنة');
+ $$('[data-period]').forEach(b=>b.classList.toggle('on',F.period===b.dataset.period));
  $$('[data-preset]').forEach(b=>{const k=b.dataset.preset;b.classList.toggle('on',k==='open'?F.open:k==='esc'?F.esc:k==='bc'?F.code.has('B/C'):F.st.has('code_undefined_DEW'))});
  renderSummary();
  const n=filtered().length;
@@ -305,7 +312,7 @@ function renderFilters(){
 }
 function fmtPicked(v){if(!v)return'';const d=new Date(v+'T00:00:00');return '✓ '+d.getDate()+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+d.getFullYear()}
 function updatePicked(){['fr1','fr2','lr1','lr2'].forEach(id=>{$('#picked-'+id).textContent=fmtPicked(F[id])})}
-function clearAll(){F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'wait'};MULTI=false;$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='wait';updatePicked();LIMIT=120;renderAll()}
+function clearAll(){F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'new',period:'3m'};MULTI=false;$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='new';updatePicked();LIMIT=120;renderAll()}
 function renderSummary(){
  const parts=[];
  const add=(set,label,fmt)=>{if(set.size)parts.push(label+': '+[...set].map(fmt||(v=>v)).join(', '))};
@@ -315,6 +322,7 @@ function renderSummary(){
  if(F.rd)parts.push('Reply time: '+$('#rd').selectedOptions[0].text);
  if(F.wd)parts.push('Waiting: '+$('#wd').selectedOptions[0].text);
  if(F.nrev)parts.push('Revisions: '+$('#nrev').selectedOptions[0].text);
+ if(F.period==='3m')parts.push('Last 3 months (latest activity since '+CUTOFF3M+'), newest first');
  if(F.esc)parts.push('Escalated > 30 days');if(F.open)parts.push('Open UR only');
  if(F.fr1||F.fr2)parts.push('Received '+(F.fr1||'…')+' → '+(F.fr2||'…'));
  if(F.lr1||F.lr2)parts.push('Replied '+(F.lr1||'…')+' → '+(F.lr2||'…'));
@@ -371,6 +379,7 @@ function bind(){
    else{F.p=(F.p.size===1&&F.p.has(v))?new Set():new Set([v])}
    LIMIT=120;renderAll();return}
   const lc=e.target.closest('[data-lchip]');if(lc){const v=lc.dataset.lchip;F.l.has(v)?F.l.delete(v):F.l.add(v);LIMIT=120;renderAll();return}
+  const pb=e.target.closest('[data-period]');if(pb){F.period=pb.dataset.period;LIMIT=120;renderAll();return}
   const pr=e.target.closest('[data-preset]');if(pr){const k=pr.dataset.preset;
    if(k==='open')F.open=!F.open; else if(k==='esc')F.esc=!F.esc;
    else if(k==='bc')F.code=F.code.has('B/C')?new Set():new Set(['B/C']);
@@ -400,7 +409,7 @@ function bind(){
 applyUrlFilters();
 try{const saved=localStorage.getItem('tracking-final-theme');if(!params.get('theme')&&saved&&['charcoal','light'].includes(saved))THEME=saved}catch(e){}
 setTheme(THEME);
-fetch('data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21],file:a[22]||''}));$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();applyControls();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
+fetch('data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21],file:a[22]||''}));ASOF=j.asof||'';{const d=new Date(ASOF+'T00:00:00');d.setMonth(d.getMonth()-3);CUTOFF3M=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();applyControls();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
 
 var SYNC_EP='https://script.google.com/macros/s/AKfycbwBFIWfqaNEY-JSWtvXiwA426Gf3TkhZmeQG3WsdQiG0NGTWCbg-x4vjTQqgeukwh1cjA/exec';
 function fmtSyncTime(iso){try{var d=new Date(iso);return d.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(e){return iso}}
