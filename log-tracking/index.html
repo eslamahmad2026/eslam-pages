@@ -1,12 +1,12 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="charcoal"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="buildflow"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Log Tracking — Items</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#101216">
-<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--sel1:#23A873;--sel2:#177A52;--selb:#2FD08F}
-html[data-theme="charcoal"]{--bg:#101216;--bg2:#14161A;--panel:#1B1E24;--panel2:#23262E;--line:#33363F;--line2:#454A56;--ink:#ECE7DA;--mut:#B9B2A0;--faint:#A9A294;--acc:#A98F63;--accink:#14161A;--input:#23262E}
+html[data-theme="buildflow"]{--bg:#020617;--bg2:#030B1A;--panel:#0F172A;--panel2:#111C30;--line:#1E293B;--line2:#2A3A52;--ink:#F8FAFC;--mut:#94A3B8;--faint:#7C8DA6;--acc:#0066FF;--accink:#FFFFFF;--input:#020617}
 html[data-theme="light"]{--bg:#F4F1EA;--bg2:#EFEAE0;--panel:#FFFFFF;--panel2:#EFEAE0;--line:#DDD6C6;--line2:#C4B998;--ink:#23201A;--mut:#6B6557;--faint:#8A8271;--acc:#A98F63;--accink:#14161A;--input:#FFFFFF}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:15px}
@@ -134,7 +134,88 @@ tr.detail td{background:var(--bg2)}
 .lcard .desc{font-size:12.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0}
 .lcard .meta{font-size:11.5px}
 .ldetail{display:none;margin-top:8px}.lcard.open .ldetail,.card.expanded .ldetail{display:block}
+/* BUILDFLOW theme (Eslam 2026-12-27: «خلى الموقع نفس اللون والخط والاسلوب») */
+html[data-theme="buildflow"] body{font-family:'Poppins','Inter','Segoe UI',system-ui,Tahoma,Arial,sans-serif;background:#020617;background-image:radial-gradient(rgba(56,189,248,.07) 1px,transparent 1px);background-size:26px 26px}
+html[data-theme="buildflow"] header{background:linear-gradient(180deg,#030B1A,#020617);border-bottom:1px solid #1E293B;padding:26px 22px 16px}
+html[data-theme="buildflow"] h1{font-weight:800;font-size:30px;letter-spacing:.2px}
+html[data-theme="buildflow"] h1 .gold{color:#38BDF8}
+html[data-theme="buildflow"] .fpanel,html[data-theme="buildflow"] table,html[data-theme="buildflow"] .card,html[data-theme="buildflow"] .lane,html[data-theme="buildflow"] .summary{border-radius:20px}
+html[data-theme="buildflow"] .fpanel{padding:18px 20px}
+html[data-theme="buildflow"] .seg{border-radius:16px;background:#0F172A}
+html[data-theme="buildflow"] .seg button{border-radius:12px;font-weight:800}
+html[data-theme="buildflow"] .seg button.on{background:#0066FF;color:#fff;box-shadow:0 0 18px rgba(0,102,255,.45)}
+html[data-theme="buildflow"] .sw{border-radius:14px;background:#0F172A;padding:8px 14px;font-weight:700}
+html[data-theme="buildflow"] .sw.on{border-color:#0066FF;box-shadow:0 0 0 1px #0066FF,0 0 14px rgba(0,102,255,.35)}
+html[data-theme="buildflow"] .btn.preset{background:#111C30;color:#CBD5E1;border:1px solid #2A3A52;box-shadow:none}
+html[data-theme="buildflow"] .preset.on{background:#0066FF;border-color:#38BDF8;color:#fff;box-shadow:0 0 16px rgba(0,102,255,.5)}
+html[data-theme="buildflow"] .pchipbtn{border-color:#2A3A52;background:#111C30;color:#CBD5E1}
+html[data-theme="buildflow"] .pchipbtn.on,html[data-theme="buildflow"] .pchipbtn.all.on{background:linear-gradient(180deg,#0B63FF,#0066FF);border-color:#38BDF8;box-shadow:0 0 16px rgba(0,102,255,.5)}
+html[data-theme="buildflow"] .pchipbtn.multi.on{border-color:#38BDF8;color:#38BDF8;background:rgba(56,189,248,.1)}
+html[data-theme="buildflow"] .chipbtn{background:#111C30}
+html[data-theme="buildflow"] .chipbtn.on{background:#0066FF;color:#fff;border-color:#38BDF8}
+html[data-theme="buildflow"] input[type=search],html[data-theme="buildflow"] input[type=date],html[data-theme="buildflow"] input[type=number],html[data-theme="buildflow"] select{border-radius:12px;padding:10px 12px;background:#020617}
+html[data-theme="buildflow"] .btn{border-radius:12px;background:#0066FF;color:#fff;font-weight:800;padding:10px 18px}
+html[data-theme="buildflow"] .btn.ghost{background:transparent;color:#38BDF8;border:1px solid #0066FF}
+html[data-theme="buildflow"] .datebtn{border-radius:12px;background:#0066FF;color:#fff}
+html[data-theme="buildflow"] .summary{background:#0F172A;border-color:#1E293B}
+html[data-theme="buildflow"] .summary b,html[data-theme="buildflow"] .resbar .big{color:#38BDF8}
+html[data-theme="buildflow"] .filehint{color:#FACC15}
+html[data-theme="buildflow"] a.filelink{color:#38BDF8}
+html[data-theme="buildflow"] a.filelink:hover{color:#fff}
+html[data-theme="buildflow"] th{background:#111C30;color:#38BDF8;padding:13px 12px}
+html[data-theme="buildflow"] td{padding:12px}
+html[data-theme="buildflow"] .card{padding:18px}
+html[data-theme="buildflow"] .card:hover,html[data-theme="buildflow"] .lcard:hover{border-color:#0066FF}
+html[data-theme="buildflow"] .lane{background:#030B1A}
+html[data-theme="buildflow"] .lcard{border-radius:14px}
+html[data-theme="buildflow"] #drawer{background:#030B1A;border-left-color:#0066FF}
+html[data-theme="buildflow"] .tl{border-left-color:#0066FF}
+html[data-theme="buildflow"] .tlrev{color:#38BDF8}
+html[data-theme="buildflow"] .lane h4 .n{background:#0066FF;color:#fff}
+/* BUILDFLOW compact top (Eslam 2026-12-27: «البنود اسفل جدا ارفعها لاعلى قليلا»):
+   denser header/toolbar/filter panel so the items table starts much higher.
+   Every control stays present and working; buildflow theme only. */
+html[data-theme="buildflow"] header{padding:14px 20px 10px}
+html[data-theme="buildflow"] h1{font-size:25px;line-height:1.15}
+html[data-theme="buildflow"] .sub{font-size:12.5px;margin-top:2px;line-height:1.45}
+html[data-theme="buildflow"] .wrap{padding:10px 18px 36px}
+html[data-theme="buildflow"] .toolbar{gap:10px;margin:0 0 6px}
+html[data-theme="buildflow"] .seg{padding:3px;border-radius:14px}
+html[data-theme="buildflow"] .seg button{padding:6px 14px;font-size:13.5px}
+html[data-theme="buildflow"] .sw{padding:5px 12px;font-size:12.5px}
+html[data-theme="buildflow"] #syncStatus{margin:0 0 6px!important;font-size:12.5px!important}
+html[data-theme="buildflow"] .filehint{font-size:13px;line-height:1.55;margin:0 0 8px}
+html[data-theme="buildflow"] .fpanel{padding:12px 16px;margin-bottom:8px}
+html[data-theme="buildflow"] .presets{gap:6px}
+html[data-theme="buildflow"] .btn.preset{padding:6px 13px;font-size:13px}
+html[data-theme="buildflow"] .flabel{margin:8px 0 4px;font-size:11.5px}
+html[data-theme="buildflow"] .chips{gap:6px}
+html[data-theme="buildflow"] .pchipbtn{padding:5px 12px;font-size:12.5px}
+html[data-theme="buildflow"] .chipbtn{padding:5px 11px;font-size:12.5px}
+html[data-theme="buildflow"] .hint{font-size:11px;margin-top:3px;line-height:1.45}
+html[data-theme="buildflow"] .fgrid{grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:7px;margin-top:8px}
+html[data-theme="buildflow"] .fgrid label{font-size:11.5px;margin-bottom:3px}
+html[data-theme="buildflow"] input[type=search],html[data-theme="buildflow"] input[type=date],html[data-theme="buildflow"] input[type=number],html[data-theme="buildflow"] select{padding:7px 10px;font-size:13.5px}
+html[data-theme="buildflow"] .datehint{font-size:10.5px;margin-top:2px}
+html[data-theme="buildflow"] .summary{padding:8px 14px;font-size:13px}
+html[data-theme="buildflow"] .resbar{margin:10px 0 8px;gap:10px}
+html[data-theme="buildflow"] .resbar .big{font-size:21px}
+html[data-theme="buildflow"] .btn{padding:8px 15px;font-size:13px}
+html[data-theme="buildflow"] th{padding:10px 12px}
+html[data-theme="buildflow"] td{padding:9px 12px}
+html[data-theme="buildflow"] .card{padding:14px}
+@media(max-width:640px){
+ html[data-theme="buildflow"] header{padding:12px 14px 8px}
+ html[data-theme="buildflow"] h1{font-size:22px}
+ html[data-theme="buildflow"] .wrap{padding:8px 12px 32px}
+ html[data-theme="buildflow"] .fpanel{padding:10px 12px}
+ html[data-theme="buildflow"] .fgrid{grid-template-columns:1fr 1fr;gap:6px}
+ html[data-theme="buildflow"] .seg button{padding:6px 10px;font-size:12.5px}
+ html[data-theme="buildflow"] td{padding:8px 10px}
+}
 
+
+html[data-theme="buildflow"] .quickaccess{border-radius:20px}
 .quickaccess{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:26px 0 6px}
 .qa-qr img{width:180px;height:180px;border-radius:10px;background:#fff;padding:8px}
 .qa-body h2{margin:0 0 6px;font-size:19px;color:var(--acc)}
@@ -151,7 +232,7 @@ tr.detail td{background:var(--bg2)}
  <span class="seg"><button data-view="table">Table · جدول</button><button data-view="cards">Cards · بطاقات</button><button data-view="lanes">Lanes · مسارات</button></span>
  <span class="seglabel">Mode · الوضع</span>
  <span class="swatches">
-  <button class="sw" data-theme="charcoal"><span class="dotc" style="background:#A98F63"></span>Charcoal · فحمي</button>
+  <button class="sw" data-theme="buildflow"><span class="dotc" style="background:#0066FF"></span>BuildFlow · كحلي</button>
   <button class="sw" data-theme="light"><span class="dotc" style="background:#ffffff"></span>Light · فاتح</button>
  </span>
  <span class="seglabel">Update · التحديث</span>
@@ -171,7 +252,7 @@ tr.detail td{background:var(--bg2)}
  </div>
  <span class="flabel">Projects · المشروعات</span>
  <div class="chips" id="pchips"></div>
- <p class="hint">ضغطة على مشروع تختاره وحده بالأخضر الزمردي، وزر «اختيار أكثر من مشروع» يسمح باختيار أكثر من مشروع، و«الكل» يعيد الجميع. One click selects a single project (emerald); “Select more than one project” picks several; All restores every project.</p>
+ <p class="hint">ضغطة على مشروع تختاره وحده، وزر «اختيار أكثر من مشروع» يسمح باختيار أكثر من مشروع، و«الكل» يعيد الجميع. One click selects a single project; “Select more than one project” picks several; All restores every project.</p>
  <span class="flabel">Log type · اللوج</span>
  <div class="chips" id="lchips"></div>
  <p class="hint">نفس الأسلوب: ضغطة تعزل لوجًا واحدًا، وضغطات إضافية تضيف لوجات أخرى.</p>
@@ -211,8 +292,8 @@ tr.detail td{background:var(--bg2)}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STATUS={'approved':['Approved A+B','معتمد','ok'],'partial_BC':['Partial B/C','اعتماد جزئي','part'],'not_approved':['Not approved C','غير معتمد','bad'],'open_UR':['Open UR','مفتوح بانتظار الرد','open'],'responded':['Responded','تم الرد','resp'],'closed':['Closed','مغلق','resp'],'blank_replied':['Replied — code not recorded','تم الرد — الكود غير مسجل','blank'],'blank_noreply':['No reply, no code','بلا رد وبلا كود','blank'],'code_undefined_DEW':['Code D/E/W','كود غير معرّف','dew'],'rare_other':['Other recorded value','قيمة مسجلة أخرى','dew']};
 const params=new URLSearchParams(location.search);
-let VIEW=['table','cards','lanes'].includes(params.get('view'))?params.get('view'):'table';
-let THEME=['charcoal','light'].includes(params.get('theme'))?params.get('theme'):'charcoal';
+let VIEW=['table','cards','lanes'].includes(params.get('view'))?params.get('view'):'lanes';
+let THEME=['buildflow','light'].includes(params.get('theme'))?params.get('theme'):'buildflow';
 let DATA=[], ASOF='', CUTOFF3M='', F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'new',period:'all'};
 let LIMIT=120, OPENKEY=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -313,7 +394,7 @@ function renderFilters(){
 }
 function fmtPicked(v){if(!v)return'';const d=new Date(v+'T00:00:00');return '✓ '+d.getDate()+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+d.getFullYear()}
 function updatePicked(){['fr1','fr2','lr1','lr2'].forEach(id=>{$('#picked-'+id).textContent=fmtPicked(F[id])})}
-function clearAll(){F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'new',period:'all'};MULTI=false;$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='new';updatePicked();LIMIT=120;renderAll()}
+function clearAll(){VIEW='lanes';$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'new',period:'all'};MULTI=false;$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='new';updatePicked();LIMIT=120;renderAll()}
 function renderSummary(){
  const parts=[];
  const add=(set,label,fmt)=>{if(set.size)parts.push(label+': '+[...set].map(fmt||(v=>v)).join(', '))};
@@ -408,7 +489,7 @@ function bind(){
  });
 }
 applyUrlFilters();
-try{const saved=localStorage.getItem('tracking-final-theme');if(!params.get('theme')&&saved&&['charcoal','light'].includes(saved))THEME=saved}catch(e){}
+try{const saved=localStorage.getItem('tracking-final-theme');if(!params.get('theme')&&saved&&['buildflow','light'].includes(saved))THEME=saved}catch(e){}
 setTheme(THEME);
 fetch('data/items-compact.json').then(r=>r.json()).then(j=>{DATA=j.items.map(a=>({p:j.P[a[0]],l:j.L[a[1]],d:j.D[a[2]],b:a[3],ref:a[4],desc:a[5],act:a[6],code:a[7],st:j.ST[a[8]],rev:a[9],nrev:a[10],rows:a[11],fr:a[12],lr:a[13],wd:a[14],esc:a[15],open:a[16],revs:a[17],dwg:a[18],src:j.SRC[a[19]][0],fid:j.SRC[a[19]][1],sheet:a[20],rd:a[21],file:a[22]||''}));ASOF=j.asof||'';{const d=new Date(ASOF+'T00:00:00');d.setMonth(d.getMonth()-3);CUTOFF3M=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}$('#asof').textContent='Data as of '+j.asof_label+' · '+j.source;bind();applyControls();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));renderAll()});
 
