@@ -39,6 +39,29 @@ h1{margin:0;font-size:26px;letter-spacing:.5px}h1 .gold{color:var(--acc)}
 .sw.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);font-weight:700}
 .dotc{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2)}
 .fpanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+/* prominent search feature (Eslam 2026-12-27: البحث ميزة واضحة) */
+.searchbar{background:var(--panel);border:1.5px solid var(--acc);border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.searchbar label{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:var(--ink);margin-bottom:9px}
+.searchbar label svg{color:var(--acc);flex:none}
+.searchrow{position:relative;display:flex;align-items:center}
+.searchrow>svg{position:absolute;right:16px;color:var(--mut);pointer-events:none}
+.searchbar input[type=search]{direction:rtl;text-align:right;height:54px;font-size:17px;line-height:1.5;padding:12px 18px 12px 48px;border-radius:14px;border:1.5px solid var(--line2);background:var(--input);color:var(--ink);width:100%;box-sizing:border-box}
+.searchbar input[type=search]::placeholder{color:var(--faint);font-size:15.5px}
+.searchbar input[type=search]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.35)}
+#qclear{position:absolute;left:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+#qclear:hover{border-color:var(--acc);color:var(--acc)}
+.searchbar.hasq #qclear{display:flex}
+@media(max-width:640px){.searchbar{padding:12px}.searchbar label{font-size:16px}.searchbar input[type=search]{height:52px;font-size:16px;padding:11px 14px 11px 44px}.searchbar input[type=search]::placeholder{font-size:14px}}
+html[data-theme="buildflow"] .searchbar{background:linear-gradient(135deg,#1D4ED8,#2563EB);border:2px solid #60A5FA;border-radius:20px;box-shadow:0 8px 26px rgba(37,99,235,.35)}
+html[data-theme="buildflow"] .searchbar label{color:#FFFFFF;font-size:18px}
+html[data-theme="buildflow"] .searchbar label svg,html[data-theme="buildflow"] .searchrow>svg{color:#FFFFFF}
+html[data-theme="buildflow"] .searchbar input[type=search]{background:#F8FAFC;color:#0B1220;border-color:#BFDBFE;font-size:17px}
+html[data-theme="buildflow"] .searchbar input[type=search]::placeholder{color:#475569}
+html[data-theme="buildflow"] .searchbar input[type=search]:focus{border-color:#FFFFFF;box-shadow:0 0 0 3px rgba(125,211,252,.55)}
+html[data-theme="buildflow"] #qclear{background:#DBEAFE;border-color:#93C5FD;color:#1D4ED8}
+html[data-theme="buildflow"] #qclear:hover{border-color:#2563EB;color:#1D4ED8}
+html[data-theme="balance"] .searchbar{background:#161F2E;border-color:#D8B98A;border-radius:20px}
+html[data-theme="balance"] .searchbar input[type=search]{background:#111A29;color:#E8E4DA;border-color:#3A4A66;font-size:17px}
 .presets{display:flex;gap:8px;flex-wrap:wrap}
 .preset{padding:8px 14px}
 .preset.on{background:#8A2F2B;border-color:#E0655F;color:#fff}
@@ -386,6 +409,13 @@ html[data-theme="buildflow"] .quickaccess,html[data-theme="balance"] .quickacces
 <div id="syncStatus" aria-live="polite" style="font-size:13px;color:var(--mut);margin:2px 0 10px">حالة التحديث: جارٍ التحقق…</div><div style="display:none">
 </div>
 
+<div class="searchbar" id="searchbar">
+ <label for="q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>بحث · Search</label>
+ <div class="searchrow">
+  <input type="search" id="q" placeholder="ابحث برقم البند REF أو كلمة من الوصف… مثال: TAL-NP-KA-ARK-CIVIL-SD-0469" autocomplete="off">
+  <button type="button" id="qclear" title="مسح البحث · Clear search" aria-label="مسح البحث">×</button>
+ </div>
+</div>
 <div class="fpanel">
  <div class="presets">
   <button class="btn preset" data-period="3m">آخر 3 شهور · Last 3 months</button>
@@ -418,7 +448,6 @@ html[data-theme="buildflow"] .quickaccess,html[data-theme="balance"] .quickacces
   <div><label>First received to · الاستلام إلى</label><div class="datewrap"><input type="date" id="fr2"><button type="button" class="datebtn" data-datebtn="fr2" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-fr2"></span></p></div>
   <div><label>Last reply from · الرد من</label><div class="datewrap"><input type="date" id="lr1"><button type="button" class="datebtn" data-datebtn="lr1" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-lr1"></span></p></div>
   <div><label>Last reply to · الرد إلى</label><div class="datewrap"><input type="date" id="lr2"><button type="button" class="datebtn" data-datebtn="lr2" title="اضغط لاختيار التاريخ"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div><p class="datehint">اضغط لاختيار التاريخ<span class="datepicked" id="picked-lr2"></span></p></div>
-  <div><label>Search REF / description / activity · بحث</label><input type="search" id="q" placeholder="REF or words…"></div>
  </div>
 </div>
 <div class="summary" id="summary"></div>
@@ -459,7 +488,7 @@ function applyUrlFilters(){SETKEYS.forEach(k=>{const v=params.get(k);if(v)v.spli
  ['fr1','fr2','lr1','lr2'].forEach(k=>{const v=params.get(k);if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v))F[k]=v});
  const q=params.get('q');if(q)F.q=q;
  if(params.get('esc')==='1')F.esc=true; if(params.get('open')==='1')F.open=true;}
-function applyControls(){$('#q').value=F.q;['rd','wd','nrev','sort'].forEach(id=>{$('#'+id).value=F[id]});['fr1','fr2','lr1','lr2'].forEach(id=>{$('#'+id).value=F[id]});if(F.p.size>1)MULTI=true;updatePicked();}
+function applyControls(){$('#q').value=F.q;$('#searchbar').classList.toggle('hasq',!!F.q);['rd','wd','nrev','sort'].forEach(id=>{$('#'+id).value=F[id]});['fr1','fr2','lr1','lr2'].forEach(id=>{$('#'+id).value=F[id]});if(F.p.size>1)MULTI=true;updatePicked();}
 function facetVals(key){const m=new Map();DATA.forEach(x=>{const v=x[key]||'';m.set(v,(m.get(v)||0)+1)});return m}
 function actDate(x){return (x.lr||'')>(x.fr||'')?x.lr:(x.fr||'')}
 function pass(x,skip){
@@ -539,7 +568,7 @@ function renderFilters(){
 }
 function fmtPicked(v){if(!v)return'';const d=new Date(v+'T00:00:00');return '✓ '+d.getDate()+'-'+d.toLocaleString('en-US',{month:'short'})+'-'+d.getFullYear()}
 function updatePicked(){['fr1','fr2','lr1','lr2'].forEach(id=>{$('#picked-'+id).textContent=fmtPicked(F[id])})}
-function clearAll(){VIEW='lanes';$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'new',period:'all'};MULTI=false;$('#q').value='';['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='new';updatePicked();LIMIT=120;renderAll()}
+function clearAll(){VIEW='lanes';$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));F={p:new Set(),l:new Set(),d:new Set(),st:new Set(),b:new Set(),sh:new Set(),code:new Set(),rev:new Set(),fy:new Set(),ry:new Set(),rd:'',wd:'',nrev:'',q:'',fr1:'',fr2:'',lr1:'',lr2:'',esc:false,open:false,sort:'new',period:'all'};MULTI=false;$('#q').value='';$('#searchbar').classList.remove('hasq');['fr1','fr2','lr1','lr2'].forEach(id=>$('#'+id).value='');['nrev','rd','wd'].forEach(id=>$('#'+id).value='');$('#sort').value='new';updatePicked();LIMIT=120;renderAll()}
 function renderSummary(){
  const parts=[];
  const add=(set,label,fmt)=>{if(set.size)parts.push(label+': '+[...set].map(fmt||(v=>v)).join(', '))};
@@ -616,7 +645,8 @@ function bind(){
   const vb=e.target.closest('.seg button');if(vb){setView(vb.dataset.view);return}
   const sw=e.target.closest('.sw');if(sw){setTheme(sw.dataset.theme);return}
  });
- $('#q').addEventListener('input',e=>{F.q=e.target.value.trim();LIMIT=120;renderAll()});
+ $('#q').addEventListener('input',e=>{F.q=e.target.value.trim();$('#searchbar').classList.toggle('hasq',!!e.target.value);LIMIT=120;renderAll()});
+ $('#qclear').addEventListener('click',()=>{F.q='';$('#q').value='';$('#searchbar').classList.remove('hasq');LIMIT=120;renderAll();$('#q').focus()});
  [['f-d','d'],['f-b','b'],['f-st','st'],['f-code','code'],['f-rev','rev'],['f-sh','sh'],['f-fy','fy'],['f-ry','ry']].forEach(([id,key])=>$('#'+id).addEventListener('change',e=>{const v=e.target.value;if(v==='__multi')return;F[key]=v?new Set([v]):new Set();LIMIT=120;renderAll()}));
  $('#rd').addEventListener('change',e=>{F.rd=e.target.value;LIMIT=120;renderAll()});
  $('#wd').addEventListener('change',e=>{F.wd=e.target.value;LIMIT=120;renderAll()});
