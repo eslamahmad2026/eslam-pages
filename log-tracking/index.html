@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Log Tracking — Items</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#020617">
+<meta name="theme-color" content="#0B1220">
 <link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--sel1:#23A873;--sel2:#177A52;--selb:#2FD08F}
@@ -213,6 +213,70 @@ html[data-theme="buildflow"] .card{padding:14px}
  html[data-theme="buildflow"] .seg button{padding:6px 10px;font-size:12.5px}
  html[data-theme="buildflow"] td{padding:8px 10px}
 }
+/* BUILDFLOW eye-comfort v4 (Eslam 2026-12-27: «كويس بس خليه كويس للعين»):
+   same navy/blue identity, lifted background, softer off-white text, calmer
+   blue/sky/amber, larger item text and gentler separation. Sample first. */
+html[data-theme="buildflow"]{--bg:#0B1220;--bg2:#0D1626;--panel:#121E32;--panel2:#17263D;--line:#263650;--line2:#344A68;--ink:#E6EDF7;--mut:#A8B6C8;--faint:#91A3B8;--acc:#2563EB;--accink:#FFFFFF;--input:#0D1626}
+html[data-theme="buildflow"] body{background:#0B1220;background-image:radial-gradient(rgba(124,199,234,.035) 1px,transparent 1px);background-size:28px 28px;font-size:16px;line-height:1.6}
+html[data-theme="buildflow"] header{background:linear-gradient(180deg,#101A2D,#0B1220);border-bottom-color:#263650}
+html[data-theme="buildflow"] h1 .gold{color:#7CC7EA}
+html[data-theme="buildflow"] .sub{color:#A8B6C8}
+html[data-theme="buildflow"] .seg,html[data-theme="buildflow"] .sw{background:#121E32;border-color:#344A68}
+html[data-theme="buildflow"] .seg button{color:#D7E1EE}
+html[data-theme="buildflow"] .seg button.on{background:#2563EB;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
+html[data-theme="buildflow"] .sw.on{border-color:#2563EB;box-shadow:0 0 0 1px rgba(37,99,235,.65),0 4px 14px rgba(37,99,235,.2)}
+html[data-theme="buildflow"] .btn.preset{background:#17263D;color:#D7E1EE;border-color:#344A68}
+html[data-theme="buildflow"] .preset.on{background:#2563EB;border-color:#7CC7EA;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
+html[data-theme="buildflow"] .pchipbtn{border-color:#344A68;background:#17263D;color:#D7E1EE}
+html[data-theme="buildflow"] .pchipbtn.on,html[data-theme="buildflow"] .pchipbtn.all.on{background:linear-gradient(180deg,#2B6FE3,#2563EB);border-color:#7CC7EA;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
+html[data-theme="buildflow"] .pchipbtn.multi.on{border-color:#7CC7EA;color:#9AD3F0;background:rgba(124,199,234,.1)}
+html[data-theme="buildflow"] .chipbtn{background:#17263D;color:#D7E1EE;border-color:#344A68}
+html[data-theme="buildflow"] .chipbtn.on{background:#2563EB;color:#fff;border-color:#7CC7EA}
+html[data-theme="buildflow"] .ct{color:#A8B6C8}
+html[data-theme="buildflow"] input[type=search],html[data-theme="buildflow"] input[type=date],html[data-theme="buildflow"] input[type=number],html[data-theme="buildflow"] select{background:#0D1626;color:#E6EDF7;border-color:#344A68;font-size:14px;line-height:1.5}
+html[data-theme="buildflow"] .btn{background:#2563EB;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.22)}
+html[data-theme="buildflow"] .btn.ghost{background:rgba(37,99,235,.08);color:#9AD3F0;border-color:#3B6EA5;box-shadow:none}
+html[data-theme="buildflow"] .datebtn{background:#2563EB;color:#fff}
+html[data-theme="buildflow"] .summary{background:#121E32;border-color:#2A3D5C;color:#E6EDF7}
+html[data-theme="buildflow"] .summary b,html[data-theme="buildflow"] .resbar .big{color:#7CC7EA}
+html[data-theme="buildflow"] .filehint{color:#E7C66A;background:rgba(231,198,106,.08);border:1px solid rgba(231,198,106,.22);border-radius:14px;padding:8px 12px}
+html[data-theme="buildflow"] a.filelink{color:#7CC7EA}
+html[data-theme="buildflow"] a.filelink:hover{color:#E6EDF7}
+html[data-theme="buildflow"] th{background:#17263D;color:#9AD3F0;padding:11px 12px}
+html[data-theme="buildflow"] td{padding:11px 12px;border-top-color:#22334E;line-height:1.6}
+html[data-theme="buildflow"] tr.item:hover{background:#16243A}
+html[data-theme="buildflow"] .ref{font-size:14.5px;line-height:1.55}
+html[data-theme="buildflow"] .desc{line-height:1.6}
+html[data-theme="buildflow"] .meta{font-size:12.5px;color:#A8B6C8;line-height:1.55}
+html[data-theme="buildflow"] .card{padding:16px;background:#121E32;border-color:#263650}
+html[data-theme="buildflow"] .card .ref{font-size:15px}
+html[data-theme="buildflow"] .card .desc{font-size:15px;line-height:1.6}
+html[data-theme="buildflow"] .card:hover,html[data-theme="buildflow"] .lcard:hover{border-color:#3B6EA5}
+html[data-theme="buildflow"] .lane{background:#0D1626;border-color:#263650;padding:12px}
+html[data-theme="buildflow"] .lane h4{font-size:14.5px;line-height:1.5}
+html[data-theme="buildflow"] .lane h4 .n{background:#2563EB;color:#fff}
+html[data-theme="buildflow"] .lcard{background:#142238;border-color:#2A3D5C;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+html[data-theme="buildflow"] .lcard .ref{font-size:13.5px;line-height:1.55}
+html[data-theme="buildflow"] .lcard .desc{font-size:13.5px;color:#B7C4D6;line-height:1.6;margin:5px 0}
+html[data-theme="buildflow"] .lcard .meta{font-size:12.5px;line-height:1.55}
+html[data-theme="buildflow"] .pill{background:#17263D;color:#D7E1EE;border-color:#344A68;line-height:1.45}
+html[data-theme="buildflow"] .pill.ok{background:rgba(74,222,128,.13);color:#9AD9AE;border-color:rgba(74,222,128,.35)}
+html[data-theme="buildflow"] .pill.bad,html[data-theme="buildflow"] .pill.esc{background:rgba(248,113,113,.13);color:#F3A49B;border-color:rgba(248,113,113,.38)}
+html[data-theme="buildflow"] .pill.part{background:rgba(231,198,106,.13);color:#E7C66A;border-color:rgba(231,198,106,.38)}
+html[data-theme="buildflow"] .pill.open{background:rgba(240,185,94,.13);color:#EFC07F;border-color:rgba(240,185,94,.38)}
+html[data-theme="buildflow"] .pill.escflag{background:#A63A35;color:#fff;border-color:#C65A52}
+html[data-theme="buildflow"] .pill.resp{background:rgba(124,199,234,.13);color:#9AD3F0;border-color:rgba(124,199,234,.38)}
+html[data-theme="buildflow"] .pill.blank,html[data-theme="buildflow"] .pill.dew{background:#17263D;color:#A8B6C8;border-color:#344A68}
+html[data-theme="buildflow"] .chip{background:#17263D;border-color:#344A68;color:#A8B6C8}
+html[data-theme="buildflow"] .dot{background:#17263D;border-color:#344A68;color:#D7E1EE}
+html[data-theme="buildflow"] #drawer{background:#0D1626;border-left-color:#2563EB}
+html[data-theme="buildflow"] .tl{border-left-color:#2563EB}
+html[data-theme="buildflow"] .tlrev{color:#7CC7EA}
+@media(max-width:640px){
+ html[data-theme="buildflow"] body{font-size:15.5px}
+ html[data-theme="buildflow"] td{padding:10px;line-height:1.6}
+ html[data-theme="buildflow"] .lcard{padding:12px 13px}
+}
 
 
 html[data-theme="buildflow"] .quickaccess{border-radius:20px}
@@ -232,7 +296,7 @@ html[data-theme="buildflow"] .quickaccess{border-radius:20px}
  <span class="seg"><button data-view="table">Table · جدول</button><button data-view="cards">Cards · بطاقات</button><button data-view="lanes">Lanes · مسارات</button></span>
  <span class="seglabel">Mode · الوضع</span>
  <span class="swatches">
-  <button class="sw" data-theme="buildflow"><span class="dotc" style="background:#0066FF"></span>BuildFlow · كحلي</button>
+  <button class="sw" data-theme="buildflow"><span class="dotc" style="background:#2563EB"></span>BuildFlow · كحلي</button>
   <button class="sw" data-theme="light"><span class="dotc" style="background:#ffffff"></span>Light · فاتح</button>
  </span>
  <span class="seglabel">Update · التحديث</span>
