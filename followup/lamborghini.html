@@ -9,10 +9,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Log Follow-up">
 <title>Log Follow-up — Lamborghini</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Marcellus&family=Cinzel:wght@600;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{
---bg:#0B1220;--surface:#14213A;--surface2:#17263D;--ink:#E8EEF7;--mut:#9FB0C6;--line:#26385C;
---brand:#0E1830;--brand2:#14213A;--accent:#2563EB;--accent-ink:#FFFFFF;--teal:#38BDF8;
+--bg:#0A1628;--surface:#12233F;--surface2:#16283F;--ink:#FFFFFF;--mut:#C7D2E0;--line:#1E3A5F;
+--brand:#0A1628;--brand2:#12233F;--accent:#2563EB;--accent-ink:#FFFFFF;--teal:#2563EB;
 --red:#F87171;--redbg:#3B1D24;--amb:#FACC15;--ambbg:#33301A;--grn:#4ADE80;--grnbg:#17301F;
---head-ink:#7CC7EA;--head-sub:#A8C4E4;--shadow:0 8px 28px rgba(0,0,0,.45);}
+--head-ink:#FFFFFF;--head-sub:#FFFFFF;--shadow:0 8px 28px rgba(0,0,0,.45);}
 html[data-theme=light]{--bg:#EEF2F8;--surface:#FFFFFF;--surface2:#E3EAF4;--ink:#16233B;--mut:#4E6280;--line:#C4D2E4;--brand:#1D4ED8;--brand2:#2563EB;--accent:#2563EB;--accent-ink:#FFFFFF;--teal:#0369A1;--head-ink:#FFFFFF;--head-sub:#D7E3F2;--red:#B42318;--redbg:#FDECEA;--amb:#8A6D00;--ambbg:#FBF0D3;--grn:#137333;--grnbg:#E6F4EA;--shadow:0 6px 24px rgba(11,31,58,.12)}
 html[data-theme=light] .card b{color:#16233B}html[data-theme=light] .card span{color:#4E6280}html[data-theme=light] .panel h2,html[data-theme=light] .proj h3{color:#1D4ED8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -40,11 +40,11 @@ html[data-theme=light] .back{color:#1D4ED8}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow)}
 .card b{font-size:40px;color:var(--brand);display:block}
 html[data-style=C] .card b{color:#FFFFFF}html[data-style=F] .card b{color:var(--accent)}
-.card span{font-size:16px;color:#A8C4E4}
+.card span{font-size:16px;color:#FFFFFF}
 .card.red b{color:var(--red)} .card.grn b{color:var(--grn)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 14px;margin:16px 0;box-shadow:var(--shadow)}
 .panel h2{font-family:'Playfair Display',serif;color:var(--brand);font-size:27px;margin-bottom:6px}
-html[data-style=C] .panel h2{color:#7CC7EA}html[data-style=F] .panel h2{color:var(--accent)}
+html[data-style=C] .panel h2{color:#FFFFFF}html[data-style=F] .panel h2{color:var(--accent)}
 .panel p{line-height:1.9;font-size:16.5px}
 .rtl{direction:rtl;text-align:right}
 .btn{background:var(--accent);color:#FFFFFF;border:0;border-radius:8px;padding:9px 16px;font-size:16.5px;cursor:pointer}
@@ -64,7 +64,7 @@ html[data-theme=light] .toolbar input[type=date]{color-scheme:light}
 .datesel{color:var(--accent);font-size:12.5px;font-weight:700;align-self:center}
 .copymsg{color:var(--teal);font-size:13px;font-weight:800;align-self:center}
 table{width:100%;border-collapse:collapse;background:var(--surface);font-size:16.5px}
-th{background:#1D4ED8;color:#FFFFFF;padding:10px 4px;text-align:center;vertical-align:middle;position:sticky;top:0;z-index:2;white-space:normal;font-size:14px}
+th{background:#2563EB;color:#FFFFFF;padding:10px 4px;text-align:center;vertical-align:middle;position:sticky;top:0;z-index:2;white-space:normal;font-size:14px}
 td{border-bottom:1px solid var(--line);padding:7px 2px;vertical-align:middle;white-space:nowrap}
 tr:nth-child(even) td{background:var(--surface2)}
 tr.done td{background:var(--grnbg) !important}
@@ -100,7 +100,7 @@ html[data-style=C] .tab.on,html[data-style=F] .tab.on{color:var(--accent)}
 .proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
 .proj:hover{border-color:var(--accent)}
 .proj h3{font-family:'Playfair Display',serif;color:var(--brand);font-size:21px;letter-spacing:1px;margin-bottom:8px}
-html[data-style=C] .proj h3{color:#7CC7EA}html[data-style=F] .proj h3{color:var(--accent)}
+html[data-style=C] .proj h3{color:#FFFFFF}html[data-style=F] .proj h3{color:var(--accent)}
 .proj p{font-size:13.5px;color:var(--mut);line-height:1.85}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
 .fgrid input,.fgrid textarea{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;width:100%;background:var(--surface);color:var(--ink)}
@@ -122,12 +122,27 @@ input.att{display:none}
 .foot{color:var(--mut);font-size:12px;margin:16px 0;line-height:1.8}
 .back{display:inline-block;color:var(--teal);text-decoration:none;font-weight:800;font-size:15px;padding:8px 18px;border:1.5px solid var(--accent);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
 a{color:var(--brand2)}
-html[data-style=C] a{color:#7CC7EA}html[data-style=F] a{color:#FFFFFF}
-html[data-style=C] .ref a{color:#7CC7EA}html[data-style=F] .ref a{color:var(--accent)}
+html[data-style=C] a{color:#FFFFFF}html[data-style=F] a{color:#FFFFFF}
+html[data-style=C] .ref a{color:#FFFFFF;text-decoration:underline}html[data-style=F] .ref a{color:var(--accent)}
 html[data-theme=light] .ref a{color:#1D4ED8}
 html[data-style=C] .back,html[data-style=F] .back{color:#FFFFFF}
 html[data-theme=light] .back{color:var(--ink)}
 .samplebar{background:var(--accent);color:var(--accent-ink);text-align:center;font-weight:700;padding:8px;border-radius:10px;margin-bottom:12px;font-size:14px}
+html[data-style=C] .card.red b,html[data-style=C] .card.grn b{color:#FFFFFF}
+html[data-style=C] .tab{color:#FFFFFF}html[data-style=C] .tab.on{color:#FFFFFF}
+html[data-style=C] .btn-mail{color:#FFFFFF}html[data-style=C] .datesel{color:#FFFFFF}
+html[data-style=C] .stamp{color:#FFFFFF}html[data-style=C] .viewitems.alt{color:#FFFFFF}
+html[data-style=C] .credit .who b{color:#FFFFFF}html[data-style=C] .copymsg{color:#FFFFFF}
+html[data-theme=light] .card span{color:#4E6280}html[data-theme=light] a{color:#1D4ED8}
+html[data-theme=light] .tab{color:#4E6280}html[data-theme=light] .tab.on{color:#16233B}
+html[data-theme=light] .btn-mail,html[data-theme=light] .datesel,html[data-theme=light] .stamp{color:#16233B}
+html[data-theme=light] .viewitems.alt{color:#1D4ED8}html[data-theme=light] .card.red b{color:#B42318}
+html[data-theme=light] .card.grn b{color:#137333}html[data-theme=light] .proj p{color:#4E6280}
+html[data-theme=light] .credit .who b{color:#FFFFFF}
+html[data-style=C] .btn,html[data-style=C] .drivebtn,html[data-style=C] .viewitems,html[data-style=C] .attbtn{background:#16283F;border:1px solid #2563EB;color:#FFFFFF;box-shadow:none}
+html[data-style=C] #refreshBtn{background:#2563EB;border:1px solid #2563EB;color:#FFFFFF}
+html[data-style=C] th{background:#1D4ED8;color:#FFFFFF}
+html[data-theme=light] .btn,html[data-theme=light] .drivebtn,html[data-theme=light] .viewitems{background:#2563EB;color:#FFFFFF}
 @media print{.toolbar,.btn,.btn-send,.btn-mail,.back,.tabs,.replybox{display:none}body{background:#fff}}
 </style></head><body><div class="wrap">
 
