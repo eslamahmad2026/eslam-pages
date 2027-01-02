@@ -6,7 +6,7 @@
 <link rel="icon" href="icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--sel1:#23A873;--sel2:#177A52;--selb:#2FD08F}
-html[data-theme="buildflow"]{--bg:#020617;--bg2:#030B1A;--panel:#0F172A;--panel2:#111C30;--line:#1E293B;--line2:#2A3A52;--ink:#F8FAFC;--mut:#94A3B8;--faint:#7C8DA6;--acc:#0066FF;--accink:#FFFFFF;--input:#020617}
+html[data-theme="buildflow"]{--bg:#020617;--bg2:#030B1A;--panel:#0F172A;--panel2:#111C30;--line:#1E293B;--line2:#2A3A52;--ink:#F8FAFC;--mut:#94A3B8;--faint:#7C8DA6;--acc:#2563EB;--accink:#FFFFFF;--input:#020617}
 html[data-theme="light"]{--bg:#F4F1EA;--bg2:#EFEAE0;--panel:#FFFFFF;--panel2:#EFEAE0;--line:#DDD6C6;--line2:#C4B998;--ink:#23201A;--mut:#6B6557;--faint:#8A8271;--acc:#A98F63;--accink:#14161A;--input:#FFFFFF}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:15px}
@@ -52,7 +52,7 @@ h1{margin:0;font-size:26px;letter-spacing:.5px}h1 .gold{color:var(--acc)}
 #qclear:hover{border-color:var(--acc);color:var(--acc)}
 .searchbar.hasq #qclear{display:flex}
 @media(max-width:640px){.searchbar{padding:12px}.searchbar label{font-size:16px}.searchbar input[type=search]{height:52px;font-size:16px;padding:11px 14px 11px 44px}.searchbar input[type=search]::placeholder{font-size:14px}}
-html[data-theme="buildflow"] .searchbar{background:linear-gradient(135deg,#1D4ED8,#2563EB);border:2px solid #60A5FA;border-radius:20px;box-shadow:0 8px 26px rgba(37,99,235,.35)}
+html[data-theme="buildflow"] .searchbar{background:linear-gradient(135deg,#1D4ED8,#2563EB);border:2px solid #2563EB;border-radius:20px;box-shadow:0 8px 26px rgba(37,99,235,.35)}
 html[data-theme="buildflow"] .searchbar label{color:#FFFFFF;font-size:18px}
 html[data-theme="buildflow"] .searchbar label svg,html[data-theme="buildflow"] .searchrow>svg{color:#FFFFFF}
 html[data-theme="buildflow"] .searchbar input[type=search]{background:#F8FAFC;color:#0B1220;border-color:#BFDBFE;font-size:17px}
@@ -160,39 +160,39 @@ tr.detail td{background:var(--bg2)}
 html[data-theme="buildflow"] body{font-family:'Poppins','Inter','Segoe UI',system-ui,Tahoma,Arial,sans-serif;background:#020617;background-image:radial-gradient(rgba(56,189,248,.07) 1px,transparent 1px);background-size:26px 26px}
 html[data-theme="buildflow"] header{background:linear-gradient(180deg,#030B1A,#020617);border-bottom:1px solid #1E293B;padding:26px 22px 16px}
 html[data-theme="buildflow"] h1{font-weight:800;font-size:30px;letter-spacing:.2px}
-html[data-theme="buildflow"] h1 .gold{color:#38BDF8}
+html[data-theme="buildflow"] h1 .gold{color:#FFFFFF}
 html[data-theme="buildflow"] .fpanel,html[data-theme="buildflow"] table,html[data-theme="buildflow"] .card,html[data-theme="buildflow"] .lane,html[data-theme="buildflow"] .summary{border-radius:20px}
 html[data-theme="buildflow"] .fpanel{padding:18px 20px}
 html[data-theme="buildflow"] .seg{border-radius:16px;background:#0F172A}
 html[data-theme="buildflow"] .seg button{border-radius:12px;font-weight:800}
-html[data-theme="buildflow"] .seg button.on{background:#0066FF;color:#fff;box-shadow:0 0 18px rgba(0,102,255,.45)}
+html[data-theme="buildflow"] .seg button.on{background:#2563EB;color:#fff;box-shadow:0 0 18px rgba(0,102,255,.45)}
 html[data-theme="buildflow"] .sw{border-radius:14px;background:#0F172A;padding:8px 14px;font-weight:700}
-html[data-theme="buildflow"] .sw.on{border-color:#0066FF;box-shadow:0 0 0 1px #0066FF,0 0 14px rgba(0,102,255,.35)}
+html[data-theme="buildflow"] .sw.on{border-color:#2563EB;box-shadow:0 0 0 1px #2563EB,0 0 14px rgba(0,102,255,.35)}
 html[data-theme="buildflow"] .btn.preset{background:#111C30;color:#CBD5E1;border:1px solid #2A3A52;box-shadow:none}
-html[data-theme="buildflow"] .preset.on{background:#0066FF;border-color:#38BDF8;color:#fff;box-shadow:0 0 16px rgba(0,102,255,.5)}
+html[data-theme="buildflow"] .preset.on{background:#2563EB;border-color:#FFFFFF;color:#fff;box-shadow:0 0 16px rgba(0,102,255,.5)}
 html[data-theme="buildflow"] .pchipbtn{border-color:#2A3A52;background:#111C30;color:#CBD5E1}
-html[data-theme="buildflow"] .pchipbtn.on,html[data-theme="buildflow"] .pchipbtn.all.on{background:linear-gradient(180deg,#0B63FF,#0066FF);border-color:#38BDF8;box-shadow:0 0 16px rgba(0,102,255,.5)}
-html[data-theme="buildflow"] .pchipbtn.multi.on{border-color:#38BDF8;color:#38BDF8;background:rgba(56,189,248,.1)}
+html[data-theme="buildflow"] .pchipbtn.on,html[data-theme="buildflow"] .pchipbtn.all.on{background:linear-gradient(180deg,#2563EB,#2563EB);border-color:#FFFFFF;box-shadow:0 0 16px rgba(0,102,255,.5)}
+html[data-theme="buildflow"] .pchipbtn.multi.on{border-color:#FFFFFF;color:#FFFFFF;background:rgba(56,189,248,.1)}
 html[data-theme="buildflow"] .chipbtn{background:#111C30}
-html[data-theme="buildflow"] .chipbtn.on{background:#0066FF;color:#fff;border-color:#38BDF8}
+html[data-theme="buildflow"] .chipbtn.on{background:#2563EB;color:#fff;border-color:#FFFFFF}
 html[data-theme="buildflow"] input[type=search],html[data-theme="buildflow"] input[type=date],html[data-theme="buildflow"] input[type=number],html[data-theme="buildflow"] select{border-radius:12px;padding:10px 12px;background:#020617}
-html[data-theme="buildflow"] .btn{border-radius:12px;background:#0066FF;color:#fff;font-weight:800;padding:10px 18px}
-html[data-theme="buildflow"] .btn.ghost{background:transparent;color:#38BDF8;border:1px solid #0066FF}
-html[data-theme="buildflow"] .datebtn{border-radius:12px;background:#0066FF;color:#fff}
+html[data-theme="buildflow"] .btn{border-radius:12px;background:#2563EB;color:#fff;font-weight:800;padding:10px 18px}
+html[data-theme="buildflow"] .btn.ghost{background:transparent;color:#FFFFFF;border:1px solid #2563EB}
+html[data-theme="buildflow"] .datebtn{border-radius:12px;background:#2563EB;color:#fff}
 html[data-theme="buildflow"] .summary{background:#0F172A;border-color:#1E293B}
-html[data-theme="buildflow"] .summary b,html[data-theme="buildflow"] .resbar .big{color:#38BDF8}
-html[data-theme="buildflow"] a.filelink{color:#38BDF8}
+html[data-theme="buildflow"] .summary b,html[data-theme="buildflow"] .resbar .big{color:#FFFFFF}
+html[data-theme="buildflow"] a.filelink{color:#FFFFFF}
 html[data-theme="buildflow"] a.filelink:hover{color:#fff}
-html[data-theme="buildflow"] th{background:#111C30;color:#38BDF8;padding:13px 12px}
+html[data-theme="buildflow"] th{background:#111C30;color:#FFFFFF;padding:13px 12px}
 html[data-theme="buildflow"] td{padding:12px}
 html[data-theme="buildflow"] .card{padding:18px}
-html[data-theme="buildflow"] .card:hover,html[data-theme="buildflow"] .lcard:hover{border-color:#0066FF}
+html[data-theme="buildflow"] .card:hover,html[data-theme="buildflow"] .lcard:hover{border-color:#2563EB}
 html[data-theme="buildflow"] .lane{background:#030B1A}
 html[data-theme="buildflow"] .lcard{border-radius:14px}
-html[data-theme="buildflow"] #drawer{background:#030B1A;border-left-color:#0066FF}
-html[data-theme="buildflow"] .tl{border-left-color:#0066FF}
-html[data-theme="buildflow"] .tlrev{color:#38BDF8}
-html[data-theme="buildflow"] .lane h4 .n{background:#0066FF;color:#fff}
+html[data-theme="buildflow"] #drawer{background:#030B1A;border-left-color:#2563EB}
+html[data-theme="buildflow"] .tl{border-left-color:#2563EB}
+html[data-theme="buildflow"] .tlrev{color:#FFFFFF}
+html[data-theme="buildflow"] .lane h4 .n{background:#2563EB;color:#fff}
 /* BUILDFLOW compact top (Eslam 2026-12-27: «البنود اسفل جدا ارفعها لاعلى قليلا»):
    denser header/toolbar/filter panel so the items table starts much higher.
    Every control stays present and working; buildflow theme only. */
@@ -239,29 +239,29 @@ html[data-theme="buildflow"] .card{padding:14px}
 html[data-theme="buildflow"]{--bg:#0B1220;--bg2:#0D1626;--panel:#121E32;--panel2:#17263D;--line:#263650;--line2:#344A68;--ink:#E6EDF7;--mut:#A8B6C8;--faint:#91A3B8;--acc:#2563EB;--accink:#FFFFFF;--input:#0D1626}
 html[data-theme="buildflow"] body{background:#0B1220;background-image:radial-gradient(rgba(124,199,234,.035) 1px,transparent 1px);background-size:28px 28px;font-size:16px;line-height:1.6}
 html[data-theme="buildflow"] header{background:linear-gradient(180deg,#101A2D,#0B1220);border-bottom-color:#263650}
-html[data-theme="buildflow"] h1 .gold{color:#7CC7EA}
+html[data-theme="buildflow"] h1 .gold{color:#FFFFFF}
 html[data-theme="buildflow"] .sub{color:#A8B6C8}
 html[data-theme="buildflow"] .seg,html[data-theme="buildflow"] .sw{background:#121E32;border-color:#344A68}
 html[data-theme="buildflow"] .seg button{color:#D7E1EE}
 html[data-theme="buildflow"] .seg button.on{background:#2563EB;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
 html[data-theme="buildflow"] .sw.on{border-color:#2563EB;box-shadow:0 0 0 1px rgba(37,99,235,.65),0 4px 14px rgba(37,99,235,.2)}
 html[data-theme="buildflow"] .btn.preset{background:#17263D;color:#D7E1EE;border-color:#344A68}
-html[data-theme="buildflow"] .preset.on{background:#2563EB;border-color:#7CC7EA;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
+html[data-theme="buildflow"] .preset.on{background:#2563EB;border-color:#FFFFFF;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
 html[data-theme="buildflow"] .pchipbtn{border-color:#344A68;background:#17263D;color:#D7E1EE}
-html[data-theme="buildflow"] .pchipbtn.on,html[data-theme="buildflow"] .pchipbtn.all.on{background:linear-gradient(180deg,#2B6FE3,#2563EB);border-color:#7CC7EA;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
-html[data-theme="buildflow"] .pchipbtn.multi.on{border-color:#7CC7EA;color:#9AD3F0;background:rgba(124,199,234,.1)}
+html[data-theme="buildflow"] .pchipbtn.on,html[data-theme="buildflow"] .pchipbtn.all.on{background:linear-gradient(180deg,#2B6FE3,#2563EB);border-color:#FFFFFF;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.28)}
+html[data-theme="buildflow"] .pchipbtn.multi.on{border-color:#FFFFFF;color:#FFFFFF;background:rgba(124,199,234,.1)}
 html[data-theme="buildflow"] .chipbtn{background:#17263D;color:#D7E1EE;border-color:#344A68}
-html[data-theme="buildflow"] .chipbtn.on{background:#2563EB;color:#fff;border-color:#7CC7EA}
+html[data-theme="buildflow"] .chipbtn.on{background:#2563EB;color:#fff;border-color:#FFFFFF}
 html[data-theme="buildflow"] .ct{color:#A8B6C8}
 html[data-theme="buildflow"] input[type=search],html[data-theme="buildflow"] input[type=date],html[data-theme="buildflow"] input[type=number],html[data-theme="buildflow"] select{background:#0D1626;color:#E6EDF7;border-color:#344A68;font-size:14px;line-height:1.5}
 html[data-theme="buildflow"] .btn{background:#2563EB;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.22)}
-html[data-theme="buildflow"] .btn.ghost{background:rgba(37,99,235,.08);color:#9AD3F0;border-color:#3B6EA5;box-shadow:none}
+html[data-theme="buildflow"] .btn.ghost{background:rgba(37,99,235,.08);color:#FFFFFF;border-color:#3B6EA5;box-shadow:none}
 html[data-theme="buildflow"] .datebtn{background:#2563EB;color:#fff}
 html[data-theme="buildflow"] .summary{background:#121E32;border-color:#2A3D5C;color:#E6EDF7}
-html[data-theme="buildflow"] .summary b,html[data-theme="buildflow"] .resbar .big{color:#7CC7EA}
-html[data-theme="buildflow"] a.filelink{color:#7CC7EA}
+html[data-theme="buildflow"] .summary b,html[data-theme="buildflow"] .resbar .big{color:#FFFFFF}
+html[data-theme="buildflow"] a.filelink{color:#FFFFFF}
 html[data-theme="buildflow"] a.filelink:hover{color:#E6EDF7}
-html[data-theme="buildflow"] th{background:#17263D;color:#9AD3F0;padding:11px 12px}
+html[data-theme="buildflow"] th{background:#17263D;color:#FFFFFF;padding:11px 12px}
 html[data-theme="buildflow"] td{padding:11px 12px;border-top-color:#22334E;line-height:1.6}
 html[data-theme="buildflow"] tr.item:hover{background:#16243A}
 html[data-theme="buildflow"] .ref{font-size:14.5px;line-height:1.55}
@@ -284,47 +284,58 @@ html[data-theme="buildflow"] .pill.bad,html[data-theme="buildflow"] .pill.esc{ba
 html[data-theme="buildflow"] .pill.part{background:rgba(231,198,106,.13);color:#E7C66A;border-color:rgba(231,198,106,.38)}
 html[data-theme="buildflow"] .pill.open{background:rgba(240,185,94,.13);color:#EFC07F;border-color:rgba(240,185,94,.38)}
 html[data-theme="buildflow"] .pill.escflag{background:#A63A35;color:#fff;border-color:#C65A52}
-html[data-theme="buildflow"] .pill.resp{background:rgba(124,199,234,.13);color:#9AD3F0;border-color:rgba(124,199,234,.38)}
+html[data-theme="buildflow"] .pill.resp{background:rgba(124,199,234,.13);color:#FFFFFF;border-color:rgba(124,199,234,.38)}
 html[data-theme="buildflow"] .pill.blank,html[data-theme="buildflow"] .pill.dew{background:#17263D;color:#A8B6C8;border-color:#344A68}
 html[data-theme="buildflow"] .chip{background:#17263D;border-color:#344A68;color:#A8B6C8}
 html[data-theme="buildflow"] .dot{background:#17263D;border-color:#344A68;color:#D7E1EE}
 html[data-theme="buildflow"] #drawer{background:#0D1626;border-left-color:#2563EB}
 html[data-theme="buildflow"] .tl{border-left-color:#2563EB}
-html[data-theme="buildflow"] .tlrev{color:#7CC7EA}
+html[data-theme="buildflow"] .tlrev{color:#FFFFFF}
 @media(max-width:640px){
  html[data-theme="buildflow"] body{font-size:15.5px}
  html[data-theme="buildflow"] td{padding:10px;line-height:1.6}
  html[data-theme="buildflow"] .lcard{padding:12px 13px}
 }
 
-/* MATCHING-IMAGE NAVY (Eslam 2027-01-02: «طبق نفس ده ع الموقعين»):
-   unified with Log Follow-up on the reconciliation-image palette —
-   bg #0B1220, cards #14213A, borders #26385C, bright blue #2563EB buttons
-   and table heads (white text), white big numbers, sky #7CC7EA headings,
-   light-blue #A8C4E4 labels, ink #E8EEF7, muted #9FB0C6, larger fonts. */
-html[data-theme="buildflow"]{--bg:#0B1220;--bg2:#0D1626;--panel:#14213A;--panel2:#17263D;--line:#26385C;--line2:#344A68;--ink:#E8EEF7;--mut:#9FB0C6;--faint:#91A3B8;--acc:#2563EB;--accink:#FFFFFF;--input:#0D1626}
-html[data-theme="buildflow"] body{font-size:17.5px;line-height:1.65;color:#E8EEF7}
-html[data-theme="buildflow"] h1{font-size:32px;color:#7CC7EA}
-html[data-theme="buildflow"] .sub{color:#A8C4E4;font-size:15px}
-html[data-theme="buildflow"] .fpanel,html[data-theme="buildflow"] .summary,html[data-theme="buildflow"] .card{background:#14213A;border-color:#26385C}
-html[data-theme="buildflow"] .summary{font-size:16px;color:#E8EEF7}
-html[data-theme="buildflow"] .summary b{color:#FFFFFF}
-html[data-theme="buildflow"] .resbar .big{font-size:30px;color:#FFFFFF}
+/* MATCHING-IMAGE NAVY + WHITE TEXT (Eslam 2027-01-02: «طبق نفس ده ع الموقعين»
+   then correction «الالوان بالموقعين مش متناسبين - ولون الخط خليه ابيض بالكل»):
+   bg #0B1220, cards #14213A, borders #26385C, ONE blue #2563EB for buttons/
+   table heads/interactive, ALL text white #FFFFFF, larger fonts. */
+html[data-theme="buildflow"]{--bg:#0A1628;--bg2:#0A1628;--panel:#12233F;--panel2:#16283F;--line:#1E3A5F;--line2:#1E3A5F;--ink:#FFFFFF;--mut:#C7D2E0;--faint:#C7D2E0;--acc:#2563EB;--accink:#FFFFFF;--input:#0D1626}
+html[data-theme="buildflow"] body{font-size:17.5px;line-height:1.65;color:#FFFFFF}
+html[data-theme="buildflow"] h1{font-size:32px;color:#FFFFFF}
+html[data-theme="buildflow"] h1 .gold{color:#FFFFFF}
+html[data-theme="buildflow"] .sub{color:#FFFFFF;font-size:15px}
+html[data-theme="buildflow"] .fpanel,html[data-theme="buildflow"] .summary,html[data-theme="buildflow"] .card{background:#12233F;border-color:#1E3A5F}
+html[data-theme="buildflow"] .summary{font-size:16px;color:#FFFFFF}
+html[data-theme="buildflow"] .summary b,html[data-theme="buildflow"] .resbar .big{color:#FFFFFF}
+html[data-theme="buildflow"] .resbar .big{font-size:30px}
 html[data-theme="buildflow"] th{background:#1D4ED8;color:#FFFFFF;font-size:15px;padding:12px}
 html[data-theme="buildflow"] table{font-size:16.5px}
-html[data-theme="buildflow"] td{color:#E8EEF7}
-html[data-theme="buildflow"] .ref{font-size:15.5px}
+html[data-theme="buildflow"] td{color:#FFFFFF}
+html[data-theme="buildflow"] .ref{font-size:15.5px;color:#FFFFFF}
 html[data-theme="buildflow"] .card .ref{font-size:16px}
-html[data-theme="buildflow"] .card .desc{font-size:16px}
-html[data-theme="buildflow"] .lcard{background:#14213A;border-color:#26385C}
-html[data-theme="buildflow"] .lcard .ref{font-size:15px}
-html[data-theme="buildflow"] .lcard .desc{font-size:15px;color:#E8EEF7}
-html[data-theme="buildflow"] .lane h4{font-size:16px;color:#7CC7EA}
-html[data-theme="buildflow"] .meta{font-size:13.5px;color:#A8C4E4}
-html[data-theme="buildflow"] .seg button,html[data-theme="buildflow"] .btn{font-size:15.5px}
-html[data-theme="buildflow"] .chipbtn,html[data-theme="buildflow"] .pchipbtn{font-size:14px}
-html[data-theme="buildflow"] input[type=search],html[data-theme="buildflow"] input[type=date],html[data-theme="buildflow"] input[type=number],html[data-theme="buildflow"] select{font-size:15.5px;color:#E8EEF7}
-html[data-theme="buildflow"] a.filelink{color:#7CC7EA}
+html[data-theme="buildflow"] .card .desc{font-size:16px;color:#FFFFFF}
+html[data-theme="buildflow"] .lcard{background:#12233F;border-color:#1E3A5F}
+html[data-theme="buildflow"] .lcard .ref{font-size:15px;color:#FFFFFF}
+html[data-theme="buildflow"] .lcard .desc{font-size:15px;color:#FFFFFF}
+html[data-theme="buildflow"] .lane h4{font-size:16px;color:#FFFFFF}
+html[data-theme="buildflow"] .meta{font-size:13.5px;color:#FFFFFF}
+html[data-theme="buildflow"] .seg button,html[data-theme="buildflow"] .btn{font-size:15.5px;color:#FFFFFF}
+html[data-theme="buildflow"] .chipbtn,html[data-theme="buildflow"] .pchipbtn{font-size:14px;color:#FFFFFF}
+html[data-theme="buildflow"] .btn.ghost{color:#FFFFFF;border-color:#2563EB}
+html[data-theme="buildflow"] .preset.on,html[data-theme="buildflow"] .chipbtn.on{background:#2563EB;border-color:#2563EB;color:#FFFFFF;box-shadow:none}
+html[data-theme="buildflow"] .pchipbtn.on,html[data-theme="buildflow"] .pchipbtn.all.on{background:#2563EB;border-color:#2563EB;color:#FFFFFF;box-shadow:none}
+html[data-theme="buildflow"] .pchipbtn.multi.on{border-color:#2563EB;color:#FFFFFF;background:rgba(37,99,235,.25)}
+html[data-theme="buildflow"] .tlrev{color:#FFFFFF}
+html[data-theme="buildflow"] input[type=search],html[data-theme="buildflow"] input[type=date],html[data-theme="buildflow"] input[type=number],html[data-theme="buildflow"] select{font-size:15.5px;color:#FFFFFF}
+html[data-theme="buildflow"] a.filelink{color:#FFFFFF;text-decoration:underline}
+html[data-theme="buildflow"] .searchbar{background:#2563EB;border:2px solid #2563EB}
+html[data-theme="buildflow"] #qclear{background:#0B1220;border-color:#FFFFFF;color:#FFFFFF}
+html[data-theme="buildflow"] .btn,html[data-theme="buildflow"] .seg button,html[data-theme="buildflow"] .chipbtn,html[data-theme="buildflow"] .pchipbtn,html[data-theme="buildflow"] .preset{background:#16283F;border:1px solid #1E3A5F;color:#FFFFFF;box-shadow:none}
+html[data-theme="buildflow"] .seg button.on,html[data-theme="buildflow"] .preset.on,html[data-theme="buildflow"] .chipbtn.on,html[data-theme="buildflow"] .pchipbtn.on,html[data-theme="buildflow"] .pchipbtn.all.on{background:#2563EB;border-color:#2563EB;color:#FFFFFF}
+html[data-theme="buildflow"] .searchbar{background:#2563EB;border:2px solid #2563EB}
+html[data-theme="buildflow"] tr:nth-child(even) td{background:#16283F}
 @media(max-width:640px){html[data-theme="buildflow"] body{font-size:16px}html[data-theme="buildflow"] h1{font-size:24px}}
 
 /* BALANCE theme v7 sample (Eslam 2026-12-27: «هل ممكن حاجه توازن بين ده والحالى»):
