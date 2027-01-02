@@ -143,6 +143,44 @@ html[data-style=C] .btn,html[data-style=C] .drivebtn,html[data-style=C] .viewite
 html[data-style=C] #refreshBtn{background:#2563EB;border:1px solid #2563EB;color:#FFFFFF}
 html[data-style=C] th{background:#1D4ED8;color:#FFFFFF}
 html[data-theme=light] .btn,html[data-theme=light] .drivebtn,html[data-theme=light] .viewitems{background:#2563EB;color:#FFFFFF}
+/* LIGHT-MODE FINAL OVERRIDE (2027-01-02): white-text rules above (html[data-style=C] ...)
+   have equal specificity and come later than the early light rules, so they leaked into
+   light mode (white KPI numbers on white cards). This block uses higher specificity
+   (theme+style) and sits last: every text element is dark/readable on light surfaces,
+   while blue surfaces (band, buttons, th, credit) keep white text. */
+html[data-theme=light][data-style] body{color:#16233B}
+html[data-theme=light][data-style] .card b{color:#16233B}
+html[data-theme=light][data-style] .card.red b{color:#B42318}
+html[data-theme=light][data-style] .card.grn b{color:#137333}
+html[data-theme=light][data-style] .card span{color:#4E6280}
+html[data-theme=light][data-style] .panel h2,html[data-theme=light][data-style] .proj h3{color:#1D4ED8}
+html[data-theme=light][data-style] .panel p,html[data-theme=light][data-style] .proj p{color:#33465F}
+html[data-theme=light][data-style] a{color:#1D4ED8}
+html[data-theme=light][data-style] .ref a{color:#1D4ED8;text-decoration:underline}
+html[data-theme=light][data-style] .back{color:#16233B;background:#FFFFFF}
+html[data-theme=light][data-style] .tab{color:#4E6280}
+html[data-theme=light][data-style] .tab.on{color:#16233B;background:#FFFFFF}
+html[data-theme=light][data-style] .btn-mail,html[data-theme=light][data-style] .datesel,html[data-theme=light][data-style] .stamp{color:#16233B}
+html[data-theme=light][data-style] .copymsg{color:#137333}
+html[data-theme=light][data-style] .viewitems.alt{color:#1D4ED8;background:transparent}
+html[data-theme=light][data-style] .drivebtn.alt{color:#16233B;background:transparent}
+html[data-theme=light][data-style] .btn,html[data-theme=light][data-style] .drivebtn,html[data-theme=light][data-style] .viewitems,html[data-theme=light][data-style] .attbtn{background:#2563EB;border:1px solid #2563EB;color:#FFFFFF}
+html[data-theme=light][data-style] .drivebtn.alt{background:transparent;color:#16233B}
+html[data-theme=light][data-style] #refreshBtn{background:#2563EB;color:#FFFFFF}
+html[data-theme=light][data-style] th{background:#1D4ED8;color:#FFFFFF}
+html[data-theme=light][data-style] td{color:#16233B}
+html[data-theme=light][data-style] .toolbar label,html[data-theme=light][data-style] .foot,html[data-theme=light][data-style] .attnone{color:#4E6280}
+html[data-theme=light][data-style] .toolbar input,html[data-theme=light][data-style] .toolbar select,html[data-theme=light][data-style] .fgrid input,html[data-theme=light][data-style] .fgrid textarea,html[data-theme=light][data-style] select.st{background:#FFFFFF;color:#16233B}
+html[data-theme=light][data-style] .chg{color:#16233B}
+html[data-theme=light][data-style] .dlrow b,html[data-theme=light][data-style] .projswitch span{color:#16233B}
+html[data-theme=light][data-style] .attname{color:#137333}
+html[data-theme=light][data-style] .band,html[data-theme=light][data-style] .band h1,html[data-theme=light][data-style] .syncstatus{color:#FFFFFF}
+html[data-theme=light][data-style] .band p{color:#D7E3F2}
+html[data-theme=light][data-style] .credit,html[data-theme=light][data-style] .credit .who b,html[data-theme=light][data-style] .credit a{color:#FFFFFF}
+html[data-theme=light][data-style] .credit .who span{color:#D7E3F2}
+html[data-theme=light][data-style] .band .viewitems.alt{color:#FFFFFF;border-color:#FFFFFF;background:transparent}
+html[data-theme=light][data-style] .band .drivebtn.alt{color:#FFFFFF;border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+html[data-theme=light][data-style] .band .stamp{color:#FFFFFF;border-color:rgba(255,255,255,.65)}
 @media print{.toolbar,.btn,.btn-send,.btn-mail,.back,.tabs,.replybox{display:none}body{background:#fff}}
 </style></head><body><div class="wrap">
 
