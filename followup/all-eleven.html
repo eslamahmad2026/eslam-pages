@@ -9,18 +9,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Log Follow-up">
 <title>Log Follow-up — كل لوجات Eleven</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Marcellus&family=Cinzel:wght@600;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{
---bg:#101216;--surface:#1B1E24;--surface2:#23262E;--ink:#ECE7DA;--mut:#A9A294;--line:#33363F;
---brand:#14161A;--brand2:#1E2129;--accent:#A98F63;--accent-ink:#14161A;--teal:#3FBFB6;
---red:#FF8A7A;--redbg:#3A201C;--amb:#E8C96A;--ambbg:#38301C;--grn:#7BD88F;--grnbg:#1E3324;
---head-ink:#ECE7DA;--head-sub:#B9B2A0;--shadow:0 8px 28px rgba(0,0,0,.45);}
-html[data-theme=light]{--bg:#F4F1EA;--surface:#FFFFFF;--surface2:#EFEAE0;--ink:#23201A;--mut:#6B6557;--line:#DDD6C6;--red:#B42318;--redbg:#FDECEA;--amb:#8A6D00;--ambbg:#FBF0D3;--grn:#137333;--grnbg:#E6F4EA;--shadow:0 6px 24px rgba(60,50,20,.10)}
-html[data-theme=light] .card b{color:var(--accent)}
+--bg:#0B1220;--surface:#14213A;--surface2:#17263D;--ink:#E8EEF7;--mut:#9FB0C6;--line:#26385C;
+--brand:#0E1830;--brand2:#14213A;--accent:#2563EB;--accent-ink:#FFFFFF;--teal:#38BDF8;
+--red:#F87171;--redbg:#3B1D24;--amb:#FACC15;--ambbg:#33301A;--grn:#4ADE80;--grnbg:#17301F;
+--head-ink:#7CC7EA;--head-sub:#A8C4E4;--shadow:0 8px 28px rgba(0,0,0,.45);}
+html[data-theme=light]{--bg:#EEF2F8;--surface:#FFFFFF;--surface2:#E3EAF4;--ink:#16233B;--mut:#4E6280;--line:#C4D2E4;--brand:#1D4ED8;--brand2:#2563EB;--accent:#2563EB;--accent-ink:#FFFFFF;--teal:#0369A1;--head-ink:#FFFFFF;--head-sub:#D7E3F2;--red:#B42318;--redbg:#FDECEA;--amb:#8A6D00;--ambbg:#FBF0D3;--grn:#137333;--grnbg:#E6F4EA;--shadow:0 6px 24px rgba(11,31,58,.12)}
+html[data-theme=light] .card b{color:#16233B}html[data-theme=light] .card span{color:#4E6280}html[data-theme=light] .panel h2,html[data-theme=light] .proj h3{color:#1D4ED8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);text-align:left}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);text-align:left;font-size:17.5px;line-height:1.65}
 .wrap{width:100%;margin:0;padding:20px 20px 30px}
 @media(max-width:560px){.wrap{padding:14px 12px 24px}}
 .band{background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--head-ink);border-bottom:3px solid var(--accent);padding:26px 24px;border-radius:14px;box-shadow:var(--shadow)}
-.band h1{font-family:'Playfair Display',serif;font-size:40px;letter-spacing:3px;line-height:1}
+.band h1{font-family:'Playfair Display',serif;font-size:44px;color:var(--head-ink);letter-spacing:3px;line-height:1}
 .bandrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .bandbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:2px}
 .syncstatus{flex-basis:100%;text-align:right;font-size:12.5px;color:var(--head-ink);opacity:.8;padding-top:4px;min-height:16px}
@@ -32,22 +32,22 @@ body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color
 .viewitems:hover{filter:brightness(1.08)}
 .projswitch{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .projswitch span{font-weight:800;font-size:15px}
-html[data-theme=light] .back{color:var(--ink)}
+html[data-theme=light] .back{color:#1D4ED8}
 .band .sub{font-size:16px;font-weight:700;margin-top:8px}
 .band p{color:var(--head-sub);font-size:13px;margin-top:4px}
 .stamp{display:inline-block;margin-top:10px;border:1px solid var(--accent);color:var(--accent);border-radius:20px;padding:3px 12px;font-size:12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;box-shadow:var(--shadow)}
-.card b{font-size:28px;color:var(--brand);display:block}
-html[data-style=C] .card b,html[data-style=F] .card b{color:var(--accent)}
-.card span{font-size:12px;color:var(--mut)}
+.card b{font-size:40px;color:var(--brand);display:block}
+html[data-style=C] .card b{color:#FFFFFF}html[data-style=F] .card b{color:var(--accent)}
+.card span{font-size:16px;color:#A8C4E4}
 .card.red b{color:var(--red)} .card.grn b{color:var(--grn)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 14px;margin:16px 0;box-shadow:var(--shadow)}
-.panel h2{font-family:'Playfair Display',serif;color:var(--brand);font-size:20px;margin-bottom:6px}
-html[data-style=C] .panel h2,html[data-style=F] .panel h2{color:var(--accent)}
-.panel p{line-height:1.9;font-size:14.5px}
+.panel h2{font-family:'Playfair Display',serif;color:var(--brand);font-size:27px;margin-bottom:6px}
+html[data-style=C] .panel h2{color:#7CC7EA}html[data-style=F] .panel h2{color:var(--accent)}
+.panel p{line-height:1.9;font-size:16.5px}
 .rtl{direction:rtl;text-align:right}
-.btn{background:var(--brand);color:var(--head-ink);border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+.btn{background:var(--accent);color:#FFFFFF;border:0;border-radius:8px;padding:9px 16px;font-size:16.5px;cursor:pointer}
 a.btn{display:inline-block;text-decoration:none}
 .dlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .dlrow b{min-width:150px;color:var(--ink)}
@@ -63,8 +63,8 @@ html[data-theme=light] .toolbar input[type=date]{color-scheme:light}
 .toolbar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:700}
 .datesel{color:var(--accent);font-size:12.5px;font-weight:700;align-self:center}
 .copymsg{color:var(--teal);font-size:13px;font-weight:800;align-self:center}
-table{width:100%;border-collapse:collapse;background:var(--surface);font-size:14.5px}
-th{background:var(--brand);color:var(--head-ink);padding:8px 4px;text-align:center;vertical-align:middle;position:sticky;top:0;z-index:2;white-space:normal;font-size:12.5px}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:16.5px}
+th{background:#1D4ED8;color:#FFFFFF;padding:10px 4px;text-align:center;vertical-align:middle;position:sticky;top:0;z-index:2;white-space:normal;font-size:14px}
 td{border-bottom:1px solid var(--line);padding:7px 2px;vertical-align:middle;white-space:nowrap}
 tr:nth-child(even) td{background:var(--surface2)}
 tr.done td{background:var(--grnbg) !important}
@@ -73,10 +73,10 @@ tr.esc td{background:transparent}
 .ref a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .ref a:hover{filter:brightness(1.2)}
 .fileico{font-size:10px;margin-inline-start:4px}
-.descr{direction:ltr;text-align:left;min-width:320px;max-width:640px;white-space:normal;word-break:break-word;font-size:14.5px;line-height:1.45}
+.descr{direction:ltr;text-align:left;min-width:320px;max-width:640px;white-space:normal;word-break:break-word;font-size:16.5px;line-height:1.45}
 .reason{white-space:normal;min-width:300px;max-width:370px;line-height:1.5}
 td.dt,td.cd{white-space:nowrap}
-.drivebtn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14.5px;border-radius:10px;padding:11px 18px;text-decoration:none;margin:4px 6px 4px 0}
+.drivebtn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16.5px;border-radius:10px;padding:11px 18px;text-decoration:none;margin:4px 6px 4px 0}
 .drivebtn:hover{filter:brightness(1.08)}
 .drivebtn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--accent)}
 .sharepanel{margin-top:14px}
@@ -100,7 +100,7 @@ html[data-style=C] .tab.on,html[data-style=F] .tab.on{color:var(--accent)}
 .proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
 .proj:hover{border-color:var(--accent)}
 .proj h3{font-family:'Playfair Display',serif;color:var(--brand);font-size:21px;letter-spacing:1px;margin-bottom:8px}
-html[data-style=C] .proj h3,html[data-style=F] .proj h3{color:var(--accent)}
+html[data-style=C] .proj h3{color:#7CC7EA}html[data-style=F] .proj h3{color:var(--accent)}
 .proj p{font-size:13.5px;color:var(--mut);line-height:1.85}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
 .fgrid input,.fgrid textarea{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;width:100%;background:var(--surface);color:var(--ink)}
@@ -122,9 +122,9 @@ input.att{display:none}
 .foot{color:var(--mut);font-size:12px;margin:16px 0;line-height:1.8}
 .back{display:inline-block;color:var(--teal);text-decoration:none;font-weight:800;font-size:15px;padding:8px 18px;border:1.5px solid var(--accent);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
 a{color:var(--brand2)}
-html[data-style=C] a,html[data-style=F] a{color:#FFFFFF}
-html[data-style=C] .ref a,html[data-style=F] .ref a{color:var(--accent)}
-html[data-theme=light] .ref a{color:#7A6535}
+html[data-style=C] a{color:#7CC7EA}html[data-style=F] a{color:#FFFFFF}
+html[data-style=C] .ref a{color:#7CC7EA}html[data-style=F] .ref a{color:var(--accent)}
+html[data-theme=light] .ref a{color:#1D4ED8}
 html[data-style=C] .back,html[data-style=F] .back{color:#FFFFFF}
 html[data-theme=light] .back{color:var(--ink)}
 .samplebar{background:var(--accent);color:var(--accent-ink);text-align:center;font-weight:700;padding:8px;border-radius:10px;margin-bottom:12px;font-size:14px}
@@ -134,7 +134,7 @@ html[data-theme=light] .back{color:var(--ink)}
 <a class="back" href="eleven.html">← صفحة متابعة ELEVEN — قوائم البنود المعلقة</a>
 <div class="band" style="margin-top:10px"><div class="bandrow"><div><h1>Log Follow-up</h1>
 <div class="sub">ELEVEN — All Logs · Consultant × Contractor</div>
-<p>Every log item at both sides with its match state · Full reference as in the log</p><span class="stamp">Last updated: 01-Jan-2027 · Source: Google Drive — consultant × contractor logs</span></div><div class="bandmid"><a class="viewitems" href="#items">عرض كل البنود ↓</a><a class="viewitems alt" href="eleven.html#items">بنود Log Follow-up</a></div><div class="bandbtns"><button id="refreshBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0" onclick="requestRefresh()">تحديث الآن ⟳</button><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a><div id="syncStatus" class="syncstatus"></div></div></div></div>
+<p>Every log item at both sides with its match state · Full reference as in the log</p><span class="stamp">Last updated: 02-Jan-2027 · Source: Google Drive — consultant × contractor logs</span></div><div class="bandmid"><a class="viewitems" href="#items">عرض كل البنود ↓</a><a class="viewitems alt" href="eleven.html#items">بنود Log Follow-up</a></div><div class="bandbtns"><button id="refreshBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0" onclick="requestRefresh()">تحديث الآن ⟳</button><button id="installBtn" class="drivebtn" style="border:0;cursor:pointer;font-family:inherit;margin:0">تثبيت التطبيق</button><button id="themeBtn" class="drivebtn alt" style="cursor:pointer;font-family:inherit;margin:0" onclick="toggleTheme()">فاتح</button><a class="drivebtn alt" style="margin:0" href="guide.png" target="_blank" rel="noopener" download>دليل الاستخدام بالصور</a><div id="syncStatus" class="syncstatus"></div></div></div></div>
 <div class="projswitch"><span>كل اللوجات:</span><a class="drivebtn alt" style="margin:0" href="all-atika.html">ATIKA</a><a class="drivebtn" style="margin:0" href="all-eleven.html">ELEVEN</a><a class="drivebtn alt" style="margin:0" href="all-lamborghini.html">LAMBORGHINI</a><a class="drivebtn alt" style="margin:0" href="all-serrano.html">SERRANO</a><a class="drivebtn alt" style="margin:0" href="all-talah.html">TALAH</a></div>
 <div class="cards">
 <div class="card"><b>8634</b><span>إجمالي البنود/اللوحات في كل اللوجات</span></div>
@@ -246,7 +246,7 @@ function requestRefresh(){const b=document.getElementById('refreshBtn'); if(!END
 
 </script>
 <div id="installHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:70;align-items:center;justify-content:center">
-<div style="background:#1E2129;color:#F2EDE3;max-width:440px;width:92%;border-radius:14px;padding:22px;border:1px solid #A98F63" dir="rtl">
+<div style="background:#14213A;color:#E8EEF7;max-width:440px;width:92%;border-radius:14px;padding:22px;border:1px solid #26385C" dir="rtl">
 <h3 style="margin:0 0 10px;font-size:18px">تثبيت تطبيق Log Follow-up</h3>
 <p style="font-size:14px;line-height:1.7;margin:0 0 8px"><b>أندرويد (Chrome):</b> اضغط زر «تثبيت التطبيق» أو قائمة ⋮ ثم «تثبيت التطبيق».</p>
 <p style="font-size:14px;line-height:1.7;margin:0 0 8px"><b>ويندوز (Edge أو Chrome):</b> اضغط أيقونة التثبيت في شريط العنوان، أو القائمة ثم «التطبيقات» ثم «تثبيت هذا الموقع كتطبيق».</p>
